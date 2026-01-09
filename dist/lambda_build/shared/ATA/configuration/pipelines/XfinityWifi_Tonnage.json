@@ -1,0 +1,69 @@
+{
+    "description": "XfinityWifi_Tonnage pipeline - SQL-compliant with 25 threshold for both PRE and POST.",
+    "decision_modes": {
+        "pre": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 7,
+            "statistical_analysis_window": 30
+        },
+        "post": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        },
+        "default": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        }
+    },
+    "decision_mode_field": "release_type",
+    "parameters": {
+        "ultra_low_threshold": 0.00021,
+        "date_wise_min_threshold": 0.05,
+        "percentage_diff_threshold": 100,
+        "non_date_wise_diff_threshold": 2,
+        "sigma_multiplier": 3,
+        "CONFIG_ATA_STD_MULTIPLIER": 3.0,
+        "CONFIG_ATA_MIN_DEVICE_THRESHOLD": 0
+    },
+    "pipeline": [
+        {
+            "step_name": "calculate_metrics",
+            "description": "Calculates XfinityWifi_Tonnage metrics for base and compare versions.",
+            "module": "shared.ATA.business_logic.XfinityWifi_Tonnage.metrics_calculator",
+            "class": "XfinityWifiTonnageMetricsCalculator",
+            "method": "calculate_metrics",
+            "dependencies": [],
+            "inputs": [
+                "raw_data",
+                "base_version",
+                "compare_version",
+                "compare_date",
+                "base_version_date",
+                "compare_version_date",
+                "partner",
+                "vtc_entry",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "metrics_result"
+            ]
+        },
+        {
+            "step_name": "apply_decision_rules",
+            "description": "Applies decision logic to calculated XfinityWifi_Tonnage metrics.",
+            "module": "shared.ATA.business_logic.XfinityWifi_Tonnage.decision_engine",
+            "class": "XfinityWifiTonnageDecisionEngine",
+            "method": "calculate_decision_for_all_markers",
+            "dependencies": [],
+            "inputs": [
+                "metrics_result",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "final_analysis_results"
+            ]
+        }
+    ]
+}

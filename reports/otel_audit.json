@@ -1,0 +1,5099 @@
+{
+  "audit_metadata": {
+    "timestamp": "2026-01-08T01:23:46.604185+00:00",
+    "commit_sha": "local",
+    "total_features": 80,
+    "es_mapping_attributes_count": 97
+  },
+  "summary": {
+    "overall_compliance_percentage": 100.0,
+    "features_passing": 80,
+    "features_warning": 0,
+    "features_critical": 0,
+    "features_delegation": 0
+  },
+  "features": {
+    "XfinityWifi_Tonnage": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "available",
+        "base_columns",
+        "base_records",
+        "base_version",
+        "compare_columns",
+        "compare_records",
+        "compare_version",
+        "dataset",
+        "decision_mode",
+        "filters",
+        "final_decision",
+        "has_parameters",
+        "no_go_count",
+        "no_go_markers",
+        "partner",
+        "platforms_in_data",
+        "requested_penetration",
+        "sample_parameters",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "available",
+            "base_columns",
+            "base_records",
+            "base_version",
+            "compare_columns",
+            "compare_records",
+            "compare_version",
+            "dataset",
+            "filters",
+            "has_parameters",
+            "partner",
+            "platforms_in_data",
+            "requested_penetration",
+            "sample_parameters"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 15,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 6,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "aamp_error": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 7,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 1,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "aamp_error_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "algorithm_post",
+        "algorithm_pre",
+        "config_path",
+        "run_id",
+        "threshold",
+        "time_windows",
+        "vtc_id"
+      ],
+      "files": {
+        "aamp_error_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "algorithm_post",
+            "algorithm_pre",
+            "config_path",
+            "run_id",
+            "threshold",
+            "time_windows",
+            "vtc_id"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 23,
+          "is_delegation": false,
+          "line_count": 548
+        }
+      }
+    },
+    "all_issues_error_compare": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "decision_mode",
+        "filters",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "filters"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 35,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 12,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "all_issues_error_compare_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "affected_window",
+        "algorithm_post",
+        "algorithm_pre",
+        "avg_time_per_vtc_ms",
+        "base_affected_rows",
+        "base_filters",
+        "base_penetration",
+        "base_rows",
+        "base_statistical_rows",
+        "base_version",
+        "compare_affected_rows",
+        "compare_filters",
+        "compare_penetration",
+        "compare_rows",
+        "compare_statistical_rows",
+        "compare_version",
+        "config_path",
+        "data_separation_valid",
+        "end_date",
+        "marker_decisions",
+        "penetration",
+        "penetration_tag_active",
+        "penetration_tag_type",
+        "processing_time_ms",
+        "release_type",
+        "rows",
+        "run_id",
+        "start_date",
+        "statistical_window",
+        "success_rate",
+        "time_windows",
+        "total_markers_analyzed",
+        "version",
+        "vtc_entries_failed",
+        "vtc_entries_successful",
+        "vtc_entries_total",
+        "vtc_id",
+        "window_days"
+      ],
+      "files": {
+        "all_issues_error_compare_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "affected_window",
+            "algorithm_post",
+            "algorithm_pre",
+            "avg_time_per_vtc_ms",
+            "base_affected_rows",
+            "base_filters",
+            "base_penetration",
+            "base_rows",
+            "base_statistical_rows",
+            "base_version",
+            "compare_affected_rows",
+            "compare_filters",
+            "compare_penetration",
+            "compare_rows",
+            "compare_statistical_rows",
+            "compare_version",
+            "config_path",
+            "data_separation_valid",
+            "end_date",
+            "marker_decisions",
+            "penetration",
+            "penetration_tag_active",
+            "penetration_tag_type",
+            "processing_time_ms",
+            "release_type",
+            "rows",
+            "run_id",
+            "start_date",
+            "statistical_window",
+            "success_rate",
+            "time_windows",
+            "total_markers_analyzed",
+            "version",
+            "vtc_entries_failed",
+            "vtc_entries_successful",
+            "vtc_entries_total",
+            "vtc_id",
+            "window_days"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 30,
+          "is_delegation": false,
+          "line_count": 668
+        }
+      }
+    },
+    "app_errors": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "decision_mode",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 15,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 6,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "app_errors_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_filters",
+        "base_rows",
+        "base_version",
+        "compare_filters",
+        "compare_rows",
+        "compare_version",
+        "effective_base",
+        "effective_compare",
+        "end_date",
+        "feature",
+        "filters",
+        "label",
+        "run_id",
+        "start_date",
+        "sub_type",
+        "sub_type_active",
+        "sub_type_token_count",
+        "sub_type_tokens",
+        "sub_type_tokens_truncated",
+        "subtype_strict_mode",
+        "version",
+        "vtc_id",
+        "window_days"
+      ],
+      "files": {
+        "app_errors_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_filters",
+            "base_rows",
+            "base_version",
+            "compare_filters",
+            "compare_rows",
+            "compare_version",
+            "effective_base",
+            "effective_compare",
+            "end_date",
+            "feature",
+            "filters",
+            "label",
+            "run_id",
+            "start_date",
+            "sub_type",
+            "sub_type_active",
+            "sub_type_token_count",
+            "sub_type_tokens",
+            "sub_type_tokens_truncated",
+            "subtype_strict_mode",
+            "version",
+            "vtc_id",
+            "window_days"
+          ],
+          "issues": [],
+          "log_operation_calls": 2,
+          "logger_calls_with_extra": 24,
+          "is_delegation": false,
+          "line_count": 1233
+        }
+      }
+    },
+    "app_launch_failure": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "available_groups",
+        "base_filters",
+        "base_version_date",
+        "compare_date",
+        "compare_filters",
+        "compare_version_date",
+        "comparison_type",
+        "dataset",
+        "decision_mode",
+        "diagnostics",
+        "effective_base",
+        "effective_compare",
+        "feature",
+        "filters",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "partner",
+        "total_markers",
+        "vtc_base_total_device_count",
+        "vtc_compare_total_device_count"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "available_groups",
+            "base_filters",
+            "base_version_date",
+            "compare_date",
+            "compare_filters",
+            "compare_version_date",
+            "comparison_type",
+            "dataset",
+            "diagnostics",
+            "effective_base",
+            "effective_compare",
+            "filters",
+            "partner",
+            "vtc_base_total_device_count",
+            "vtc_compare_total_device_count"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 32,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 7,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "bootup_time": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "allowed_filters",
+        "average",
+        "base_count",
+        "base_day_rows",
+        "base_filters",
+        "base_version",
+        "compare_count",
+        "compare_day_rows",
+        "compare_filters",
+        "comparison_type",
+        "days",
+        "decision_mode",
+        "description",
+        "effective_base",
+        "effective_compare",
+        "fallback_used",
+        "feature",
+        "final_decision",
+        "marker",
+        "no_go_count",
+        "no_go_markers",
+        "partner",
+        "rows",
+        "rows_after",
+        "rows_before",
+        "total",
+        "total_markers",
+        "unique_days",
+        "window_days"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "allowed_filters",
+            "average",
+            "base_count",
+            "base_day_rows",
+            "base_filters",
+            "base_version",
+            "compare_count",
+            "compare_day_rows",
+            "compare_filters",
+            "comparison_type",
+            "days",
+            "description",
+            "effective_base",
+            "effective_compare",
+            "fallback_used",
+            "marker",
+            "partner",
+            "rows",
+            "rows_after",
+            "rows_before",
+            "total",
+            "unique_days",
+            "window_days"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 31,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 6,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "cir": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "available_groups",
+        "base_diagnostics",
+        "base_filters",
+        "base_version_date",
+        "base_window_diagnostics",
+        "columns_checked",
+        "compare_date",
+        "compare_diagnostics",
+        "compare_filters",
+        "compare_version_date",
+        "compare_window_diagnostics",
+        "comparison_type",
+        "dataset",
+        "decision_mode",
+        "diagnostics",
+        "effective_base",
+        "effective_compare",
+        "feature",
+        "filters",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "partner",
+        "release_type",
+        "run_id",
+        "total_markers",
+        "vtc_base_total_device_count",
+        "vtc_compare_total_device_count"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "available_groups",
+            "base_diagnostics",
+            "base_filters",
+            "base_version_date",
+            "base_window_diagnostics",
+            "columns_checked",
+            "compare_date",
+            "compare_diagnostics",
+            "compare_filters",
+            "compare_version_date",
+            "compare_window_diagnostics",
+            "comparison_type",
+            "dataset",
+            "diagnostics",
+            "effective_base",
+            "effective_compare",
+            "filters",
+            "partner",
+            "release_type",
+            "run_id",
+            "vtc_base_total_device_count",
+            "vtc_compare_total_device_count"
+          ],
+          "issues": [],
+          "log_operation_calls": 1,
+          "logger_calls_with_extra": 21,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 5,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "cir_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "algorithm_post",
+        "algorithm_pre",
+        "base_filters",
+        "columns",
+        "compare_filters",
+        "config_path",
+        "effective_base",
+        "effective_compare",
+        "end_date",
+        "feature",
+        "has_attributes",
+        "has_parameters",
+        "partner",
+        "penetration_filters",
+        "platform",
+        "platforms_in_data",
+        "records_count",
+        "run_id",
+        "sample_attributes",
+        "sample_parameters",
+        "start_date",
+        "time_windows",
+        "version",
+        "vtc_id",
+        "window_days"
+      ],
+      "files": {
+        "cir_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "algorithm_post",
+            "algorithm_pre",
+            "base_filters",
+            "columns",
+            "compare_filters",
+            "config_path",
+            "effective_base",
+            "effective_compare",
+            "end_date",
+            "feature",
+            "has_attributes",
+            "has_parameters",
+            "partner",
+            "penetration_filters",
+            "platform",
+            "platforms_in_data",
+            "records_count",
+            "run_id",
+            "sample_attributes",
+            "sample_parameters",
+            "start_date",
+            "time_windows",
+            "version",
+            "vtc_id",
+            "window_days"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 24,
+          "is_delegation": false,
+          "line_count": 776
+        }
+      }
+    },
+    "cpu_info_video": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "decision_mode",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 21,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 6,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "cpu_info_video_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "affected_window",
+        "after_rows",
+        "base_affected_rows",
+        "base_fetch_rows",
+        "base_rows",
+        "base_statistical_rows",
+        "base_version",
+        "base_version_date",
+        "before_rows",
+        "compare_affected_rows",
+        "compare_date",
+        "compare_fetch_rows",
+        "compare_rows",
+        "compare_version",
+        "compare_version_date",
+        "config_path",
+        "error",
+        "partner",
+        "reference_date",
+        "run_id",
+        "start_date",
+        "statistical_window",
+        "version",
+        "vtc_id",
+        "window_days"
+      ],
+      "files": {
+        "cpu_info_video_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "affected_window",
+            "after_rows",
+            "base_affected_rows",
+            "base_fetch_rows",
+            "base_rows",
+            "base_statistical_rows",
+            "base_version",
+            "base_version_date",
+            "before_rows",
+            "compare_affected_rows",
+            "compare_date",
+            "compare_fetch_rows",
+            "compare_rows",
+            "compare_version",
+            "compare_version_date",
+            "config_path",
+            "error",
+            "partner",
+            "reference_date",
+            "run_id",
+            "start_date",
+            "statistical_window",
+            "version",
+            "vtc_id",
+            "window_days"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 13,
+          "is_delegation": false,
+          "line_count": 660
+        }
+      }
+    },
+    "crashes": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base",
+        "base_filters",
+        "compare",
+        "compare_filters",
+        "decision_mode",
+        "feature",
+        "filters",
+        "final_decision",
+        "groups_after",
+        "groups_before",
+        "metrics_date",
+        "no_go_count",
+        "no_go_markers",
+        "partner",
+        "release_type",
+        "rows_after",
+        "rows_before",
+        "run_id",
+        "stage",
+        "sub_type",
+        "target_date",
+        "total_markers",
+        "vtc_id"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base",
+            "base_filters",
+            "compare",
+            "compare_filters",
+            "filters",
+            "groups_after",
+            "groups_before",
+            "metrics_date",
+            "partner",
+            "release_type",
+            "rows_after",
+            "rows_before",
+            "run_id",
+            "stage",
+            "sub_type",
+            "target_date",
+            "vtc_id"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 16,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 10,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "crashes_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_filters",
+        "compare_filters",
+        "effective_base",
+        "effective_compare",
+        "feature",
+        "gate_wise",
+        "gate_wise_override",
+        "run_id",
+        "source_type",
+        "sub_type",
+        "sub_type_active",
+        "sub_type_token_count",
+        "sub_type_tokens",
+        "sub_type_tokens_truncated",
+        "subtype_strict_mode",
+        "version_date",
+        "vtc_id",
+        "vtc_run_id",
+        "window"
+      ],
+      "files": {
+        "crashes_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_filters",
+            "compare_filters",
+            "effective_base",
+            "effective_compare",
+            "feature",
+            "gate_wise",
+            "gate_wise_override",
+            "run_id",
+            "source_type",
+            "sub_type",
+            "sub_type_active",
+            "sub_type_token_count",
+            "sub_type_tokens",
+            "sub_type_tokens_truncated",
+            "subtype_strict_mode",
+            "version_date",
+            "vtc_id",
+            "vtc_run_id",
+            "window"
+          ],
+          "issues": [],
+          "log_operation_calls": 2,
+          "logger_calls_with_extra": 14,
+          "is_delegation": false,
+          "line_count": 1726
+        }
+      }
+    },
+    "data_load_average": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "after",
+        "avg_affected_count",
+        "base_filters",
+        "base_range_counts",
+        "base_version",
+        "before",
+        "columns",
+        "compare_filters",
+        "compare_range_counts",
+        "compare_version",
+        "daily_counts",
+        "dates",
+        "days_with_data",
+        "effective_base",
+        "effective_compare",
+        "end_date",
+        "error",
+        "feature",
+        "filters",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "penetration",
+        "range_label",
+        "rows_after",
+        "rows_before",
+        "slice",
+        "start_date",
+        "target_base_date",
+        "target_compare_date",
+        "total_affected_count",
+        "total_markers",
+        "version",
+        "versions",
+        "vtc_id"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "after",
+            "avg_affected_count",
+            "base_filters",
+            "base_range_counts",
+            "base_version",
+            "before",
+            "columns",
+            "compare_filters",
+            "compare_range_counts",
+            "compare_version",
+            "daily_counts",
+            "dates",
+            "days_with_data",
+            "effective_base",
+            "effective_compare",
+            "end_date",
+            "error",
+            "filters",
+            "penetration",
+            "range_label",
+            "rows_after",
+            "rows_before",
+            "slice",
+            "start_date",
+            "target_base_date",
+            "target_compare_date",
+            "total_affected_count",
+            "version",
+            "versions",
+            "vtc_id"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 38,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 5,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "data_load_average_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "affected_window",
+        "base_affected_rows",
+        "base_filters",
+        "base_penetration",
+        "base_rows",
+        "base_statistical_rows",
+        "base_version",
+        "compare_affected_rows",
+        "compare_filters",
+        "compare_penetration",
+        "compare_rows",
+        "compare_version",
+        "data_separation_valid",
+        "end_date",
+        "failed",
+        "penetration",
+        "release_type",
+        "run_id",
+        "start_date",
+        "statistical_window",
+        "successful",
+        "total_markers",
+        "version",
+        "vtc_id",
+        "vtc_total",
+        "window_days"
+      ],
+      "files": {
+        "data_load_average_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "affected_window",
+            "base_affected_rows",
+            "base_filters",
+            "base_penetration",
+            "base_rows",
+            "base_statistical_rows",
+            "base_version",
+            "compare_affected_rows",
+            "compare_filters",
+            "compare_penetration",
+            "compare_rows",
+            "compare_version",
+            "data_separation_valid",
+            "end_date",
+            "failed",
+            "penetration",
+            "release_type",
+            "run_id",
+            "start_date",
+            "statistical_window",
+            "successful",
+            "total_markers",
+            "version",
+            "vtc_id",
+            "vtc_total",
+            "window_days"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 21,
+          "is_delegation": false,
+          "line_count": 590
+        }
+      }
+    },
+    "data_receiver_cpu_and_mem": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_empty",
+        "base_filters",
+        "code_count",
+        "compare_empty",
+        "compare_filters",
+        "comparison_type",
+        "decision_mode",
+        "effective_base",
+        "effective_compare",
+        "entries",
+        "feature",
+        "filters",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "penetration_context",
+        "total_markers",
+        "version",
+        "window_days"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_empty",
+            "base_filters",
+            "code_count",
+            "compare_empty",
+            "compare_filters",
+            "comparison_type",
+            "effective_base",
+            "effective_compare",
+            "entries",
+            "filters",
+            "penetration_context",
+            "version",
+            "window_days"
+          ],
+          "issues": [],
+          "log_operation_calls": 1,
+          "logger_calls_with_extra": 19,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 7,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "evo_success": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_filters",
+        "compare_filters",
+        "comparison_type",
+        "decision_mode",
+        "effective_base",
+        "effective_compare",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_filters",
+            "compare_filters",
+            "comparison_type",
+            "effective_base",
+            "effective_compare"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 55,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 7,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "home_fiber": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "affected_window",
+        "available_groups",
+        "base_filters",
+        "base_total_device_count",
+        "base_version_date",
+        "compare_filters",
+        "compare_total_device_count",
+        "compare_version_date",
+        "dataset",
+        "diagnostics",
+        "feature",
+        "filters",
+        "final_decision",
+        "has_data",
+        "marker_count",
+        "no_go_count",
+        "no_go_markers",
+        "partner",
+        "release_type",
+        "resolved_dates",
+        "statistical_window",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "affected_window",
+            "available_groups",
+            "base_filters",
+            "base_total_device_count",
+            "base_version_date",
+            "compare_filters",
+            "compare_total_device_count",
+            "compare_version_date",
+            "dataset",
+            "diagnostics",
+            "filters",
+            "has_data",
+            "marker_count",
+            "partner",
+            "release_type",
+            "resolved_dates",
+            "statistical_window"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 18,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 3,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "home_fiber_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_component_sequence",
+        "base_components",
+        "base_filters",
+        "base_penetration",
+        "columns",
+        "compare_component_sequence",
+        "compare_components",
+        "compare_filters",
+        "compare_penetration",
+        "component_filters",
+        "component_label",
+        "components",
+        "data_source",
+        "end",
+        "error",
+        "filters",
+        "has_parameters",
+        "is_base_combined",
+        "is_compare_combined",
+        "platforms_in_data",
+        "records_count",
+        "run_id",
+        "sample_parameters",
+        "start",
+        "sub_type",
+        "sub_type_applied",
+        "sub_type_name",
+        "subtype_strict_mode",
+        "tag_active",
+        "tag_name",
+        "tag_type",
+        "version",
+        "vtc_id"
+      ],
+      "files": {
+        "home_fiber_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_component_sequence",
+            "base_components",
+            "base_filters",
+            "base_penetration",
+            "columns",
+            "compare_component_sequence",
+            "compare_components",
+            "compare_filters",
+            "compare_penetration",
+            "component_filters",
+            "component_label",
+            "components",
+            "data_source",
+            "end",
+            "error",
+            "filters",
+            "has_parameters",
+            "is_base_combined",
+            "is_compare_combined",
+            "platforms_in_data",
+            "records_count",
+            "run_id",
+            "sample_parameters",
+            "start",
+            "sub_type",
+            "sub_type_applied",
+            "sub_type_name",
+            "subtype_strict_mode",
+            "tag_active",
+            "tag_name",
+            "tag_type",
+            "version",
+            "vtc_id"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 16,
+          "is_delegation": false,
+          "line_count": 676
+        }
+      }
+    },
+    "kvs_cvr_error": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_groups",
+        "base_total",
+        "base_version",
+        "compare_date",
+        "compare_groups",
+        "compare_total",
+        "compare_version",
+        "decision_mode",
+        "end_date",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "partner",
+        "start_date",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_groups",
+            "base_total",
+            "base_version",
+            "compare_date",
+            "compare_groups",
+            "compare_total",
+            "compare_version",
+            "end_date",
+            "partner",
+            "start_date"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 23,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 3,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "kvs_cvr_error_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [],
+      "files": {
+        "kvs_cvr_error_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": false,
+          "emitted_attributes": [],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 0,
+          "is_delegation": true,
+          "line_count": 39
+        }
+      }
+    },
+    "kvs_cvr_gen_upload": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_groups",
+        "base_total",
+        "base_version",
+        "compare_date",
+        "compare_groups",
+        "compare_total",
+        "compare_version",
+        "decision_mode",
+        "end_date",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "partner",
+        "start_date",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_groups",
+            "base_total",
+            "base_version",
+            "compare_date",
+            "compare_groups",
+            "compare_total",
+            "compare_version",
+            "end_date",
+            "partner",
+            "start_date"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 23,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 3,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "kvs_cvr_gen_upload_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_version",
+        "compare_version"
+      ],
+      "files": {
+        "kvs_cvr_gen_upload_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_version",
+            "compare_version"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 1,
+          "is_delegation": false,
+          "line_count": 98
+        }
+      }
+    },
+    "kvs_cvr_success": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_groups",
+        "base_total",
+        "base_version",
+        "compare_date",
+        "compare_groups",
+        "compare_total",
+        "compare_version",
+        "end_date",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "partner",
+        "start_date",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_groups",
+            "base_total",
+            "base_version",
+            "compare_date",
+            "compare_groups",
+            "compare_total",
+            "compare_version",
+            "end_date",
+            "partner",
+            "start_date"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 23,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 2,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "kvs_cvr_success_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [],
+      "files": {
+        "kvs_cvr_success_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": false,
+          "emitted_attributes": [],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 0,
+          "is_delegation": true,
+          "line_count": 39
+        }
+      }
+    },
+    "kvs_error": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_filters",
+        "compare_filters",
+        "comparison_type",
+        "daily_breakdown",
+        "date_range",
+        "effective_base",
+        "effective_compare",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "total_markers",
+        "total_records",
+        "unique_days",
+        "window_days"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_filters",
+            "compare_filters",
+            "comparison_type",
+            "daily_breakdown",
+            "date_range",
+            "effective_base",
+            "effective_compare",
+            "feature",
+            "total_records",
+            "unique_days",
+            "window_days"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 56,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 5,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "kvs_smart_thumbnail_upload": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_groups",
+        "base_total",
+        "base_version",
+        "compare_date",
+        "compare_groups",
+        "compare_total",
+        "compare_version",
+        "decision_mode",
+        "end_date",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "partner",
+        "start_date",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_groups",
+            "base_total",
+            "base_version",
+            "compare_date",
+            "compare_groups",
+            "compare_total",
+            "compare_version",
+            "end_date",
+            "partner",
+            "start_date"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 23,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 3,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "kvs_smart_thumbnail_upload_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [],
+      "files": {
+        "kvs_smart_thumbnail_upload_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": false,
+          "emitted_attributes": [],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 0,
+          "is_delegation": true,
+          "line_count": 39
+        }
+      }
+    },
+    "kvs_success": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_filters",
+        "compare_filters",
+        "comparison_type",
+        "decision_mode",
+        "effective_base",
+        "effective_compare",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_filters",
+            "compare_filters",
+            "comparison_type",
+            "effective_base",
+            "effective_compare"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 49,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 7,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "pa_events": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_filters",
+        "compare_filters",
+        "comparison_type",
+        "decision_mode",
+        "effective_base",
+        "effective_compare",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "penetration_filters",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_filters",
+            "compare_filters",
+            "comparison_type",
+            "effective_base",
+            "effective_compare",
+            "penetration_filters"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 29,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 9,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "pa_events_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "affected_window",
+        "base_affected_rows",
+        "base_fetch_window",
+        "base_filters",
+        "base_penetration",
+        "base_penetration_raw",
+        "base_rows",
+        "base_statistical_rows",
+        "base_version",
+        "compare_affected_rows",
+        "compare_filters",
+        "compare_penetration",
+        "compare_rows",
+        "compare_version",
+        "compare_window",
+        "data_separation_valid",
+        "end_date",
+        "failed",
+        "is_base_combined",
+        "no_data",
+        "penetration",
+        "release_type",
+        "resolved_filters",
+        "run_id",
+        "start_date",
+        "statistical_window",
+        "successful",
+        "total_markers",
+        "version",
+        "vtc_id",
+        "vtc_total",
+        "window_days"
+      ],
+      "files": {
+        "pa_events_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "affected_window",
+            "base_affected_rows",
+            "base_fetch_window",
+            "base_filters",
+            "base_penetration",
+            "base_penetration_raw",
+            "base_rows",
+            "base_statistical_rows",
+            "base_version",
+            "compare_affected_rows",
+            "compare_filters",
+            "compare_penetration",
+            "compare_rows",
+            "compare_version",
+            "compare_window",
+            "data_separation_valid",
+            "end_date",
+            "failed",
+            "is_base_combined",
+            "no_data",
+            "penetration",
+            "release_type",
+            "resolved_filters",
+            "run_id",
+            "start_date",
+            "statistical_window",
+            "successful",
+            "total_markers",
+            "version",
+            "vtc_id",
+            "vtc_total",
+            "window_days"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 17,
+          "is_delegation": false,
+          "line_count": 639
+        }
+      }
+    },
+    "peering_success": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_filters",
+        "compare_filters",
+        "comparison_type",
+        "effective_base",
+        "effective_compare",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_filters",
+            "compare_filters",
+            "comparison_type",
+            "effective_base",
+            "effective_compare"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 22,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 7,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "performance_metrics": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_filters",
+        "code_count",
+        "codes_sample",
+        "compare_filters",
+        "decision_mode",
+        "feature",
+        "filters",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "sub_type",
+        "sub_type_active",
+        "total_markers",
+        "total_rows",
+        "version",
+        "window_days"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_filters",
+            "code_count",
+            "codes_sample",
+            "compare_filters",
+            "filters",
+            "sub_type",
+            "sub_type_active",
+            "total_rows",
+            "version",
+            "window_days"
+          ],
+          "issues": [],
+          "log_operation_calls": 2,
+          "logger_calls_with_extra": 18,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 6,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "performance_metrics_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "release_type",
+        "run_id",
+        "vtc_id"
+      ],
+      "files": {
+        "performance_metrics_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "release_type",
+            "run_id",
+            "vtc_id"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 14,
+          "is_delegation": false,
+          "line_count": 503
+        }
+      }
+    },
+    "pod_offline": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_filters",
+        "base_rows",
+        "base_total_device_count",
+        "compare_filters",
+        "compare_rows",
+        "compare_total_device_count",
+        "comparison_type",
+        "effective_base",
+        "effective_compare",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "partner",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_filters",
+            "base_rows",
+            "base_total_device_count",
+            "compare_filters",
+            "compare_rows",
+            "compare_total_device_count",
+            "comparison_type",
+            "effective_base",
+            "effective_compare",
+            "partner"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 20,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 6,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "pod_offline_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "affected_window",
+        "after_rows",
+        "base_affected_rows",
+        "base_fetch_rows",
+        "base_rows",
+        "base_statistical_rows",
+        "base_version",
+        "base_version_date",
+        "before_rows",
+        "compare_affected_rows",
+        "compare_date",
+        "compare_fetch_rows",
+        "compare_rows",
+        "compare_version",
+        "compare_version_date",
+        "config_path",
+        "error",
+        "message",
+        "partner",
+        "reference_date",
+        "run_id",
+        "start_date",
+        "statistical_window",
+        "status",
+        "version",
+        "vtc_id",
+        "window_days"
+      ],
+      "files": {
+        "pod_offline_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "affected_window",
+            "after_rows",
+            "base_affected_rows",
+            "base_fetch_rows",
+            "base_rows",
+            "base_statistical_rows",
+            "base_version",
+            "base_version_date",
+            "before_rows",
+            "compare_affected_rows",
+            "compare_date",
+            "compare_fetch_rows",
+            "compare_rows",
+            "compare_version",
+            "compare_version_date",
+            "config_path",
+            "error",
+            "message",
+            "partner",
+            "reference_date",
+            "run_id",
+            "start_date",
+            "statistical_window",
+            "status",
+            "version",
+            "vtc_id",
+            "window_days"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 13,
+          "is_delegation": false,
+          "line_count": 640
+        }
+      }
+    },
+    "post_tune_success_rate": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "affected_window",
+        "available_groups",
+        "base_records",
+        "base_version",
+        "base_version_date",
+        "compare_records",
+        "compare_version",
+        "compare_version_date",
+        "dataset",
+        "decision_mode",
+        "fallback_compare_date",
+        "fallback_value",
+        "feature",
+        "filters",
+        "final_decision",
+        "markers_processed",
+        "no_go_count",
+        "no_go_markers",
+        "partner",
+        "statistical_window",
+        "total_markers",
+        "type"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "affected_window",
+            "available_groups",
+            "base_records",
+            "base_version",
+            "base_version_date",
+            "compare_records",
+            "compare_version",
+            "compare_version_date",
+            "dataset",
+            "fallback_compare_date",
+            "fallback_value",
+            "filters",
+            "markers_processed",
+            "partner",
+            "statistical_window",
+            "type"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 18,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 4,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "post_tune_success_rate_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_filters",
+        "base_penetration",
+        "compare_filters",
+        "current_penetration",
+        "effective_base",
+        "effective_compare",
+        "run_id",
+        "vtc_id"
+      ],
+      "files": {
+        "post_tune_success_rate_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_filters",
+            "base_penetration",
+            "compare_filters",
+            "current_penetration",
+            "effective_base",
+            "effective_compare",
+            "run_id",
+            "vtc_id"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 45,
+          "is_delegation": false,
+          "line_count": 799
+        }
+      }
+    },
+    "qoe": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "decision_mode",
+        "filters",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "filters"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 35,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 14,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "qoe_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "affected_window",
+        "algorithm_post",
+        "algorithm_pre",
+        "avg_time_per_vtc_ms",
+        "base_affected_rows",
+        "base_filters",
+        "base_penetration",
+        "base_rows",
+        "base_statistical_rows",
+        "base_version",
+        "compare_affected_rows",
+        "compare_filters",
+        "compare_penetration",
+        "compare_rows",
+        "compare_statistical_rows",
+        "compare_version",
+        "config_path",
+        "data_separation_valid",
+        "end_date",
+        "marker_decisions",
+        "penetration",
+        "penetration_tag_active",
+        "penetration_tag_type",
+        "processing_time_ms",
+        "release_type",
+        "rows",
+        "run_id",
+        "start_date",
+        "statistical_window",
+        "success_rate",
+        "time_windows",
+        "total_markers_analyzed",
+        "version",
+        "vtc_entries_failed",
+        "vtc_entries_successful",
+        "vtc_entries_total",
+        "vtc_id",
+        "window_days"
+      ],
+      "files": {
+        "qoe_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "affected_window",
+            "algorithm_post",
+            "algorithm_pre",
+            "avg_time_per_vtc_ms",
+            "base_affected_rows",
+            "base_filters",
+            "base_penetration",
+            "base_rows",
+            "base_statistical_rows",
+            "base_version",
+            "compare_affected_rows",
+            "compare_filters",
+            "compare_penetration",
+            "compare_rows",
+            "compare_statistical_rows",
+            "compare_version",
+            "config_path",
+            "data_separation_valid",
+            "end_date",
+            "marker_decisions",
+            "penetration",
+            "penetration_tag_active",
+            "penetration_tag_type",
+            "processing_time_ms",
+            "release_type",
+            "rows",
+            "run_id",
+            "start_date",
+            "statistical_window",
+            "success_rate",
+            "time_windows",
+            "total_markers_analyzed",
+            "version",
+            "vtc_entries_failed",
+            "vtc_entries_successful",
+            "vtc_entries_total",
+            "vtc_id",
+            "window_days"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 31,
+          "is_delegation": false,
+          "line_count": 666
+        }
+      }
+    },
+    "reflex": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_groups",
+        "base_total",
+        "base_version",
+        "compare_date",
+        "compare_groups",
+        "compare_total",
+        "compare_version",
+        "decision_mode",
+        "end_date",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "partner",
+        "start_date",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_groups",
+            "base_total",
+            "base_version",
+            "compare_date",
+            "compare_groups",
+            "compare_total",
+            "compare_version",
+            "end_date",
+            "partner",
+            "start_date"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 23,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 2,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "reflex_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [],
+      "files": {
+        "reflex_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": false,
+          "emitted_attributes": [],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 0,
+          "is_delegation": true,
+          "line_count": 39
+        }
+      }
+    },
+    "relay": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_groups",
+        "base_total",
+        "base_version",
+        "compare_date",
+        "compare_groups",
+        "compare_total",
+        "compare_version",
+        "decision_mode",
+        "end_date",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "partner",
+        "start_date",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_groups",
+            "base_total",
+            "base_version",
+            "compare_date",
+            "compare_groups",
+            "compare_total",
+            "compare_version",
+            "end_date",
+            "partner",
+            "start_date"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 23,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 3,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "relay_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [],
+      "files": {
+        "relay_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": false,
+          "emitted_attributes": [],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 0,
+          "is_delegation": true,
+          "line_count": 39
+        }
+      }
+    },
+    "rss_cpu": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "avg_affected_count",
+        "code",
+        "days_with_data",
+        "decision_mode",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "range_label",
+        "release_type",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "avg_affected_count",
+            "code",
+            "days_with_data",
+            "range_label"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 15,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "release_type",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 8,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "rss_cpu_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [],
+      "files": {
+        "rss_cpu_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": false,
+          "emitted_attributes": [],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 0,
+          "is_delegation": true,
+          "line_count": 35
+        }
+      }
+    },
+    "rss_memory": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "avg_affected_count",
+        "code",
+        "days_with_data",
+        "decision_mode",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "range_label",
+        "release_type",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "avg_affected_count",
+            "code",
+            "days_with_data",
+            "range_label"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 15,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "release_type",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 8,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "rss_memory_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [],
+      "files": {
+        "rss_memory_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": false,
+          "emitted_attributes": [],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 0,
+          "is_delegation": true,
+          "line_count": 35
+        }
+      }
+    },
+    "rss_metrics_base_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "affected_window",
+        "algorithm_post",
+        "algorithm_pre",
+        "avg_time_per_vtc_ms",
+        "base_affected_rows",
+        "base_fetch_window",
+        "base_rows",
+        "base_statistical_rows",
+        "base_version",
+        "compare_affected_rows",
+        "compare_rows",
+        "compare_version",
+        "compare_window",
+        "config_path",
+        "data_separation_valid",
+        "end_date",
+        "feature",
+        "marker_decisions",
+        "penetration",
+        "processing_time_ms",
+        "release_type",
+        "run_id",
+        "start_date",
+        "statistical_window",
+        "success_rate",
+        "time_windows",
+        "total_markers_analyzed",
+        "version",
+        "vtc_entries_failed",
+        "vtc_entries_successful",
+        "vtc_entries_total",
+        "vtc_id",
+        "window_days"
+      ],
+      "files": {
+        "rss_metrics_base_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "affected_window",
+            "algorithm_post",
+            "algorithm_pre",
+            "avg_time_per_vtc_ms",
+            "base_affected_rows",
+            "base_fetch_window",
+            "base_rows",
+            "base_statistical_rows",
+            "base_version",
+            "compare_affected_rows",
+            "compare_rows",
+            "compare_version",
+            "compare_window",
+            "config_path",
+            "data_separation_valid",
+            "end_date",
+            "feature",
+            "marker_decisions",
+            "penetration",
+            "processing_time_ms",
+            "release_type",
+            "run_id",
+            "start_date",
+            "statistical_window",
+            "success_rate",
+            "time_windows",
+            "total_markers_analyzed",
+            "version",
+            "vtc_entries_failed",
+            "vtc_entries_successful",
+            "vtc_entries_total",
+            "vtc_id",
+            "window_days"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 30,
+          "is_delegation": false,
+          "line_count": 746
+        }
+      }
+    },
+    "sift": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 11,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 6,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "smart_thumbnail_upload": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_filters",
+        "compare_filters",
+        "comparison_type",
+        "decision_mode",
+        "effective_base",
+        "effective_compare",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_filters",
+            "compare_filters",
+            "comparison_type",
+            "effective_base",
+            "effective_compare"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 21,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 8,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "speed_test": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "available_dates",
+        "decision_mode",
+        "feature",
+        "final_decision",
+        "is_base",
+        "no_go_count",
+        "no_go_markers",
+        "penetration",
+        "reference_date",
+        "release_type",
+        "total_markers",
+        "total_rows",
+        "unique_dates_available",
+        "version",
+        "vtc_id",
+        "window_days"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "available_dates",
+            "is_base",
+            "penetration",
+            "reference_date",
+            "release_type",
+            "total_rows",
+            "unique_dates_available",
+            "version",
+            "vtc_id",
+            "window_days"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 24,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 10,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "speed_test_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_component_sequence",
+        "base_components",
+        "base_filters",
+        "base_penetration",
+        "compare_component_sequence",
+        "compare_components",
+        "compare_filters",
+        "compare_penetration",
+        "component_label",
+        "end",
+        "feature",
+        "filters",
+        "gate_wise",
+        "gate_wise_override",
+        "is_base_combined",
+        "is_compare_combined",
+        "run_id",
+        "start",
+        "sub_type",
+        "sub_type_applied",
+        "subtype_strict_mode",
+        "tag_active",
+        "tag_name",
+        "version",
+        "vtc_id",
+        "vtc_run_id"
+      ],
+      "files": {
+        "speed_test_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_component_sequence",
+            "base_components",
+            "base_filters",
+            "base_penetration",
+            "compare_component_sequence",
+            "compare_components",
+            "compare_filters",
+            "compare_penetration",
+            "component_label",
+            "end",
+            "feature",
+            "filters",
+            "gate_wise",
+            "gate_wise_override",
+            "is_base_combined",
+            "is_compare_combined",
+            "run_id",
+            "start",
+            "sub_type",
+            "sub_type_applied",
+            "subtype_strict_mode",
+            "tag_active",
+            "tag_name",
+            "version",
+            "vtc_id",
+            "vtc_run_id"
+          ],
+          "issues": [],
+          "log_operation_calls": 2,
+          "logger_calls_with_extra": 3,
+          "is_delegation": false,
+          "line_count": 1019
+        }
+      }
+    },
+    "storm_ready": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "actual_sources",
+        "affected_window",
+        "available_groups",
+        "base_columns",
+        "base_filters",
+        "base_markers",
+        "base_rows",
+        "base_total_device_count",
+        "base_version_date",
+        "compare_columns",
+        "compare_filters",
+        "compare_markers",
+        "compare_rows",
+        "compare_total_device_count",
+        "compare_version_date",
+        "dataset",
+        "default_platform",
+        "diagnostics",
+        "expected_sources",
+        "feature",
+        "filtered_count",
+        "filters",
+        "final_decision",
+        "has_data",
+        "marker",
+        "marker_count",
+        "no_go_count",
+        "no_go_markers",
+        "overlap_count",
+        "partner",
+        "reason",
+        "release_type",
+        "resolved_dates",
+        "result_count",
+        "row_count",
+        "sample_overlap",
+        "statistical_window",
+        "stats_markers",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "actual_sources",
+            "affected_window",
+            "available_groups",
+            "base_columns",
+            "base_filters",
+            "base_markers",
+            "base_rows",
+            "base_total_device_count",
+            "base_version_date",
+            "compare_columns",
+            "compare_filters",
+            "compare_markers",
+            "compare_rows",
+            "compare_total_device_count",
+            "compare_version_date",
+            "dataset",
+            "default_platform",
+            "diagnostics",
+            "expected_sources",
+            "feature",
+            "filtered_count",
+            "filters",
+            "has_data",
+            "marker",
+            "marker_count",
+            "overlap_count",
+            "partner",
+            "reason",
+            "release_type",
+            "resolved_dates",
+            "result_count",
+            "row_count",
+            "sample_overlap",
+            "statistical_window",
+            "stats_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 20,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 3,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "storm_ready_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_component_sequence",
+        "base_components",
+        "base_filters",
+        "base_penetration",
+        "columns",
+        "compare_component_sequence",
+        "compare_components",
+        "compare_filters",
+        "compare_penetration",
+        "component_filters",
+        "component_label",
+        "components",
+        "data_source",
+        "end",
+        "error",
+        "filters",
+        "has_parameters",
+        "is_base_combined",
+        "is_compare_combined",
+        "platforms_in_data",
+        "records_count",
+        "run_id",
+        "sample_parameters",
+        "start",
+        "sub_type",
+        "sub_type_applied",
+        "sub_type_name",
+        "subtype_strict_mode",
+        "tag_active",
+        "tag_name",
+        "tag_type",
+        "version",
+        "vtc_id"
+      ],
+      "files": {
+        "storm_ready_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_component_sequence",
+            "base_components",
+            "base_filters",
+            "base_penetration",
+            "columns",
+            "compare_component_sequence",
+            "compare_components",
+            "compare_filters",
+            "compare_penetration",
+            "component_filters",
+            "component_label",
+            "components",
+            "data_source",
+            "end",
+            "error",
+            "filters",
+            "has_parameters",
+            "is_base_combined",
+            "is_compare_combined",
+            "platforms_in_data",
+            "records_count",
+            "run_id",
+            "sample_parameters",
+            "start",
+            "sub_type",
+            "sub_type_applied",
+            "sub_type_name",
+            "subtype_strict_mode",
+            "tag_active",
+            "tag_name",
+            "tag_type",
+            "version",
+            "vtc_id"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 15,
+          "is_delegation": false,
+          "line_count": 666
+        }
+      }
+    },
+    "subprocess": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "available_columns",
+        "available_dates_sample",
+        "available_versions_sample",
+        "candidate_columns",
+        "data_shape",
+        "decision_mode",
+        "expected_version",
+        "feature",
+        "final_decision",
+        "has_metrics_date",
+        "no_go_count",
+        "no_go_markers",
+        "partner",
+        "sample_dates",
+        "sample_versions",
+        "target_date",
+        "total_markers",
+        "version_column"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "available_columns",
+            "available_dates_sample",
+            "available_versions_sample",
+            "candidate_columns",
+            "data_shape",
+            "expected_version",
+            "has_metrics_date",
+            "partner",
+            "sample_dates",
+            "sample_versions",
+            "target_date",
+            "version_column"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 41,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 12,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "subprocess_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "available_columns",
+        "base_date",
+        "base_rows",
+        "base_tokens",
+        "base_version",
+        "base_window_days",
+        "columns",
+        "combined_rows",
+        "compare_date",
+        "compare_rows",
+        "compare_tokens",
+        "compare_version",
+        "compare_window_days",
+        "component",
+        "date_dtype",
+        "expected_tokens",
+        "filtered_rows",
+        "has_all_fields",
+        "has_metrics_date",
+        "has_version",
+        "matched_rows",
+        "partner",
+        "penetration",
+        "previous_compare_window",
+        "run_id",
+        "sample_dates",
+        "sample_values",
+        "sample_versions",
+        "shape",
+        "subset_count",
+        "total_rows",
+        "version_values",
+        "vtc_id"
+      ],
+      "files": {
+        "subprocess_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "available_columns",
+            "base_date",
+            "base_rows",
+            "base_tokens",
+            "base_version",
+            "base_window_days",
+            "columns",
+            "combined_rows",
+            "compare_date",
+            "compare_rows",
+            "compare_tokens",
+            "compare_version",
+            "compare_window_days",
+            "component",
+            "date_dtype",
+            "expected_tokens",
+            "filtered_rows",
+            "has_all_fields",
+            "has_metrics_date",
+            "has_version",
+            "matched_rows",
+            "partner",
+            "penetration",
+            "previous_compare_window",
+            "run_id",
+            "sample_dates",
+            "sample_values",
+            "sample_versions",
+            "shape",
+            "subset_count",
+            "total_rows",
+            "version_values",
+            "vtc_id"
+          ],
+          "issues": [],
+          "log_operation_calls": 8,
+          "logger_calls_with_extra": 30,
+          "is_delegation": false,
+          "line_count": 1223
+        }
+      }
+    },
+    "thumbnail_upload": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_filters",
+        "compare_filters",
+        "comparison_type",
+        "decision_mode",
+        "effective_base",
+        "effective_compare",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_filters",
+            "compare_filters",
+            "comparison_type",
+            "effective_base",
+            "effective_compare"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 25,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 8,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "tickets": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "available",
+        "base_diagnostics",
+        "base_filters",
+        "base_version_date",
+        "compare_date",
+        "compare_diagnostics",
+        "compare_filters",
+        "compare_version_date",
+        "comparison_type",
+        "dataset",
+        "decision_mode",
+        "diagnostics",
+        "effective_base",
+        "effective_compare",
+        "feature",
+        "filters",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "partner",
+        "penetration",
+        "run_id",
+        "total_markers",
+        "vtc_base_total_device_count",
+        "vtc_compare_total_device_count"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "available",
+            "base_diagnostics",
+            "base_filters",
+            "base_version_date",
+            "compare_date",
+            "compare_diagnostics",
+            "compare_filters",
+            "compare_version_date",
+            "comparison_type",
+            "dataset",
+            "diagnostics",
+            "effective_base",
+            "effective_compare",
+            "filters",
+            "partner",
+            "penetration",
+            "run_id",
+            "vtc_base_total_device_count",
+            "vtc_compare_total_device_count"
+          ],
+          "issues": [],
+          "log_operation_calls": 1,
+          "logger_calls_with_extra": 20,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 6,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "truckroll": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "available",
+        "base_diagnostics",
+        "base_filters",
+        "base_version_date",
+        "compare_date",
+        "compare_diagnostics",
+        "compare_filters",
+        "compare_version_date",
+        "comparison_type",
+        "dataset",
+        "diagnostics",
+        "effective_base",
+        "effective_compare",
+        "feature",
+        "filters",
+        "final_decision",
+        "go_count",
+        "no_decision_count",
+        "no_go_count",
+        "partner",
+        "penetration",
+        "run_id",
+        "threshold",
+        "total_markers",
+        "vtc_base_total_device_count",
+        "vtc_compare_total_device_count"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "available",
+            "base_diagnostics",
+            "base_filters",
+            "base_version_date",
+            "compare_date",
+            "compare_diagnostics",
+            "compare_filters",
+            "compare_version_date",
+            "comparison_type",
+            "dataset",
+            "diagnostics",
+            "effective_base",
+            "effective_compare",
+            "filters",
+            "partner",
+            "penetration",
+            "run_id",
+            "vtc_base_total_device_count",
+            "vtc_compare_total_device_count"
+          ],
+          "issues": [],
+          "log_operation_calls": 1,
+          "logger_calls_with_extra": 19,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "feature",
+            "final_decision",
+            "go_count",
+            "no_decision_count",
+            "no_go_count",
+            "threshold",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 6,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "tune_latency_time": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "affected_window",
+        "base_records",
+        "base_version",
+        "compare_records",
+        "compare_version",
+        "decision_mode",
+        "feature",
+        "final_decision",
+        "markers_processed",
+        "no_go_count",
+        "no_go_markers",
+        "statistical_window",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "affected_window",
+            "base_records",
+            "base_version",
+            "compare_records",
+            "compare_version",
+            "markers_processed",
+            "statistical_window"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 9,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 8,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "tune_latency_time_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "algorithm_post",
+        "algorithm_pre",
+        "base_component_filters",
+        "base_filters",
+        "compare_component_filters",
+        "compare_filters",
+        "config_path",
+        "effective_base",
+        "effective_compare",
+        "end_date",
+        "feature",
+        "filters",
+        "is_base_combined",
+        "is_compare_combined",
+        "run_id",
+        "start_date",
+        "sub_type",
+        "sub_type_active",
+        "sub_type_token_count",
+        "sub_type_tokens",
+        "sub_type_tokens_truncated",
+        "subtype_strict_mode",
+        "time_windows",
+        "version",
+        "vtc_id",
+        "window_days"
+      ],
+      "files": {
+        "tune_latency_time_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "algorithm_post",
+            "algorithm_pre",
+            "base_component_filters",
+            "base_filters",
+            "compare_component_filters",
+            "compare_filters",
+            "config_path",
+            "effective_base",
+            "effective_compare",
+            "end_date",
+            "feature",
+            "filters",
+            "is_base_combined",
+            "is_compare_combined",
+            "run_id",
+            "start_date",
+            "sub_type",
+            "sub_type_active",
+            "sub_type_token_count",
+            "sub_type_tokens",
+            "sub_type_tokens_truncated",
+            "subtype_strict_mode",
+            "time_windows",
+            "version",
+            "vtc_id",
+            "window_days"
+          ],
+          "issues": [],
+          "log_operation_calls": 2,
+          "logger_calls_with_extra": 28,
+          "is_delegation": false,
+          "line_count": 859
+        }
+      }
+    },
+    "tune_metrics_success_rate": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "affected_window",
+        "after_rows",
+        "available_groups",
+        "base_filters",
+        "base_records",
+        "base_version",
+        "before_rows",
+        "compare_filters",
+        "compare_records",
+        "compare_version",
+        "comparison_type",
+        "effective_base",
+        "effective_compare",
+        "effective_penetration",
+        "feature",
+        "filters",
+        "final_decision",
+        "markers_processed",
+        "no_go_count",
+        "statistical_window",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "affected_window",
+            "after_rows",
+            "available_groups",
+            "base_filters",
+            "base_records",
+            "base_version",
+            "before_rows",
+            "compare_filters",
+            "compare_records",
+            "compare_version",
+            "comparison_type",
+            "effective_base",
+            "effective_compare",
+            "effective_penetration",
+            "filters",
+            "markers_processed",
+            "statistical_window"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 16,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 4,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "tune_metrics_success_rate_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_filters",
+        "base_penetration",
+        "base_version",
+        "compare_filters",
+        "compare_version",
+        "components",
+        "current_penetration",
+        "effective_base",
+        "effective_compare",
+        "filters",
+        "run_id",
+        "sub_type",
+        "tag_active",
+        "tag_name",
+        "vtc_id"
+      ],
+      "files": {
+        "tune_metrics_success_rate_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_filters",
+            "base_penetration",
+            "base_version",
+            "compare_filters",
+            "compare_version",
+            "components",
+            "current_penetration",
+            "effective_base",
+            "effective_compare",
+            "filters",
+            "run_id",
+            "sub_type",
+            "tag_active",
+            "tag_name",
+            "vtc_id"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 27,
+          "is_delegation": false,
+          "line_count": 714
+        }
+      }
+    },
+    "unscheduled_reboots": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "data_separation",
+        "decision_mode",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "data_separation",
+            "feature"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 11,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 6,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "unscheduled_reboots_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "algorithm_post",
+        "algorithm_pre",
+        "base_filters",
+        "base_rows_in_window",
+        "base_version",
+        "compare_filters",
+        "compare_version",
+        "config_path",
+        "dropped_rows",
+        "effective_base",
+        "effective_compare",
+        "enforce_suffix_only",
+        "feature",
+        "gate_wise",
+        "gate_wise_override",
+        "maintenance_window",
+        "preserved_base_rows",
+        "run_id",
+        "sub_type",
+        "sub_type_active",
+        "sub_type_token_count",
+        "sub_type_tokens",
+        "sub_type_tokens_truncated",
+        "subtype_strict_mode",
+        "time_windows",
+        "vtc_id",
+        "vtc_run_id"
+      ],
+      "files": {
+        "unscheduled_reboots_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "algorithm_post",
+            "algorithm_pre",
+            "base_filters",
+            "base_rows_in_window",
+            "base_version",
+            "compare_filters",
+            "compare_version",
+            "config_path",
+            "dropped_rows",
+            "effective_base",
+            "effective_compare",
+            "enforce_suffix_only",
+            "feature",
+            "gate_wise",
+            "gate_wise_override",
+            "maintenance_window",
+            "preserved_base_rows",
+            "run_id",
+            "sub_type",
+            "sub_type_active",
+            "sub_type_token_count",
+            "sub_type_tokens",
+            "sub_type_tokens_truncated",
+            "subtype_strict_mode",
+            "time_windows",
+            "vtc_id",
+            "vtc_run_id"
+          ],
+          "issues": [],
+          "log_operation_calls": 2,
+          "logger_calls_with_extra": 15,
+          "is_delegation": false,
+          "line_count": 905
+        }
+      }
+    },
+    "viper_cvr_error": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_groups",
+        "base_total",
+        "base_version",
+        "compare_date",
+        "compare_groups",
+        "compare_total",
+        "compare_version",
+        "decision_mode",
+        "end_date",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "partner",
+        "start_date",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_groups",
+            "base_total",
+            "base_version",
+            "compare_date",
+            "compare_groups",
+            "compare_total",
+            "compare_version",
+            "end_date",
+            "partner",
+            "start_date"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 23,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 3,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "viper_cvr_error_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [],
+      "files": {
+        "viper_cvr_error_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": false,
+          "emitted_attributes": [],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 0,
+          "is_delegation": true,
+          "line_count": 39
+        }
+      }
+    },
+    "viper_cvr_gen_upload": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_groups",
+        "base_total",
+        "base_version",
+        "compare_date",
+        "compare_groups",
+        "compare_total",
+        "compare_version",
+        "decision_mode",
+        "end_date",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "partner",
+        "start_date",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_groups",
+            "base_total",
+            "base_version",
+            "compare_date",
+            "compare_groups",
+            "compare_total",
+            "compare_version",
+            "end_date",
+            "partner",
+            "start_date"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 23,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 3,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "viper_cvr_gen_upload_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_version",
+        "compare_version"
+      ],
+      "files": {
+        "viper_cvr_gen_upload_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_version",
+            "compare_version"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 1,
+          "is_delegation": false,
+          "line_count": 98
+        }
+      }
+    },
+    "viper_cvr_success": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_groups",
+        "base_total",
+        "base_version",
+        "compare_date",
+        "compare_groups",
+        "compare_total",
+        "compare_version",
+        "end_date",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "partner",
+        "start_date",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_groups",
+            "base_total",
+            "base_version",
+            "compare_date",
+            "compare_groups",
+            "compare_total",
+            "compare_version",
+            "end_date",
+            "partner",
+            "start_date"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 23,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 2,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "viper_cvr_success_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [],
+      "files": {
+        "viper_cvr_success_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": false,
+          "emitted_attributes": [],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 0,
+          "is_delegation": true,
+          "line_count": 39
+        }
+      }
+    },
+    "viper_smart_thumbnail_upload": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_groups",
+        "base_total",
+        "base_version",
+        "compare_date",
+        "compare_groups",
+        "compare_total",
+        "compare_version",
+        "decision_mode",
+        "end_date",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "partner",
+        "start_date",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_groups",
+            "base_total",
+            "base_version",
+            "compare_date",
+            "compare_groups",
+            "compare_total",
+            "compare_version",
+            "end_date",
+            "partner",
+            "start_date"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 23,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 2,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "viper_smart_thumbnail_upload_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [],
+      "files": {
+        "viper_smart_thumbnail_upload_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": false,
+          "emitted_attributes": [],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 0,
+          "is_delegation": true,
+          "line_count": 39
+        }
+      }
+    },
+    "web_config": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_filters",
+        "compare_filters",
+        "decision_mode",
+        "feature",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "sub_type_active",
+        "sub_type_name",
+        "total_markers"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_filters",
+            "compare_filters",
+            "sub_type_active",
+            "sub_type_name"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 39,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 13,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "web_config_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_filters",
+        "compare_filters",
+        "components",
+        "effective_base",
+        "effective_compare",
+        "feature",
+        "gate_wise",
+        "gate_wise_override",
+        "penetration_filters",
+        "rows_after",
+        "rows_before",
+        "run_id",
+        "source",
+        "sub_type",
+        "sub_type_active",
+        "sub_type_token_count",
+        "sub_type_tokens",
+        "sub_type_tokens_truncated",
+        "subtype_strict_mode",
+        "tag_active",
+        "tag_name",
+        "version",
+        "vtc_id",
+        "vtc_run_id"
+      ],
+      "files": {
+        "web_config_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_filters",
+            "compare_filters",
+            "components",
+            "effective_base",
+            "effective_compare",
+            "feature",
+            "gate_wise",
+            "gate_wise_override",
+            "penetration_filters",
+            "rows_after",
+            "rows_before",
+            "run_id",
+            "source",
+            "sub_type",
+            "sub_type_active",
+            "sub_type_token_count",
+            "sub_type_tokens",
+            "sub_type_tokens_truncated",
+            "subtype_strict_mode",
+            "tag_active",
+            "tag_name",
+            "version",
+            "vtc_id",
+            "vtc_run_id"
+          ],
+          "issues": [],
+          "log_operation_calls": 2,
+          "logger_calls_with_extra": 27,
+          "is_delegation": false,
+          "line_count": 1461
+        }
+      }
+    },
+    "wifi_blaster": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "base_filters",
+        "base_version",
+        "compare_filters",
+        "comparison_type",
+        "decision_mode",
+        "effective_base",
+        "effective_compare",
+        "fallback_used",
+        "feature",
+        "filters",
+        "final_decision",
+        "no_go_count",
+        "no_go_markers",
+        "partner",
+        "rows",
+        "rows_after",
+        "rows_before",
+        "total_markers",
+        "window_days"
+      ],
+      "files": {
+        "metrics_calculator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "base_filters",
+            "base_version",
+            "compare_filters",
+            "comparison_type",
+            "effective_base",
+            "effective_compare",
+            "fallback_used",
+            "filters",
+            "partner",
+            "rows",
+            "rows_after",
+            "rows_before",
+            "window_days"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 46,
+          "is_delegation": false,
+          "line_count": 0
+        },
+        "decision_engine.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "decision_mode",
+            "feature",
+            "final_decision",
+            "no_go_count",
+            "no_go_markers",
+            "total_markers"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 4,
+          "is_delegation": false,
+          "line_count": 0
+        }
+      }
+    },
+    "xfinitywifi_tonnage_coordinator": {
+      "score": 100,
+      "status": "passing",
+      "emitted_attributes": [
+        "affected_window",
+        "algorithm_post",
+        "algorithm_pre",
+        "base_penetration",
+        "base_version",
+        "base_version_date",
+        "compare_date",
+        "compare_version",
+        "compare_version_date",
+        "config_path",
+        "current_penetration",
+        "data_source",
+        "date_range",
+        "end_date",
+        "feature",
+        "original_version",
+        "partner",
+        "penetration",
+        "platform",
+        "records_count",
+        "release_type",
+        "run_id",
+        "sample_record",
+        "start_date",
+        "statistical_window",
+        "time_windows",
+        "uppercase_version",
+        "version_queried",
+        "vtc_id"
+      ],
+      "files": {
+        "xfinitywifi_tonnage_workflow_coordinator.py": {
+          "powertools_import": true,
+          "wrong_fallback": false,
+          "structured_logging": true,
+          "emitted_attributes": [
+            "affected_window",
+            "algorithm_post",
+            "algorithm_pre",
+            "base_penetration",
+            "base_version",
+            "base_version_date",
+            "compare_date",
+            "compare_version",
+            "compare_version_date",
+            "config_path",
+            "current_penetration",
+            "data_source",
+            "date_range",
+            "end_date",
+            "feature",
+            "original_version",
+            "partner",
+            "penetration",
+            "platform",
+            "records_count",
+            "release_type",
+            "run_id",
+            "sample_record",
+            "start_date",
+            "statistical_window",
+            "time_windows",
+            "uppercase_version",
+            "version_queried",
+            "vtc_id"
+          ],
+          "issues": [],
+          "log_operation_calls": 0,
+          "logger_calls_with_extra": 21,
+          "is_delegation": false,
+          "line_count": 622
+        }
+      }
+    }
+  },
+  "es_mapping_coverage": {
+    "run_id": {
+      "features_emitting": 26,
+      "percentage": 32.5
+    },
+    "feature": {
+      "features_emitting": 51,
+      "percentage": 63.7
+    },
+    "partner": {
+      "features_emitting": 28,
+      "percentage": 35.0
+    },
+    "platform": {
+      "features_emitting": 2,
+      "percentage": 2.5
+    },
+    "compare_date": {
+      "features_emitting": 18,
+      "percentage": 22.5
+    },
+    "base_version": {
+      "features_emitting": 31,
+      "percentage": 38.8
+    },
+    "compare_version": {
+      "features_emitting": 29,
+      "percentage": 36.2
+    },
+    "base_image_name": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "compare_image_name": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "release_type": {
+      "features_emitting": 14,
+      "percentage": 17.5
+    },
+    "comparison_type": {
+      "features_emitting": 16,
+      "percentage": 20.0
+    },
+    "penetration": {
+      "features_emitting": 11,
+      "percentage": 13.8
+    },
+    "lambda.duration_ms": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "lambda.invocation_id": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "lambda.function_name": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "lambda.memory_size": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "lambda.remaining_ms": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "lambda.result": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "lambda.error_type": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "base_device_count_total": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "compare_device_count_total": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "base_count": {
+      "features_emitting": 1,
+      "percentage": 1.2
+    },
+    "compare_count": {
+      "features_emitting": 1,
+      "percentage": 1.2
+    },
+    "base_device_count": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "compare_device_count": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "marker_name": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "decision": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "reasoning": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "base_percentage": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "compare_percentage": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "percentage_diff": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "frequency_diff": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "threshold": {
+      "features_emitting": 2,
+      "percentage": 2.5
+    },
+    "std_dev": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "impact_score": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "moving_average": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "algorithm": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "operation": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "status": {
+      "features_emitting": 1,
+      "percentage": 1.2
+    },
+    "event_type": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "log_type": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "correlation_id": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "ata_status": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "total_vtc_entries": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "filtered_entries": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "filtered_percentage": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "remaining_vtc_entries": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "schema_validation": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "schema_validation_errors": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "schema_type": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "level_count": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "entries_found": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "total_daily_metrics": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "fetch_duration_seconds": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "query_count": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "max_time_window": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "release_type_distribution": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "error_type": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "error_message": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "component": {
+      "features_emitting": 1,
+      "percentage": 1.2
+    },
+    "code.filepath": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "service.name": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "service.type": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "service.version": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "service.namespace": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "service.environment": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "deployment.environment": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "log.level": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "event.kind": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "event.category": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "event.type": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "event.dataset": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "event.module": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "ata_total_results": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "ata_stored_results": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "db_query_result_count": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "db_query_duration_seconds": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "ata_s3_export_status": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "duration_seconds": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "step_name": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "step_duration_seconds": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "step_status": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "aws_request_id": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "lambda_function_name": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "lambda_region": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "lambda_event_type": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "event_kind": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "lambda_billed_duration_ms": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "lambda_init_duration_ms": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "lambda_duration_ms": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "lambda_memory_size_mb": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "lambda_max_memory_used_mb": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "lambda_memory_utilization_percent": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "lambda_memory_headroom_mb": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "lambda_memory_headroom_percent": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "lambda_cold_start": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    },
+    "lambda_efficiency_score": {
+      "features_emitting": 0,
+      "percentage": 0.0
+    }
+  },
+  "recommendations": []
+}

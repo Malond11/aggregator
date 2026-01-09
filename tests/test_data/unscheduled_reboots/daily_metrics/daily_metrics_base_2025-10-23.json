@@ -1,0 +1,71 @@
+{
+  "_id": "2caa7d68-4c0f-4a25-9701-4cf817f7ee07",
+  "xconf_group": "general_population",
+  "attributes": {
+    "partner": "comcast",
+    "imageName": "CGM4981COM_8.2p5s1_PROD_sey",
+    "model": "CGM4981COM",
+    "version": "8.2p5s1",
+    "cmts_type": "n/a",
+    "region": "n/a",
+    "division": "n/a",
+    "tenure": "n/a"
+  },
+  "metrics_date": "2025-10-23T00:00:00",
+  "feature": "unscheduled_reboots",
+  "created_date": "2025-10-24T00:00:00",
+  "parameters": {
+    "unknown": {
+      "parameter": "unknown",
+      "metrics": {
+        "device_reported": 14280,
+        "total_reported": 14280,
+        "metrics_percentage": 3.44,
+        "metrics_average": 0.0,
+        "metrics_sum": 0.0,
+        "metrics_25_percentile": 18680.0,
+        "metrics_50_percentile": 0.0,
+        "metrics_75_percentile": 0.0,
+        "metrics_90_percentile": 0.0,
+        "metrics_95_percentile": 0.0,
+        "metrics_99_percentile": 0.0
+      }
+    },
+    "power-on-reset": {
+      "parameter": "power-on-reset",
+      "metrics": {
+        "device_reported": 139939,
+        "total_reported": 139939,
+        "metrics_percentage": 33.65,
+        "metrics_average": 0.0,
+        "metrics_sum": 0.0,
+        "metrics_25_percentile": 163900.0,
+        "metrics_50_percentile": 0.0,
+        "metrics_75_percentile": 0.0,
+        "metrics_90_percentile": 0.0,
+        "metrics_95_percentile": 0.0,
+        "metrics_99_percentile": 0.0
+      }
+    },
+    "webpa-reboot": {
+      "parameter": "webpa-reboot",
+      "metrics": {
+        "device_reported": 24403,
+        "total_reported": 24403,
+        "metrics_percentage": 5.87,
+        "metrics_average": 0.0,
+        "metrics_sum": 0.0,
+        "metrics_25_percentile": 27463.0,
+        "metrics_50_percentile": 0.0,
+        "metrics_75_percentile": 0.0,
+        "metrics_90_percentile": 0.0,
+        "metrics_95_percentile": 0.0,
+        "metrics_99_percentile": 0.0
+      }
+    }
+  },
+  "rdk_type": "rdkb",
+  "tenant_id": "default",
+  "timestamp": 1761264000000,
+  "uuid": "f1f51712-9df4-4a79-9e4b-e46a06487871"
+}

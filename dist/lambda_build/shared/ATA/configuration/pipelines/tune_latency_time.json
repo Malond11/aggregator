@@ -1,0 +1,67 @@
+{
+  "description": "Tune Latency Time analysis pipeline with dynamic algorithm selection and three-tier decision logic",
+  "decision_modes": {
+    "pre": {
+      "algorithm": "simplified",
+      "affected_device_count_window": 60,
+      "statistical_analysis_window": 15
+    },
+    "post": {
+      "algorithm": "3sigma",
+      "affected_device_count_window": 1,
+      "statistical_analysis_window": 1
+    },
+    "default": {
+      "algorithm": "simplified",
+      "affected_device_count_window": 1,
+      "statistical_analysis_window": 15
+    }
+  },
+  "decision_mode_field": "release_type",
+  "parameters": {
+    "go_threshold": 0.1,
+    "investigation_threshold": 0.2,
+    "sigma_multiplier": 3,
+    "tune_markers": [
+      "QAM LINEAR",
+      "QAM MDVR",
+      "IP LINEAR",
+      "INSTANT VOD",
+      "IP VOD",
+      "IP EAS",
+      "IP CDVR"
+    ]
+  },
+  "pipeline": [
+    {
+      "step_name": "calculate_metrics",
+      "module": "shared.ATA.business_logic.tune_latency_time.metrics_calculator",
+      "class": "TuneLatencyTimeMetricsCalculator",
+      "method": "calculate_metrics",
+      "dependencies": ["connection_manager", "data_fetcher", "logger"],
+      "inputs": [
+        "raw_data",
+        "base_version",
+        "compare_version",
+        "compare_date",
+        "base_version_date",
+        "compare_version_date",
+        "partner",
+        "vtc_entry",
+        "pipeline_parameters"
+      ],
+      "outputs": ["metrics_result"],
+      "error_policy": "fail"
+    },
+    {
+      "step_name": "apply_decision_rules",
+      "module": "shared.ATA.business_logic.tune_latency_time.decision_engine",
+      "class": "TuneLatencyTimeDecisionEngine",
+      "method": "calculate_decision_for_all_markers",
+      "dependencies": ["logger"],
+      "inputs": ["metrics_result", "pipeline_parameters"],
+      "outputs": ["final_analysis_results"],
+      "error_policy": "fail"
+    }
+  ]
+}

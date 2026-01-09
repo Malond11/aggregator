@@ -1,0 +1,162 @@
+{
+  "id": 28,
+  "type": "table",
+  "title": "🚫 No Go Markers - Detailed View",
+  "gridPos": {
+    "x": 0,
+    "y": 82,
+    "h": 10,
+    "w": 24
+  },
+  "fieldConfig": {
+    "defaults": {
+      "color": {
+        "mode": "thresholds"
+      },
+      "custom": {
+        "align": "left",
+        "cellOptions": {
+          "type": "auto"
+        },
+        "inspect": false,
+        "filterable": true
+      },
+      "mappings": [],
+      "thresholds": {
+        "mode": "absolute",
+        "steps": [
+          {
+            "color": "red",
+            "value": null
+          }
+        ]
+      }
+    },
+    "overrides": [
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "Decision"
+        },
+        "properties": [
+          {
+            "id": "custom.cellOptions",
+            "value": {
+              "type": "color-text"
+            }
+          },
+          {
+            "id": "color",
+            "value": {
+              "mode": "fixed",
+              "fixedColor": "red"
+            }
+          }
+        ]
+      },
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "Marker Name"
+        },
+        "properties": [
+          {
+            "id": "custom.width",
+            "value": 150
+          }
+        ]
+      }
+    ]
+  },
+  "pluginVersion": "12.4.0-19508498046.patch2",
+  "targets": [
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "logz-oaas-release-hound-app"
+      },
+      "metrics": [
+        {
+          "id": "1",
+          "settings": {
+            "limit": "500"
+          },
+          "type": "raw_data"
+        }
+      ],
+      "query": "Body:\"ATA marker result\" AND Attributes.decision:\"No Go\" AND Attributes.feature.keyword:$feature AND Attributes.partner.keyword:$partner AND Attributes.platform.keyword:$platform AND Attributes.penetration.keyword:$penetration AND Attributes.marker_name.keyword:$marker_name",
+      "refId": "A",
+      "timeField": "@timestamp"
+    }
+  ],
+  "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "sortBy": [
+      {
+        "desc": true,
+        "displayName": "@timestamp"
+      }
+    ],
+    "footer": {
+      "show": false,
+      "reducer": ["sum"],
+      "countRows": false,
+      "fields": ""
+    }
+  },
+  "transformations": [
+    {
+      "id": "organize",
+      "options": {
+        "excludeByName": {
+          "_id": true,
+          "_index": true,
+          "_source": true,
+          "_type": true,
+          "Resource": true,
+          "SeverityNumber": true,
+          "SeverityText": true,
+          "Scope": true,
+          "TraceFlags": true,
+          "SpanId": true,
+          "TraceId": true,
+          "Body": false
+        },
+        "indexByName": {},
+        "renameByName": {
+          "@timestamp": "Timestamp",
+          "Attributes.marker_name": "Marker Name",
+          "Attributes.feature": "Feature",
+          "Attributes.partner": "Partner",
+          "Attributes.platform": "Platform",
+          "Attributes.penetration": "Penetration",
+          "Attributes.base_percentage": "Base %",
+          "Attributes.compare_percentage": "Compare %",
+          "Attributes.base_count": "Base Count",
+          "Attributes.compare_count": "Compare Count",
+          "Attributes.threshold": "Threshold",
+          "Attributes.std_dev": "Std Dev",
+          "Attributes.decision": "Decision",
+          "Attributes.hierarchy_path": "Hierarchy",
+          "Attributes.run_id": "Run ID",
+          "Attributes.impact_score": "Impact Score",
+          "Attributes.percentage_diff": "% Diff",
+          "Attributes.frequency_diff": "Freq Diff"
+        }
+      }
+    },
+    {
+      "id": "sortBy",
+      "options": {
+        "fields": {},
+        "sort": [
+          {
+            "field": "Timestamp",
+            "desc": true
+          }
+        ]
+      }
+    }
+  ]
+}

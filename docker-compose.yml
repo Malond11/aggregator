@@ -1,0 +1,125 @@
+version: '3.8'
+
+services:
+  # Elasticsearch - Latest 8.x for OTEL data storage
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.4
+    container_name: ata-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    volumes:
+      - elasticsearch-data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: curl -s http://localhost:9200 >/dev/null || exit 1
+      interval: 10s
+      timeout: 10s
+      retries: 120
+    networks:
+      - ata-otel-network
+    restart: unless-stopped
+
+  # Kibana - For Elasticsearch data exploration (optional but recommended)
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.13.4
+    container_name: ata-kibana
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      - xpack.security.enabled=false
+    ports:
+      - "5601:5601"
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: curl -s http://localhost:5601/api/status >/dev/null || exit 1
+      interval: 10s
+      timeout: 10s
+      retries: 120
+    networks:
+      - ata-otel-network
+    restart: unless-stopped
+
+  # OpenTelemetry Collector - Receives OTEL signals and exports to Elasticsearch
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.104.0
+    container_name: ata-otel-collector
+    command:
+      - "--config=/etc/otelcol-contrib/otel-collector-config.yaml"
+    volumes:
+      - ./observability/otel-collector-config.yaml:/etc/otelcol-contrib/otel-collector-config.yaml
+    ports:
+      - "4317:4317"   # OTLP gRPC receiver
+      - "4318:4318"   # OTLP HTTP receiver
+      - "8888:8888"   # Prometheus metrics endpoint
+      - "8889:8889"   # Prometheus exporter
+    environment:
+      - ELASTICSEARCH_HOST=elasticsearch
+      - ELASTICSEARCH_PORT=9200
+      - ELASTICSEARCH_USERNAME=elastic
+      - ELASTICSEARCH_PASSWORD=${ELASTIC_PASSWORD:-ata-elastic-password}
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    networks:
+      - ata-otel-network
+    restart: unless-stopped
+
+  # Grafana - For visualization and dashboards
+  grafana:
+    image: grafana/grafana:11.1.0
+    container_name: ata-grafana
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-ata-grafana-admin}
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_INSTALL_PLUGINS=grafana-piechart-panel
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_SERVER_ROOT_URL=http://localhost:3000
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-storage:/var/lib/grafana
+      - ./observability/grafana-provisioning:/etc/grafana/provisioning
+    depends_on:
+      - elasticsearch
+    healthcheck:
+      test: curl -s http://localhost:3000/api/health >/dev/null || exit 1
+      interval: 10s
+      timeout: 10s
+      retries: 120
+    networks:
+      - ata-otel-network
+    restart: unless-stopped
+
+  # Prometheus - For metrics collection (optional, complements Elasticsearch)
+  prometheus:
+    image: prom/prometheus:v2.52.0
+    container_name: ata-prometheus
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=7d'
+    ports:
+      - "9090:9090"
+    networks:
+      - ata-otel-network
+    restart: unless-stopped
+
+volumes:
+  elasticsearch-data:
+    driver: local
+  grafana-storage:
+    driver: local
+  prometheus-data:
+    driver: local
+
+networks:
+  ata-otel-network:
+    driver: bridge

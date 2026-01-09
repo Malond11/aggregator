@@ -1,0 +1,89 @@
+{
+    "description": "App Error analysis pipeline with hierarchical support",
+    "parameters": {
+        "affected_count_threshold": 2,
+        "percentage_increase_threshold": 30.0,
+        "compare_metrics_min_threshold": 0.02,
+        "ultra_low_threshold": 0.00021,
+        "sigma_multiplier": 3,
+        "min_device_count": 10,
+        "statistical_analysis_window": 15
+    },
+    "decision_modes": {
+        "pre": {
+            "algorithm": "simplified",
+            "time_window": 60,
+            "affected_device_count_window": 15,
+            "statistical_analysis_window": 15
+        },
+        "post": {
+            "algorithm": "3sigma",
+            "time_window": 15,
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 7
+        },
+        "default": {
+            "algorithm": "simplified",
+            "time_window": 15,
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        }
+    },
+    "decision_mode_field": "release_type",
+    "hierarchical_settings": {
+        "enabled": true,
+        "max_levels": 3,
+        "aggregation_method": "conservative",
+        "level_names": [
+            "app",
+            "error_type",
+            "error_detail"
+        ]
+    },
+    "pipeline": [
+        {
+            "step_name": "calculate_metrics",
+            "module": "shared.ATA.business_logic.app_errors.metrics_calculator",
+            "class": "AppErrorMetricsCalculator",
+            "method": "calculate_metrics",
+            "dependencies": [
+                "logger",
+                "data_fetcher",
+                "connection_manager"
+            ],
+            "inputs": [
+                "raw_data",
+                "base_raw_data",
+                "compare_raw_data",
+                "base_version",
+                "compare_version",
+                "compare_date",
+                "base_version_date",
+                "compare_version_date",
+                "partner",
+                "vtc_entry",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "metrics_result"
+            ]
+        },
+        {
+            "step_name": "make_decision",
+            "module": "shared.ATA.business_logic.app_errors.decision_engine",
+            "class": "AppErrorDecisionEngine",
+            "method": "make_decision",
+            "dependencies": [
+                "logger"
+            ],
+            "inputs": [
+                "metrics_result",
+                "pipeline_parameters",
+                "vtc_entry"
+            ],
+            "outputs": [
+                "final_analysis_results"
+            ]
+        }
+    ]
+}

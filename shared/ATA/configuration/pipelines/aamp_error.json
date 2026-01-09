@@ -1,0 +1,67 @@
+{
+    "description": "AAMP Error analysis with dual-mode logic: PRE uses all_issues pattern, POST uses SQL 30% threshold",
+    "decision_modes": {
+        "pre": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 15,
+            "statistical_analysis_window": 60
+        },
+        "post": {
+            "algorithm": "3sigma",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        },
+        "default": {
+            "algorithm": "3sigma",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        }
+    },
+    "decision_mode_field": "release_type",
+    "parameters": {
+        "percentage_threshold": 30.0
+    },
+    "workflow_coordinator": {
+        "module": "shared.ATA.orchestration.coordinators.aamp_error_workflow_coordinator",
+        "class": "AAMPErrorWorkflowCoordinator"
+    },
+    "pipeline": [
+        {
+            "step_name": "calculate_metrics",
+            "description": "Calculate AAMP error metrics using error_perc field directly",
+            "module": "shared.ATA.business_logic.aamp_error.metrics_calculator",
+            "class": "AAMPErrorMetricsCalculator",
+            "method": "calculate_metrics",
+            "dependencies": [],
+            "inputs": [
+                "raw_data",
+                "base_version",
+                "compare_version",
+                "compare_date",
+                "base_version_date",
+                "compare_version_date",
+                "partner",
+                "vtc_entry",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "metrics_result"
+            ]
+        },
+        {
+            "step_name": "apply_decision_rules",
+            "description": "Apply 30% threshold decision logic to calculated metrics",
+            "module": "shared.ATA.business_logic.aamp_error.decision_engine",
+            "class": "AAMPErrorDecisionEngine",
+            "method": "calculate_decision_for_all_markers",
+            "dependencies": [],
+            "inputs": [
+                "metrics_result",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "final_analysis_results"
+            ]
+        }
+    ]
+}

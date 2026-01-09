@@ -1,0 +1,95 @@
+{
+    "description": "Speed Test Analysis Pipeline with hierarchical schema support and inverse decision logic",
+    "decision_modes": {
+        "pre": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 60,
+            "statistical_analysis_window": 15
+        },
+        "post": {
+            "algorithm": "3sigma",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        },
+        "default": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        }
+    },
+    "decision_mode_field": "release_type",
+    "hierarchical_settings": {
+        "enabled": true,
+        "max_depth": 4,
+        "path_separator": "/",
+        "aggregation_mode": "conservative",
+        "preserve_structure": true,
+        "levels": {
+            "0": "speed_metric",
+            "1": "performance_tier",
+            "2": "regional_breakdown"
+        }
+    },
+    "parameters": {
+        "high_range_threshold": 20.0,
+        "low_range_threshold": -20.0,
+        "investigation_upper": 20.0,
+        "investigation_lower": 0.0,
+        "sigma_multiplier": 3.0,
+        "min_device_count": 0,
+        "performance_range_categories": {
+            "low_middle_ranges": [
+                "less than 20%",
+                "between 20%-90%"
+            ],
+            "high_ranges": [
+                "90%+"
+            ]
+        }
+    },
+    "pipeline": [
+        {
+            "step_name": "calculate_metrics",
+            "module": "shared.ATA.business_logic.speed_test.metrics_calculator",
+            "class": "SpeedTestMetricsCalculator",
+            "method": "calculate_metrics",
+            "dependencies": [
+                "logger",
+                "data_fetcher",
+                "connection_manager"
+            ],
+            "inputs": [
+                "raw_data",
+                "base_raw_data",
+                "compare_raw_data",
+                "base_version",
+                "compare_version",
+                "compare_date",
+                "base_version_date",
+                "compare_version_date",
+                "partner",
+                "vtc_entry",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "metrics_result"
+            ],
+            "error_policy": "fail"
+        },
+        {
+            "step_name": "apply_decision_rules",
+            "module": "shared.ATA.business_logic.speed_test.decision_engine",
+            "class": "SpeedTestDecisionEngine",
+            "method": "make_decision",
+            "dependencies": ["logger"],
+            "inputs": [
+                "metrics_result",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "final_analysis_results"
+            ],
+            "error_policy": "fail"
+        }
+    ]
+}

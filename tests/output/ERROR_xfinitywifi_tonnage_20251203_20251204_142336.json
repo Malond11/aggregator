@@ -1,0 +1,11 @@
+{
+  "feature": "xfinitywifi_tonnage",
+  "compare_date": "2025-12-03",
+  "status_code": null,
+  "error": "Unknown error",
+  "full_result": {
+    "status": "error",
+    "error": "Missing base daily metrics for feature=xfinitywifi_tonnage: /Users/malond871@cable.comcast.com/Documents/Github/ATA_Workspace/tests/test_data/xfinitywifi_tonnage/tests/test_data/xfinitywifi_tonnage/daily_metrics/daily_metrics_base_2025-10-21.json",
+    "results": []
+  }
+}

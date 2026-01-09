@@ -1,0 +1,22 @@
+{
+  "_id": "68f1b87cfc11f35ab76ea490",
+  "run_id": "rdkb2025-10-16CGM4331COMComcast8.1p8s28.2p5s1DateWise",
+  "base_penetration": "LKG",
+  "base_total_device_count": 2199379,
+  "base_version": "CGM4331COM_8.1p8s2_PROD_sey",
+  "base_version_date": "2025-10-16",
+  "compare_date": "2025-10-16",
+  "compare_total_device_count": 2509042,
+  "compare_version": "CGM4331COM_8.2p5s1_PROD_sey",
+  "compare_version_date": "2025-10-16",
+  "comparison_type": "Date Wise Comparison",
+  "current_penetration": "26.0",
+  "device_name": "TCH XB7",
+  "device_type": "CGM4331COM",
+  "group_name": "26.0",
+  "info_text": "",
+  "parameter": "vtc",
+  "partner": "Comcast",
+  "platform": "rdkb",
+  "release_type": "post"
+}

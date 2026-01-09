@@ -1,0 +1,185 @@
+SELECT DISTINCT
+	b.compare_date,
+	b.run_id,
+	b.base_version,
+	b.compare_version,
+	b.parameter,
+	b.partner,
+	b.marker,
+	b.comparison_type,
+	b.current_penetration,
+	b.base_affected_count,
+	b.compare_affected_count,
+	ROUND(b.base_metrics, 4)        AS base_metrics,
+	ROUND(b.compare_metrics, 4)     AS compare_metrics,
+	ROUND(b.percentage_diff, 4)     AS percentage_diff,
+	b.base_version_total_devices,
+	b.compare_version_total_devices,
+	CASE
+		WHEN b.base_affected_count = 0 THEN 'No Go'
+		WHEN (avg_data.comparison_type = 'Date Wise Comparison')
+			 AND ((3 * avg_data.base_version_std_data) + avg_data.base_version_avg_data) < b.compare_metrics
+			 AND ( (( (b.compare_metrics - b.base_metrics) / b.base_metrics) * 100) > 100.0
+				   AND b.compare_metrics > 0.05 )
+			 THEN 'No Go'
+		WHEN b.compare_metrics < 0.00021 THEN 'Go'
+		WHEN (avg_data.comparison_type <> 'Date Wise Comparison')
+			 AND (b.compare_metrics - avg_data.base_version_avg_data) > 2
+			 AND ((3 * avg_data.base_version_std_data) + avg_data.base_version_avg_data) < b.compare_metrics
+			 THEN 'No Go'
+		ELSE 'Go'
+	END AS decision,
+	ROUND(CAST(avg_data.base_version_avg_data AS DOUBLE), 4) AS moving_average,
+	ROUND(CAST(avg_data.base_version_std_data AS DOUBLE), 4)  AS std_dev,
+	'{platform}' AS platform
+FROM (
+	SELECT DISTINCT
+		'{rundate}' AS compare_date,
+		a.runid     AS run_id,
+		COALESCE(base_version.all_fields,   vtc.base_version)    AS base_version,
+		COALESCE(compare_version.all_fields, vtc.compare_version) AS compare_version,
+		'pa_events' AS parameter,
+		a.partner   AS partner,
+		a.marker    AS marker,
+		a.comparison_type,
+		a.current_penetration,
+		COALESCE(base_version.lkg_marker_count, 0)       AS base_affected_count,
+		COALESCE(compare_version.version_marker_count,0) AS compare_affected_count,
+		COALESCE(base_version.lkg_perc, 0)               AS base_metrics,
+		COALESCE(compare_version.ver_comp_perc, 0)       AS compare_metrics,
+		COALESCE(
+			(
+				(COALESCE(compare_version.ver_comp_perc, 0) - base_version.lkg_perc)
+				/ NULLIF(base_version.lkg_perc, 0)
+			) * 100,
+			0
+		) AS percentage_diff,
+		base_version.total_devices    AS base_version_total_devices,
+		compare_version.total_devices AS compare_version_total_devices,
+		'Requires Investigation'      AS decision
+	FROM (
+		SELECT
+			raw_data.insert_day,
+			marker,
+			vtc.runid,
+			raw_data.all_fields,
+			raw_data.partner,
+			vtc.comparison_type,
+			vtc.current_penetration
+		FROM "rh-prod".pa_events_raw raw_data
+		INNER JOIN "rh-prod".versions_to_compare vtc
+			ON raw_data.all_fields = vtc.lkg_version
+		   AND raw_data.insert_day = vtc.lkg_version_date
+		   AND raw_data.partner    = LOWER(vtc.partner)
+		WHERE raw_data.platform = '{platform}'
+		  AND vtc.insert_day    = '{rundate}'
+		GROUP BY 1,2,3,4,5,6,7
+		UNION
+		SELECT
+			raw_data.insert_day,
+			marker,
+			vtc.runid,
+			vtc.version_to_compare AS all_fields,
+			raw_data.partner,
+			vtc.comparison_type,
+			vtc.current_penetration
+		FROM "rh-prod".pa_events_raw raw_data
+		INNER JOIN "rh-prod".versions_to_compare vtc
+			ON raw_data.all_fields = vtc.version_to_compare
+		   AND raw_data.insert_day = vtc.version_to_compare_date
+		   AND raw_data.partner    = LOWER(vtc.partner)
+		WHERE raw_data.platform = '{platform}'
+		  AND vtc.insert_day    = '{rundate}'
+		GROUP BY 1,2,3,4,5,6,7
+	) a
+	LEFT JOIN (
+		SELECT DISTINCT
+			marker,
+			vtc.runid,
+			raw_data.partner,
+			raw_data.all_fields,
+			SUM(CAST(NULLIF(raw_data.device_serial_count,'') AS INTEGER)) AS lkg_marker_count,
+			SUM(CAST(NULLIF(total_device_count,'')           AS INTEGER)) AS total_devices,
+			(
+				SUM(CAST(NULLIF(raw_data.device_serial_count,'') AS DOUBLE)) /
+				SUM(CAST(NULLIF(raw_data.firmware_unique_device_count,'') AS INTEGER))
+			) * 100 AS lkg_perc
+		FROM "rh-prod".pa_events_raw raw_data
+		INNER JOIN "rh-prod".versions_to_compare vtc
+			ON raw_data.all_fields = vtc.lkg_version
+		   AND raw_data.insert_day = vtc.lkg_version_date
+		   AND raw_data.partner    = LOWER(vtc.partner)
+		WHERE raw_data.platform = '{platform}'
+		  AND vtc.insert_day    = '{rundate}'
+		GROUP BY 1,2,3,4
+	) AS base_version
+	  ON a.partner = base_version.partner
+	 AND a.marker  = base_version.marker
+	 AND a.runid   = base_version.runid
+	LEFT JOIN (
+		SELECT
+			marker,
+			vtc.runid,
+			raw_data.partner,
+			raw_data.all_fields,
+			SUM(CAST(NULLIF(raw_data.device_serial_count,'') AS INTEGER)) AS version_marker_count,
+			SUM(CAST(NULLIF(total_device_count,'')           AS INTEGER)) AS total_devices,
+			(
+				SUM(CAST(NULLIF(raw_data.device_serial_count,'') AS DOUBLE)) /
+				SUM(CAST(NULLIF(raw_data.firmware_unique_device_count,'') AS INTEGER))
+			) * 100 AS ver_comp_perc
+		FROM "rh-prod".pa_events_raw raw_data
+		INNER JOIN "rh-prod".versions_to_compare vtc
+			ON raw_data.all_fields = vtc.version_to_compare
+		   AND raw_data.insert_day = vtc.version_to_compare_date
+		   AND raw_data.partner    = LOWER(vtc.partner)
+		WHERE raw_data.platform = '{platform}'
+		  AND vtc.insert_day    = '{rundate}'
+		GROUP BY 1,2,3,4
+	) AS compare_version
+	  ON a.partner = compare_version.partner
+	 AND a.marker  = compare_version.marker
+	 AND a.runid   = compare_version.runid
+	LEFT JOIN (
+		SELECT
+			lkg_version       AS base_version,
+			version_to_compare AS compare_version,
+			runid
+		FROM "rh-prod".versions_to_compare vtc
+		WHERE vtc.insert_day = '{rundate}'
+	) AS vtc
+	  ON vtc.runid = a.runid
+) AS b
+LEFT JOIN (
+	SELECT
+		aa.marker,
+		aa.base_version,
+		aa.comparison_type,
+		aa.partner,
+		STDDEV(CAST(aa.marker_perc AS DECIMAL(10,4))) AS base_version_std_data,
+		AVG(CAST(aa.marker_perc    AS DECIMAL(10,4))) AS base_version_avg_data
+	FROM (
+		SELECT
+			b.compare_date,
+			b.marker,
+			b.base_version,
+			vtc.comparison_type AS comparison_type,
+			b.base_metrics      AS marker_perc,
+			b.partner
+		FROM "rh-prod".pa_events_compare AS b
+		INNER JOIN "rh-prod".versions_to_compare AS vtc
+			ON b.run_id       = vtc.runid
+		   AND b.base_version = vtc.lkg_version
+		   AND b.partner      = LOWER(vtc.partner)
+		WHERE compare_date BETWEEN DATE_FORMAT(
+				  DATE_PARSE('{rundate}', '%Y-%m-%d') - INTERVAL '15' DAY,
+				  '%Y-%m-%d'
+			  ) AND '{rundate}'
+		GROUP BY 1,2,3,4,5,6
+	) AS aa
+	GROUP BY 1,2,3,4
+) AS avg_data
+  ON b.marker          = avg_data.marker
+ AND b.base_version    = avg_data.base_version
+ AND b.partner         = avg_data.partner
+ AND avg_data.comparison_type = b.comparison_type;

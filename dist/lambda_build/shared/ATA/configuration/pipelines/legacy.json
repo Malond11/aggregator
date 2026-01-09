@@ -1,0 +1,64 @@
+{
+    "description": "Default legacy analysis pipeline with dynamic mode selection.",
+    "decision_modes": {
+        "pre": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 60,
+            "statistical_analysis_window": 15
+        },
+        "post": {
+            "algorithm": "3sigma",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        },
+        "default": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        }
+    },
+    "decision_mode_field": "release_type",
+    "parameters": {
+        "CONFIG_ATA_STD_MULTIPLIER": 3.0,
+        "CONFIG_ATA_MIN_DEVICE_THRESHOLD": 0
+    },
+    "pipeline": [
+        {
+            "step_name": "calculate_metrics",
+            "description": "Calculates 3-sigma metrics for base and compare versions.",
+            "module": "shared.ATA.business_logic.legacy.metrics_calculator",
+            "class": "MetricsCalculator",
+            "method": "calculate_metrics",
+            "dependencies": [],
+            "inputs": [
+                "raw_data",
+                "base_version",
+                "compare_version",
+                "compare_date",
+                "base_version_date",
+                "compare_version_date",
+                "partner",
+                "vtc_entry",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "metrics_result"
+            ]
+        },
+        {
+            "step_name": "apply_decision_rules",
+            "description": "Applies 3-sigma decision logic to calculated metrics.",
+            "module": "shared.ATA.business_logic.legacy.decision_engine",
+            "class": "DecisionEngine",
+            "method": "calculate_decision_for_all_markers",
+            "dependencies": [],
+            "inputs": [
+                "metrics_result",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "final_analysis_results"
+            ]
+        }
+    ]
+}

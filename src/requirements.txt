@@ -1,0 +1,44 @@
+# Lambda function dependencies for ATA Analysis
+# Synchronized with main requirements.txt for consistency
+
+# Core AWS SDK
+boto3==1.28.0
+botocore==1.31.85
+
+# Database connectivity
+pymongo==4.6.1                 # MongoDB/DocumentDB driver
+dnspython==2.7.0               # DNS resolver for MongoDB connections
+
+# Data processing and analysis (required for ATA analysis)
+pandas==2.2.3                  # Data manipulation and analysis
+numpy==2.2.6                   # Numerical computing
+polars>=0.20.0                 # High-performance DataFrame library for crashes optimization
+pyarrow>=12.0.0                # Columnar in-memory analytics (required by Polars)
+
+# Configuration and environment
+python-dotenv==1.0.0           # Environment variable loading
+
+# Date and time utilities
+python-dateutil==2.8.2         # Date parsing and manipulation
+pytz==2025.2                   # Timezone handling
+
+# HTTP and networking utilities
+urllib3==2.0.7                 # HTTP client
+jmespath==1.0.1                # JSON query language
+
+# Progress tracking (used in data processing)
+tqdm==4.66.1                   # Progress bars
+
+# Type checking and annotations (Python < 3.12 compatibility)
+typing-extensions==4.8.0       # Extended type hints
+
+# SQS batch processing
+aws-lambda-powertools[batch]>=2.31.0  # For SQS batch processing and error handling
+
+# Image processing (optional - can be removed for Lambda optimization)
+pillow==10.0.1                 # Python Imaging Library
+
+# OpenTelemetry (explicit for local/testing; layers still used in Lambda)
+opentelemetry-sdk==1.39.0
+opentelemetry-exporter-otlp-proto-http==1.39.0
+opentelemetry-instrumentation-logging==0.60b0

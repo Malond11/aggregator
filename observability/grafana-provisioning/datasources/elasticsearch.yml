@@ -1,0 +1,52 @@
+apiVersion: 1
+
+datasources:
+  - name: Elasticsearch - ATA Logs
+    type: elasticsearch
+    uid: elasticsearch-logs
+    url: http://elasticsearch:9200
+    access: proxy
+    isDefault: true
+    jsonData:
+      esVersion: "8.13.4"
+      timeField: "@timestamp"
+      logMessageField: "Body"
+      logLevelField: "log.level"
+      index: "ata-logs*"
+      maxConcurrentShardRequests: 256
+    version: 1
+    editable: true
+
+  - name: Elasticsearch - ATA Results
+    type: elasticsearch
+    uid: elasticsearch-results
+    url: http://elasticsearch:9200
+    access: proxy
+    isDefault: false
+    jsonData:
+      esVersion: "8.13.4"
+      timeField: "@timestamp"
+      index: "ata-results*"
+      maxConcurrentShardRequests: 256
+    version: 2
+    editable: true
+
+  - name: Prometheus
+    type: prometheus
+    uid: prometheus
+    url: http://prometheus:9090
+    access: proxy
+    isDefault: false
+    jsonData:
+      timeInterval: 15s
+    version: 1
+    editable: true
+
+  - name: Jaeger
+    type: jaeger
+    uid: jaeger
+    url: http://jaeger:16686
+    access: proxy
+    isDefault: false
+    version: 1
+    editable: true

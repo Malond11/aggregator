@@ -1,0 +1,352 @@
+2025-11-05T13:07:56.207Z
+{
+    "level": "INFO",
+    "location": "_process_single_vtc_entry:100",
+    "message": "🔧 [SUBPROCESS] Processing VTC: 69087789fc11f306545566f2",
+    "timestamp": "2025-11-05 13:07:56,206+0000",
+    "service": "ata-subprocess",
+    "sample_rate": 0.1,
+    "cold_start": true,
+    "function_name": "ATA_Summary",
+    "function_memory_size": "10240",
+    "function_arn": "arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary",
+    "function_request_id": "19e56ed2-3a92-468f-9a7d-554d4f47e86a",
+    "xray_trace_id": "1-690b4bd6-07f6aa906490d79d4c5f8ee7"
+}
+
+
+{"level":"INFO","location":"_process_single_vtc_entry:100","message":"🔧 [SUBPROCESS] Processing VTC: 69087789fc11f306545566f2","timestamp":"2025-11-05 13:07:56,206+0000","service":"ata-subprocess","sample_rate":0.1,"cold_start":true,"function_name":"ATA_Summary","function_memory_size":"10240","function_arn":"arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary","function_request_id":"19e56ed2-3a92-468f-9a7d-554d4f47e86a","xray_trace_id":"1-690b4bd6-07f6aa906490d79d4c5f8ee7"}
+2025-11-05T13:07:56.207Z
+{
+    "level": "INFO",
+    "location": "_filter_bulk_data_for_vtc:379",
+    "message": "Processing combined penetration: I1_I2 -> ['I1', 'I2']",
+    "timestamp": "2025-11-05 13:07:56,207+0000",
+    "service": "ata-subprocess",
+    "sample_rate": 0.1,
+    "cold_start": true,
+    "function_name": "ATA_Summary",
+    "function_memory_size": "10240",
+    "function_arn": "arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary",
+    "function_request_id": "19e56ed2-3a92-468f-9a7d-554d4f47e86a",
+    "xray_trace_id": "1-690b4bd6-07f6aa906490d79d4c5f8ee7"
+}
+
+
+{"level":"INFO","location":"_filter_bulk_data_for_vtc:379","message":"Processing combined penetration: I1_I2 -> ['I1', 'I2']","timestamp":"2025-11-05 13:07:56,207+0000","service":"ata-subprocess","sample_rate":0.1,"cold_start":true,"function_name":"ATA_Summary","function_memory_size":"10240","function_arn":"arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary","function_request_id":"19e56ed2-3a92-468f-9a7d-554d4f47e86a","xray_trace_id":"1-690b4bd6-07f6aa906490d79d4c5f8ee7"}
+2025-11-05T13:07:56.212Z
+{
+    "level": "INFO",
+    "location": "log_operation:120",
+    "message": "SUBPROCESS_VERSION_FILTER",
+    "timestamp": "2025-11-05 13:07:56,212+0000",
+    "service": "ata-subprocess",
+    "sample_rate": 0.1,
+    "cold_start": true,
+    "function_name": "ATA_Summary",
+    "function_memory_size": "10240",
+    "function_arn": "arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary",
+    "function_request_id": "19e56ed2-3a92-468f-9a7d-554d4f47e86a",
+    "operation": "SUBPROCESS_VERSION_FILTER",
+    "details": {
+        "columns": [
+            "version",
+            "all_fields"
+        ],
+        "available_columns": [
+            "metric_path",
+            "code",
+            "version",
+            "all_fields",
+            "xconf_group",
+            "xconf_group_original",
+            "xconf_group_normalized",
+            "device_reported",
+            "count",
+            "total_reported",
+            "metrics_average",
+            "metrics_percentage"
+        ],
+        "version_values": [
+            "SCXI11BEI_038.018.00.8.2p18s1_PROD_sdy_XOE",
+            "SCXI11BEI_039.003.00.8.3p2s1_PRODLOG_sdy_XOE"
+        ],
+        "matched_rows": 3917,
+        "total_rows": 62565
+    },
+    "xray_trace_id": "1-690b4bd6-07f6aa906490d79d4c5f8ee7"
+}
+
+
+{"level":"INFO","location":"log_operation:120","message":"SUBPROCESS_VERSION_FILTER","timestamp":"2025-11-05 13:07:56,212+0000","service":"ata-subprocess","sample_rate":0.1,"cold_start":true,"function_name":"ATA_Summary","function_memory_size":"10240","function_arn":"arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary","function_request_id":"19e56ed2-3a92-468f-9a7d-554d4f47e86a","operation":"SUBPROCESS_VERSION_FILTER","details":{"columns":["version","all_fields"],"available_columns":["metric_path","code","version","all_fields","xconf_group","xconf_group_original","xconf_group_normalized","device_reported","count","total_reported","metrics_average","metrics_percentage"],"version_values":["SCXI11BEI_038.018.00.8.2p18s1_PROD_sdy_XOE","SCXI11BEI_039.003.00.8.3p2s1_PRODLOG_sdy_XOE"],"matched_rows":3917,"total_rows":62565},"xray_trace_id":"1-690b4bd6-07f6aa906490d79d4c5f8ee7"}
+2025-11-05T13:07:56.218Z
+{
+    "level": "INFO",
+    "location": "log_operation:120",
+    "message": "SUBPROCESS_PARTNER_FILTER",
+    "timestamp": "2025-11-05 13:07:56,217+0000",
+    "service": "ata-subprocess",
+    "sample_rate": 0.1,
+    "cold_start": true,
+    "function_name": "ATA_Summary",
+    "function_memory_size": "10240",
+    "function_arn": "arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary",
+    "function_request_id": "19e56ed2-3a92-468f-9a7d-554d4f47e86a",
+    "operation": "SUBPROCESS_PARTNER_FILTER",
+    "details": {
+        "partner": "Comcast",
+        "columns": [
+            "partner",
+            "partner_normalized"
+        ],
+        "matched_rows": 12351,
+        "total_rows": 62565
+    },
+    "xray_trace_id": "1-690b4bd6-07f6aa906490d79d4c5f8ee7"
+}
+
+
+{"level":"INFO","location":"log_operation:120","message":"SUBPROCESS_PARTNER_FILTER","timestamp":"2025-11-05 13:07:56,217+0000","service":"ata-subprocess","sample_rate":0.1,"cold_start":true,"function_name":"ATA_Summary","function_memory_size":"10240","function_arn":"arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary","function_request_id":"19e56ed2-3a92-468f-9a7d-554d4f47e86a","operation":"SUBPROCESS_PARTNER_FILTER","details":{"partner":"Comcast","columns":["partner","partner_normalized"],"matched_rows":12351,"total_rows":62565},"xray_trace_id":"1-690b4bd6-07f6aa906490d79d4c5f8ee7"}
+2025-11-05T13:07:56.313Z
+{
+    "level": "INFO",
+    "location": "log_operation:120",
+    "message": "SUBPROCESS_PEN_FILTER_VALUES",
+    "timestamp": "2025-11-05 13:07:56,313+0000",
+    "service": "ata-subprocess",
+    "sample_rate": 0.1,
+    "cold_start": true,
+    "function_name": "ATA_Summary",
+    "function_memory_size": "10240",
+    "function_arn": "arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary",
+    "function_request_id": "19e56ed2-3a92-468f-9a7d-554d4f47e86a",
+    "operation": "SUBPROCESS_PEN_FILTER_VALUES",
+    "details": {
+        "expected_tokens": [
+            "i1",
+            "i2"
+        ],
+        "sample_values": [
+            "general_population"
+        ]
+    },
+    "xray_trace_id": "1-690b4bd6-07f6aa906490d79d4c5f8ee7"
+}
+
+
+{"level":"INFO","location":"log_operation:120","message":"SUBPROCESS_PEN_FILTER_VALUES","timestamp":"2025-11-05 13:07:56,313+0000","service":"ata-subprocess","sample_rate":0.1,"cold_start":true,"function_name":"ATA_Summary","function_memory_size":"10240","function_arn":"arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary","function_request_id":"19e56ed2-3a92-468f-9a7d-554d4f47e86a","operation":"SUBPROCESS_PEN_FILTER_VALUES","details":{"expected_tokens":["i1","i2"],"sample_values":["general_population"]},"xray_trace_id":"1-690b4bd6-07f6aa906490d79d4c5f8ee7"}
+2025-11-05T13:07:56.318Z
+{
+    "level": "INFO",
+    "location": "log_operation:120",
+    "message": "SUBPROCESS_PEN_FILTER_MATCHES",
+    "timestamp": "2025-11-05 13:07:56,317+0000",
+    "service": "ata-subprocess",
+    "sample_rate": 0.1,
+    "cold_start": true,
+    "function_name": "ATA_Summary",
+    "function_memory_size": "10240",
+    "function_arn": "arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary",
+    "function_request_id": "19e56ed2-3a92-468f-9a7d-554d4f47e86a",
+    "operation": "SUBPROCESS_PEN_FILTER_MATCHES",
+    "details": {
+        "matched_rows": 9678,
+        "total_rows": 62565
+    },
+    "xray_trace_id": "1-690b4bd6-07f6aa906490d79d4c5f8ee7"
+}
+
+
+{"level":"INFO","location":"log_operation:120","message":"SUBPROCESS_PEN_FILTER_MATCHES","timestamp":"2025-11-05 13:07:56,317+0000","service":"ata-subprocess","sample_rate":0.1,"cold_start":true,"function_name":"ATA_Summary","function_memory_size":"10240","function_arn":"arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary","function_request_id":"19e56ed2-3a92-468f-9a7d-554d4f47e86a","operation":"SUBPROCESS_PEN_FILTER_MATCHES","details":{"matched_rows":9678,"total_rows":62565},"xray_trace_id":"1-690b4bd6-07f6aa906490d79d4c5f8ee7"}
+2025-11-05T13:07:56.320Z
+{
+    "level": "INFO",
+    "location": "log_operation:120",
+    "message": "SUBPROCESS_COMBINED_FILTER",
+    "timestamp": "2025-11-05 13:07:56,320+0000",
+    "service": "ata-subprocess",
+    "sample_rate": 0.1,
+    "cold_start": true,
+    "function_name": "ATA_Summary",
+    "function_memory_size": "10240",
+    "function_arn": "arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary",
+    "function_request_id": "19e56ed2-3a92-468f-9a7d-554d4f47e86a",
+    "operation": "SUBPROCESS_COMBINED_FILTER",
+    "details": {
+        "total_rows": 62565,
+        "filtered_rows": 135
+    },
+    "xray_trace_id": "1-690b4bd6-07f6aa906490d79d4c5f8ee7"
+}
+
+
+{"level":"INFO","location":"log_operation:120","message":"SUBPROCESS_COMBINED_FILTER","timestamp":"2025-11-05 13:07:56,320+0000","service":"ata-subprocess","sample_rate":0.1,"cold_start":true,"function_name":"ATA_Summary","function_memory_size":"10240","function_arn":"arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary","function_request_id":"19e56ed2-3a92-468f-9a7d-554d4f47e86a","operation":"SUBPROCESS_COMBINED_FILTER","details":{"total_rows":62565,"filtered_rows":135},"xray_trace_id":"1-690b4bd6-07f6aa906490d79d4c5f8ee7"}
+2025-11-05T13:07:56.323Z
+{
+    "level": "INFO",
+    "location": "log_operation:120",
+    "message": "SUBPROCESS_PEN_COMPONENT",
+    "timestamp": "2025-11-05 13:07:56,322+0000",
+    "service": "ata-subprocess",
+    "sample_rate": 0.1,
+    "cold_start": true,
+    "function_name": "ATA_Summary",
+    "function_memory_size": "10240",
+    "function_arn": "arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary",
+    "function_request_id": "19e56ed2-3a92-468f-9a7d-554d4f47e86a",
+    "operation": "SUBPROCESS_PEN_COMPONENT",
+    "details": {
+        "component": "i1",
+        "subset_count": 104
+    },
+    "xray_trace_id": "1-690b4bd6-07f6aa906490d79d4c5f8ee7"
+}
+
+
+{"level":"INFO","location":"log_operation:120","message":"SUBPROCESS_PEN_COMPONENT","timestamp":"2025-11-05 13:07:56,322+0000","service":"ata-subprocess","sample_rate":0.1,"cold_start":true,"function_name":"ATA_Summary","function_memory_size":"10240","function_arn":"arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary","function_request_id":"19e56ed2-3a92-468f-9a7d-554d4f47e86a","operation":"SUBPROCESS_PEN_COMPONENT","details":{"component":"i1","subset_count":104},"xray_trace_id":"1-690b4bd6-07f6aa906490d79d4c5f8ee7"}
+2025-11-05T13:07:56.324Z
+{
+    "level": "INFO",
+    "location": "log_operation:120",
+    "message": "SUBPROCESS_PEN_COMPONENT",
+    "timestamp": "2025-11-05 13:07:56,324+0000",
+    "service": "ata-subprocess",
+    "sample_rate": 0.1,
+    "cold_start": true,
+    "function_name": "ATA_Summary",
+    "function_memory_size": "10240",
+    "function_arn": "arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary",
+    "function_request_id": "19e56ed2-3a92-468f-9a7d-554d4f47e86a",
+    "operation": "SUBPROCESS_PEN_COMPONENT",
+    "details": {
+        "component": "i2",
+        "subset_count": 31
+    },
+    "xray_trace_id": "1-690b4bd6-07f6aa906490d79d4c5f8ee7"
+}
+
+
+{"level":"INFO","location":"log_operation:120","message":"SUBPROCESS_PEN_COMPONENT","timestamp":"2025-11-05 13:07:56,324+0000","service":"ata-subprocess","sample_rate":0.1,"cold_start":true,"function_name":"ATA_Summary","function_memory_size":"10240","function_arn":"arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary","function_request_id":"19e56ed2-3a92-468f-9a7d-554d4f47e86a","operation":"SUBPROCESS_PEN_COMPONENT","details":{"component":"i2","subset_count":31},"xray_trace_id":"1-690b4bd6-07f6aa906490d79d4c5f8ee7"}
+2025-11-05T13:07:57.318Z
+{
+    "level": "INFO",
+    "location": "_filter_bulk_data_for_vtc:558",
+    "message": "Filtered subprocess data: 104 rows from 62565 (penetration: ['I1', 'I2'])",
+    "timestamp": "2025-11-05 13:07:57,318+0000",
+    "service": "ata-subprocess",
+    "sample_rate": 0.1,
+    "cold_start": true,
+    "function_name": "ATA_Summary",
+    "function_memory_size": "10240",
+    "function_arn": "arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary",
+    "function_request_id": "19e56ed2-3a92-468f-9a7d-554d4f47e86a",
+    "xray_trace_id": "1-690b4bd6-07f6aa906490d79d4c5f8ee7"
+}
+
+
+{"level":"INFO","location":"_filter_bulk_data_for_vtc:558","message":"Filtered subprocess data: 104 rows from 62565 (penetration: ['I1', 'I2'])","timestamp":"2025-11-05 13:07:57,318+0000","service":"ata-subprocess","sample_rate":0.1,"cold_start":true,"function_name":"ATA_Summary","function_memory_size":"10240","function_arn":"arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary","function_request_id":"19e56ed2-3a92-468f-9a7d-554d4f47e86a","xray_trace_id":"1-690b4bd6-07f6aa906490d79d4c5f8ee7"}
+2025-11-05T13:07:57.345Z
+{
+    "level": "INFO",
+    "location": "_execute_subprocess_pipeline:915",
+    "message": "🔧 [SUBPROCESS_SEPARATION] Separating data for base=SCXI11BEI_038.018.00.8.2p18s1_PROD_sdy_XOE, compare=SCXI11BEI_039.003.00.8.3p2s1_PRODLOG_sdy_XOE",
+    "timestamp": "2025-11-05 13:07:57,343+0000",
+    "service": "ata-subprocess",
+    "sample_rate": 0.1,
+    "cold_start": true,
+    "function_name": "ATA_Summary",
+    "function_memory_size": "10240",
+    "function_arn": "arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary",
+    "function_request_id": "19e56ed2-3a92-468f-9a7d-554d4f47e86a",
+    "xray_trace_id": "1-690b4bd6-07f6aa906490d79d4c5f8ee7"
+}
+
+
+{"level":"INFO","location":"_execute_subprocess_pipeline:915","message":"🔧 [SUBPROCESS_SEPARATION] Separating data for base=SCXI11BEI_038.018.00.8.2p18s1_PROD_sdy_XOE, compare=SCXI11BEI_039.003.00.8.3p2s1_PRODLOG_sdy_XOE","timestamp":"2025-11-05 13:07:57,343+0000","service":"ata-subprocess","sample_rate":0.1,"cold_start":true,"function_name":"ATA_Summary","function_memory_size":"10240","function_arn":"arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary","function_request_id":"19e56ed2-3a92-468f-9a7d-554d4f47e86a","xray_trace_id":"1-690b4bd6-07f6aa906490d79d4c5f8ee7"}
+2025-11-05T13:07:57.370Z
+{
+    "level": "INFO",
+    "location": "_execute_subprocess_pipeline:1015",
+    "message": "[SUBPROCESS_SEPARATION] Prepared separated DataFrame payload",
+    "timestamp": "2025-11-05 13:07:57,369+0000",
+    "service": "ata-subprocess",
+    "sample_rate": 0.1,
+    "cold_start": true,
+    "function_name": "ATA_Summary",
+    "function_memory_size": "10240",
+    "function_arn": "arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary",
+    "function_request_id": "19e56ed2-3a92-468f-9a7d-554d4f47e86a",
+    "base_rows": 0,
+    "compare_rows": 40,
+    "combined_rows": 104,
+    "xray_trace_id": "1-690b4bd6-07f6aa906490d79d4c5f8ee7"
+}
+
+
+{"level":"INFO","location":"_execute_subprocess_pipeline:1015","message":"[SUBPROCESS_SEPARATION] Prepared separated DataFrame payload","timestamp":"2025-11-05 13:07:57,369+0000","service":"ata-subprocess","sample_rate":0.1,"cold_start":true,"function_name":"ATA_Summary","function_memory_size":"10240","function_arn":"arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary","function_request_id":"19e56ed2-3a92-468f-9a7d-554d4f47e86a","base_rows":0,"compare_rows":40,"combined_rows":104,"xray_trace_id":"1-690b4bd6-07f6aa906490d79d4c5f8ee7"}
+2025-11-05T13:07:57.370Z
+{
+    "level": "INFO",
+    "location": "_execute_subprocess_pipeline:1169",
+    "message": "🔧 [SUBPROCESS] Executing pipeline step: calculate_metrics",
+    "timestamp": "2025-11-05 13:07:57,370+0000",
+    "service": "ata-subprocess",
+    "sample_rate": 0.1,
+    "cold_start": true,
+    "function_name": "ATA_Summary",
+    "function_memory_size": "10240",
+    "function_arn": "arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary",
+    "function_request_id": "19e56ed2-3a92-468f-9a7d-554d4f47e86a",
+    "xray_trace_id": "1-690b4bd6-07f6aa906490d79d4c5f8ee7"
+}
+
+
+{"level":"INFO","location":"_execute_subprocess_pipeline:1169","message":"🔧 [SUBPROCESS] Executing pipeline step: calculate_metrics","timestamp":"2025-11-05 13:07:57,370+0000","service":"ata-subprocess","sample_rate":0.1,"cold_start":true,"function_name":"ATA_Summary","function_memory_size":"10240","function_arn":"arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary","function_request_id":"19e56ed2-3a92-468f-9a7d-554d4f47e86a","xray_trace_id":"1-690b4bd6-07f6aa906490d79d4c5f8ee7"}
+2025-11-05T13:07:57.401Z
+[WARNING]	2025-11-05T13:07:57.401Z	19e56ed2-3a92-468f-9a7d-554d4f47e86a	Subprocess: No base day data found
+
+[WARNING] 2025-11-05T13:07:57.401Z 19e56ed2-3a92-468f-9a7d-554d4f47e86a Subprocess: No base day data found
+2025-11-05T13:07:57.401Z
+[WARNING]	2025-11-05T13:07:57.401Z	19e56ed2-3a92-468f-9a7d-554d4f47e86a	Subprocess: No base day data for version 'SCXI11BEI_038.018.00.8.2p18s1_PROD_sdy_XOE' on 2025-11-02 00:00:00
+
+[WARNING] 2025-11-05T13:07:57.401Z 19e56ed2-3a92-468f-9a7d-554d4f47e86a Subprocess: No base day data for version 'SCXI11BEI_038.018.00.8.2p18s1_PROD_sdy_XOE' on 2025-11-02 00:00:00
+2025-11-05T13:07:57.403Z
+{
+    "level": "INFO",
+    "location": "_execute_subprocess_pipeline:1169",
+    "message": "🔧 [SUBPROCESS] Executing pipeline step: apply_decision_rules",
+    "timestamp": "2025-11-05 13:07:57,402+0000",
+    "service": "ata-subprocess",
+    "sample_rate": 0.1,
+    "cold_start": true,
+    "function_name": "ATA_Summary",
+    "function_memory_size": "10240",
+    "function_arn": "arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary",
+    "function_request_id": "19e56ed2-3a92-468f-9a7d-554d4f47e86a",
+    "xray_trace_id": "1-690b4bd6-07f6aa906490d79d4c5f8ee7"
+}
+
+
+{"level":"INFO","location":"_execute_subprocess_pipeline:1169","message":"🔧 [SUBPROCESS] Executing pipeline step: apply_decision_rules","timestamp":"2025-11-05 13:07:57,402+0000","service":"ata-subprocess","sample_rate":0.1,"cold_start":true,"function_name":"ATA_Summary","function_memory_size":"10240","function_arn":"arn:aws:lambda:us-east-1:290406132957:function:ATA_Summary","function_request_id":"19e56ed2-3a92-468f-9a7d-554d4f47e86a","xray_trace_id":"1-690b4bd6-07f6aa906490d79d4c5f8ee7"}
+2025-11-05T13:07:57.403Z
+[WARNING]	2025-11-05T13:07:57.403Z	19e56ed2-3a92-468f-9a7d-554d4f47e86a	Subprocess: No raw details found in metrics result
+
+[WARNING] 2025-11-05T13:07:57.403Z 19e56ed2-3a92-468f-9a7d-554d4f47e86a Subprocess: No raw details found in metrics result
+2025-11-05T13:07:57.403Z
+[INFO] 2025-11-05T13:07:57.403Z 19e56ed2-3a92-468f-9a7d-554d4f47e86a 🏗️ BUILD_PARAMS_INPUT: type=<class 'list'>, keys=not_dict
+2025-11-05T13:07:57.403Z
+🏗️ BUILD_PARAMS_INPUT: type=<class 'list'>, keys=not_dict
+2025-11-05T13:07:57.403Z
+🏗️ HIERARCHICAL_CHECK: has_metric_paths=False, has_speed_test_markers=False, analysis_count=1, feature_name=subprocess
+2025-11-05T13:07:57.403Z
+[INFO]	2025-11-05T13:07:57.403Z	19e56ed2-3a92-468f-9a7d-554d4f47e86a	🏗️ HIERARCHICAL_CHECK: has_metric_paths=False, has_speed_test_markers=False, analysis_count=1, feature_name=subprocess
+
+[INFO] 2025-11-05T13:07:57.403Z 19e56ed2-3a92-468f-9a7d-554d4f47e86a 🏗️ HIERARCHICAL_CHECK: has_metric_paths=False, has_speed_test_markers=False, analysis_count=1, feature_name=subprocess
+2025-11-05T13:07:57.404Z
+Filtered zero-count markers
+2025-11-05T13:07:57.404Z
+[INFO] 2025-11-05T13:07:57.404Z 19e56ed2-3a92-468f-9a7d-554d4f47e86a Filtered zero-count markers
+2025-11-05T13:07:57.404Z
+No parameters built - parameters object is empty
+2025-11-05T13:07:57.404Z
+[WARNING] 2025-11-05T13:07:57.404Z 19e56ed2-3a92-468f-9a7d-554d4f47e86a No parameters built - parameters object is empty

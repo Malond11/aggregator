@@ -1,0 +1,123 @@
+{
+  "id": 37,
+  "type": "table",
+  "title": "Impact Score Distribution - Buckets",
+  "gridPos": {
+    "x": 0,
+    "y": 3,
+    "h": 8,
+    "w": 12
+  },
+  "fieldConfig": {
+    "defaults": {
+      "custom": {
+        "align": "center",
+        "cellOptions": {
+          "type": "auto"
+        },
+        "inspect": false,
+        "filterable": true
+      },
+      "mappings": [],
+      "thresholds": {
+        "mode": "absolute",
+        "steps": [
+          {
+            "color": "seagreen",
+            "value": null
+          },
+          {
+            "color": "yellow",
+            "value": 50
+          },
+          {
+            "color": "red",
+            "value": 70
+          }
+        ]
+      },
+      "color": {
+        "mode": "thresholds"
+      }
+    },
+    "overrides": [
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "Count"
+        },
+        "properties": [
+          {
+            "id": "custom.cellOptions",
+            "value": {
+              "type": "color-background"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "targets": [
+    {
+      "refId": "A",
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "logz-oaas-release-hound-app"
+      },
+      "query": "Attributes.feature:$feature AND Attributes.partner:$partner AND Attributes.impact_score:*",
+      "timeField": "@timestamp",
+      "metrics": [
+        {
+          "id": "1",
+          "type": "count"
+        }
+      ],
+      "bucketAggs": [
+        {
+          "id": "2",
+          "type": "filters",
+          "settings": {
+            "filters": [
+              {
+                "label": "🟢 Low (< 50)",
+                "query": "Attributes.impact_score:[0 TO 50}"
+              },
+              {
+                "label": "🟡 Medium (50 - 70)",
+                "query": "Attributes.impact_score:[50 TO 70}"
+              },
+              {
+                "label": "🔴 High (>= 70)",
+                "query": "Attributes.impact_score:[70 TO *]"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "datasource": {
+    "type": "elasticsearch",
+    "uid": "logz-oaas-release-hound-app"
+  },
+  "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "sortBy": [
+      {
+        "desc": true,
+        "displayName": "Count"
+      }
+    ]
+  },
+  "transformations": [
+    {
+      "id": "organize",
+      "options": {
+        "renameByName": {
+          "filters": "Impact Score Range"
+        }
+      }
+    }
+  ]
+}

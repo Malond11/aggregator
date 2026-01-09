@@ -1,0 +1,25 @@
+
+    {
+      "_id": "68fb5df6fc11f3b94728bc44",
+      "run_id": "rdkb2025-10-23CGM4981COMComcast8.2p5s18.1p11s1DateWise_POD",
+      "base_penetration": "LKG",
+      "base_total_device_count": 415733,
+      "base_version": "CGM4981COM_8.2p5s1_PROD_sey",
+      "base_version_date": "2025-10-23",
+      "compare_date": "2025-10-23",
+      "compare_total_device_count": 1708,
+      "compare_version": "CGM4981COM_8.1p11s1_PROD_sey",
+      "compare_version_date": "2025-10-23",
+      "comparison_type": "Date Wise Comparison",
+      "current_penetration": "EMP2_I2_PP2",
+      "device_name": "TCH XB8",
+      "device_type": "CGM4981COM",
+      "group_name": "EMP2_I2_PP2",
+      "info_text": "",
+      "parameter": "vtc",
+      "partner": "Comcast",
+      "platform": "rdkb",
+      "release_type": "post",
+      "sub_type_name": "POD",
+      "tag_name": "organic"
+    }

@@ -1,0 +1,87 @@
+[
+  {
+    "created_date": "2025-12-03 00:00:00",
+    "timestamp": 1764738000000,
+    "rdk_type": "rdkb",
+    "xconf_group": "general_population",
+    "tenant_id": "default",
+    "feature": "XfinityWifi_Tonnage",
+    "metrics_date": "2025-12-03 00:00:00",
+    "run_id": "rdkb2025-12-03CGM4140COMComcast7.6p7s37.6p10s1DateWise",
+    "comparison_type": "Date Wise Comparison",
+    "attributes": {
+      "base_image_name": "CGM4140COM_7.6p7s3_PROD_sey",
+      "compare_image_name": "CGM4140COM_7.6p10s1_PROD_sey",
+      "model": "CGM4140COM",
+      "base_version": "7.6p7s3",
+      "compare_version": "7.6p10s1",
+      "cmts_type": "unknown",
+      "partner": "Comcast",
+      "region": "unknown",
+      "division": "unknown",
+      "tenure": "unknown",
+      "base_total_count": 2505855,
+      "compare_total_count": 263543
+    },
+    "parameters": {
+      "Secure": {
+        "metrics": {
+          "base_device_count": 519841,
+          "compare_device_count": 52803,
+          "metrics_percentage": -90.1147,
+          "base_percentage": 101970.6352,
+          "compare_percentage": 10080.1082,
+          "base_moving_average": 20.7451,
+          "base_standard_deviation": 0.0,
+          "moving_average": 20.7451,
+          "std_dev": 0.0,
+          "difference": -90.1147,
+          "difference_raw": -0.90115,
+          "decision": "Go",
+          "tickets": "n/a",
+          "base_25_percentile": 0.0912,
+          "base_50_percentile": 1.712,
+          "base_75_percentile": 48.8805,
+          "base_90_percentile": 780.6461,
+          "base_95_percentile": 4492.9624,
+          "base_99_percentile": 52105.4499,
+          "compare_25_percentile": 0.0367,
+          "compare_50_percentile": 1.652,
+          "compare_75_percentile": 26.6359,
+          "compare_90_percentile": 178.4324,
+          "compare_95_percentile": 601.6816,
+          "compare_99_percentile": 5712.5755
+        }
+      },
+      "Unsecured": {
+        "metrics": {
+          "base_device_count": 217511,
+          "compare_device_count": 21846,
+          "metrics_percentage": -90.2289,
+          "base_percentage": 398409.0641,
+          "compare_percentage": 38929.1008,
+          "base_moving_average": 8.6801,
+          "base_standard_deviation": 0.0,
+          "moving_average": 8.6801,
+          "std_dev": 0.0,
+          "difference": -90.22886,
+          "difference_raw": -0.90229,
+          "decision": "Go",
+          "tickets": "n/a",
+          "base_25_percentile": 0.1072,
+          "base_50_percentile": 3.1683,
+          "base_75_percentile": 51.9589,
+          "base_90_percentile": 305.1073,
+          "base_95_percentile": 10725.4217,
+          "base_99_percentile": 218033.4918,
+          "compare_25_percentile": 0.0077,
+          "compare_50_percentile": 0.8517,
+          "compare_75_percentile": 18.549,
+          "compare_90_percentile": 356.1843,
+          "compare_95_percentile": 1143.1935,
+          "compare_99_percentile": 22341.2633
+        }
+      }
+    }
+  }
+]

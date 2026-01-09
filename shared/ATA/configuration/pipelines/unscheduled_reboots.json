@@ -1,0 +1,69 @@
+{
+  "description": "Unscheduled Reboots Analysis Pipeline - Analyzes device reboots outside maintenance windows",
+  "decision_modes": {
+    "pre": {
+      "algorithm": "simplified",
+      "affected_device_count_window": 60,
+      "statistical_analysis_window": 15
+    },
+    "post": {
+      "algorithm": "3sigma",
+      "affected_device_count_window": 1,
+      "statistical_analysis_window": 15
+    },
+    "default": {
+      "algorithm": "simplified",
+      "affected_device_count_window": 1,
+      "statistical_analysis_window": 15
+    }
+  },
+  "decision_mode_field": "release_type",
+  "workflow_coordinator": {
+    "module": "shared.ATA.orchestration.coordinators.unscheduled_reboots_workflow_coordinator",
+    "class": "UnscheduledRebootsWorkflowCoordinator"
+  },
+  "parameters": {
+    "ultra_low_threshold": 0.00021,
+    "date_wise_min_threshold": 0.05,
+    "percentage_diff_threshold": 100,
+    "non_date_wise_diff_threshold": 2,
+    "sigma_multiplier": 3,
+    "maintenance_window_enabled": false,
+    "maintenance_window_start": 6,
+    "maintenance_window_end": 12
+  },
+  "pipeline": [
+    {
+      "step_name": "calculate_unscheduled_reboots_metrics",
+      "description": "Calculate unscheduled reboots metrics with data separation",
+      "module": "shared.ATA.business_logic.unscheduled_reboots.metrics_calculator",
+      "class": "UnscheduledRebootsMetricsCalculator",
+      "method": "calculate_metrics",
+      "dependencies": [],
+      "inputs": [
+        "raw_data",
+        "base_version",
+        "compare_version",
+        "compare_date",
+        "base_version_date",
+        "compare_version_date",
+        "partner",
+        "vtc_entry",
+        "pipeline_parameters"
+      ],
+      "outputs": ["metrics_result"],
+      "error_policy": "fail"
+    },
+    {
+      "step_name": "apply_unscheduled_reboots_decision_rules",
+      "description": "Apply decision rules for unscheduled reboots",
+      "module": "shared.ATA.business_logic.unscheduled_reboots.decision_engine",
+      "class": "UnscheduledRebootsDecisionEngine",
+      "method": "calculate_decision_for_all_markers",
+      "dependencies": [],
+      "inputs": ["metrics_result", "pipeline_parameters"],
+      "outputs": ["final_analysis_results"],
+      "error_policy": "fail"
+    }
+  ]
+}

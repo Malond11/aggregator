@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Universal Hierarchical Schema",
+  "type": "object",
+  "properties": {
+    "speed_test": {
+      "type": "object",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/hierarchicalParameter"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "hierarchicalParameter": {
+      "type": "object",
+      "required": ["parameter", "metrics"],
+      "properties": {
+        "parameter": {
+          "type": "string"
+        },
+        "metrics": {
+          "$ref": "#/definitions/metricsObject"
+        },
+        "levelone": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/levelOneItem"
+          }
+        }
+      }
+    },
+    "levelOneItem": {
+      "type": "object",
+      "required": ["parameter", "metrics"],
+      "properties": {
+        "parameter": {
+          "type": "string"
+        },
+        "metrics": {
+          "$ref": "#/definitions/metricsObject"
+        },
+        "leveltwo": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/levelTwoItem"
+          }
+        }
+      }
+    },
+    "levelTwoItem": {
+      "type": "object",
+      "required": ["parameter", "metrics"],
+      "properties": {
+        "parameter": {
+          "type": "string"
+        },
+        "metrics": {
+          "$ref": "#/definitions/metricsObject"
+        },
+        "levelthree": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/levelThreeItem"
+          }
+        }
+      }
+    },
+    "levelThreeItem": {
+      "type": "object",
+      "required": ["parameter", "metrics"],
+      "properties": {
+        "parameter": {
+          "type": "string"
+        },
+        "metrics": {
+          "$ref": "#/definitions/metricsObject"
+        },
+        "levelfour": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/levelFourItem"
+          }
+        }
+      }
+    },
+    "levelFourItem": {
+      "type": "object",
+      "required": ["parameter", "metrics"],
+      "properties": {
+        "parameter": {
+          "type": "string"
+        },
+        "metrics": {
+          "$ref": "#/definitions/metricsObject"
+        },
+        "levelfive": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/levelFiveItem"
+          }
+        }
+      }
+    },
+    "levelFiveItem": {
+      "type": "object",
+      "required": ["parameter", "metrics"],
+      "properties": {
+        "parameter": {
+          "type": "string"
+        },
+        "metrics": {
+          "$ref": "#/definitions/metricsObject"
+        }
+      }
+    },
+    "metricsObject": {
+      "type": "object",
+      "properties": {
+        "device_reported": {"type": "integer"},
+        "total_reported": {"type": "integer"},
+        "metrics_percentage": {"type": "number"},
+        "metrics_average": {"type": "number"},
+        "metrics_sum": {"type": "number"},
+        "decision": {"type": "string"}
+      }
+    }
+  }
+}

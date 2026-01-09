@@ -1,0 +1,135 @@
+{
+      "_id": "4fd72cff-ab9f-46e9-aedf-2ada3616dff6",
+      "xconf_group": "general_population_POD",
+      "attributes": {
+        "partner": "comcast",
+        "imageName": "CGM601TCOM_8.2p5s1_PROD_sey",
+        "model": "CGM601TCOM",
+        "version": "8.2p5s1",
+        "cmts_type": "n/a",
+        "region": "n/a",
+        "division": "n/a",
+        "tenure": "n/a"
+      },
+      "metrics_date": "2025-11-16T00:00:00",
+      "feature": "all_issues_error_compare",
+      "created_date": "2025-11-17T00:00:00",
+      "parameters": {
+        "SYS_INFO_WCrequest": {
+          "parameter": "SYS_INFO_WCrequest",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 1,
+            "metrics_percentage": 10000.0,
+            "metrics_average": 100.0,
+            "metrics_sum": 100.0,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "WIFI_INFO_Zero_6G_Clients": {
+          "parameter": "WIFI_INFO_Zero_6G_Clients",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 1,
+            "metrics_percentage": 10000.0,
+            "metrics_average": 100.0,
+            "metrics_sum": 100.0,
+            "metrics_25_percentile": 1.03,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 2.0
+          }
+        },
+        "SYS_INFO_LOGS_UPLOADED": {
+          "parameter": "SYS_INFO_LOGS_UPLOADED",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 1,
+            "metrics_percentage": 10000.0,
+            "metrics_average": 100.0,
+            "metrics_sum": 100.0,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_INFO_HeartBeat": {
+          "parameter": "SYS_INFO_HeartBeat",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 1,
+            "metrics_percentage": 10000.0,
+            "metrics_average": 100.0,
+            "metrics_sum": 100.0,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "WIFI_WARN_FramecmdFail": {
+          "parameter": "WIFI_WARN_FramecmdFail",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 1,
+            "metrics_percentage": 10000.0,
+            "metrics_average": 100.0,
+            "metrics_sum": 100.0,
+            "metrics_25_percentile": 205.36,
+            "metrics_50_percentile": 249.4,
+            "metrics_75_percentile": 252.88,
+            "metrics_90_percentile": 257.0,
+            "metrics_95_percentile": 259.0,
+            "metrics_99_percentile": 271.0
+          }
+        },
+        "WIFI_INFO_4W_Hndske_Tmout": {
+          "parameter": "WIFI_INFO_4W_Hndske_Tmout",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 1,
+            "metrics_percentage": 10000.0,
+            "metrics_average": 100.0,
+            "metrics_sum": 100.0,
+            "metrics_25_percentile": 2.0,
+            "metrics_50_percentile": 2.0,
+            "metrics_75_percentile": 2.0,
+            "metrics_90_percentile": 2.0,
+            "metrics_95_percentile": 2.0,
+            "metrics_99_percentile": 2.0
+          }
+        },
+        "WIFI_INFO_clientdisconnect": {
+          "parameter": "WIFI_INFO_clientdisconnect",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 1,
+            "metrics_percentage": 10000.0,
+            "metrics_average": 100.0,
+            "metrics_sum": 100.0,
+            "metrics_25_percentile": 1.22,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 2.0,
+            "metrics_95_percentile": 3.0,
+            "metrics_99_percentile": 3.0
+          }
+        }
+      },
+      "rdk_type": "rdkb",
+      "tenant_id": "default",
+      "timestamp": 1763337600000,
+      "uuid": "5e969c40-5a51-45e5-90d1-97a4923a43f4"
+    }

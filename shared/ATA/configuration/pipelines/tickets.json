@@ -1,0 +1,70 @@
+{
+    "description": "Tickets Analysis Pipeline - Analyzes customer support ticket data to determine if software versions cause increased support tickets.",
+    "decision_modes": {
+        "pre": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        },
+        "post": {
+            "algorithm": "3sigma",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 1
+        },
+        "default": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 1
+        }
+    },
+    "decision_mode_field": "release_type",
+    "parameters": {
+        "TICKETS_THRESHOLD": 1,
+        "CONFIG_ATA_STD_MULTIPLIER": 3.0,
+        "CONFIG_ATA_MIN_DEVICE_THRESHOLD": 0
+    },
+    "pipeline": [
+        {
+            "step_name": "calculate_metrics",
+            "description": "Calculates tickets metrics using legacy data processing (Phase 1 compatible).",
+            "module": "shared.ATA.business_logic.tickets.metrics_calculator",
+            "class": "TicketsMetricsCalculator",
+            "method": "calculate_metrics",
+            "dependencies": [
+                "logger"
+            ],
+            "inputs": [
+                "raw_data",
+                "base_version",
+                "compare_version",
+                "compare_date",
+                "base_version_date",
+                "compare_version_date",
+                "partner",
+                "vtc_entry",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "metrics_result"
+            ]
+        },
+        {
+            "step_name": "apply_decision_rules",
+            "description": "Applies legacy decision logic (Phase 1 compatible).",
+            "module": "shared.ATA.business_logic.tickets.decision_engine",
+            "class": "TicketsDecisionEngine",
+            "method": "calculate_decision_for_all_markers",
+            "dependencies": [
+                "logger"
+            ],
+            "inputs": [
+                "metrics_result",
+                "pipeline_parameters",
+                "vtc_entry"
+            ],
+            "outputs": [
+                "final_analysis_results"
+            ]
+        }
+    ]
+}

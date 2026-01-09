@@ -1,0 +1,99 @@
+{
+    "description": "Data Load Average analysis pipeline with dynamic algorithm selection",
+    "decision_modes": {
+        "pre": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 60,
+            "statistical_analysis_window": 15
+        },
+        "post": {
+            "algorithm": "3sigma",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        },
+        "default": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        }
+    },
+    "decision_mode_field": "release_type",
+    "parameters": {
+        "percentage_diff_threshold": 10,
+        "min_device_count": 100,
+        "sigma_multiplier": 3,
+        "ultra_low_threshold": 0.0001,
+        "load_ranges": [
+            {
+                "min": 0,
+                "max": 1,
+                "label": "System Load Average 0-1"
+            },
+            {
+                "min": 1,
+                "max": 2,
+                "label": "System Load Average 1-2"
+            },
+            {
+                "min": 2,
+                "max": 3,
+                "label": "System Load Average 2-3"
+            },
+            {
+                "min": 3,
+                "max": 4,
+                "label": "System Load Average 3-4"
+            },
+            {
+                "min": 4,
+                "max": null,
+                "label": "System Load Average 4+"
+            }
+        ]
+    },
+    "pipeline": [
+        {
+            "step_name": "calculate_metrics",
+            "module": "shared.ATA.business_logic.data_load_average.metrics_calculator",
+            "class": "DataLoadAverageMetricsCalculator",
+            "method": "calculate_metrics",
+            "dependencies": [
+                "connection_manager",
+                "data_fetcher",
+                "logger"
+            ],
+            "inputs": [
+                "raw_data",
+                "base_version",
+                "compare_version",
+                "compare_date",
+                "base_version_date",
+                "compare_version_date",
+                "partner",
+                "vtc_entry",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "metrics_result"
+            ],
+            "error_policy": "fail"
+        },
+        {
+            "step_name": "apply_decision_rules",
+            "module": "shared.ATA.business_logic.data_load_average.decision_engine",
+            "class": "DataLoadAverageDecisionEngine",
+            "method": "calculate_decision_for_all_markers",
+            "dependencies": [
+                "logger"
+            ],
+            "inputs": [
+                "metrics_result",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "final_analysis_results"
+            ],
+            "error_policy": "fail"
+        }
+    ]
+}

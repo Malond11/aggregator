@@ -1,0 +1,33 @@
+{
+  "_id": "sample-cir-base",
+  "xconf_group": "general_population_POD",
+  "attributes": {
+    "partner": "comcast",
+    "imageName": "SAMPLE_BASE_IMAGE",
+    "model": "SAMPLE_MODEL",
+    "version": "SAMPLE_BASE",
+    "cmts_type": "n/a",
+    "region": "n/a",
+    "division": "n/a",
+    "tenure": "n/a"
+  },
+  "metrics_date": "2025-10-21T00:00:00",
+  "feature": "cir",
+  "created_date": "2025-10-23T00:00:00",
+  "parameters": {
+    "SAMPLE_PARAM": {
+      "parameter": "SAMPLE_PARAM",
+      "metrics": {
+        "device_reported": 32,
+        "total_reported": 720,
+        "metrics_percentage": 4.44,
+        "metrics_average": 0.444,
+        "metrics_sum": 0.444
+      }
+    }
+  },
+  "rdk_type": "rdkb",
+  "tenant_id": "default",
+  "timestamp": 1761177600000,
+  "uuid": "sample-cir-base"
+}

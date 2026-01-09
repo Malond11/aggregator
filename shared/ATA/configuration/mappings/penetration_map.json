@@ -1,0 +1,23 @@
+{
+    "penetration_map": {
+        "PI30": "pi30",
+        "ILKG": "internals_lkg",
+        "I1": "I1",
+        "I2": "I2",
+        "PP1": "PP1",
+        "PP2": "PP2",
+        "PPLKG": "PPLKG",
+        "EMP1": "EMP1",
+        "EMP2": "EMP2",
+        "LKG": "general_population",
+        "EMPLKG": "EMPLKG",
+        "ENTOS": "ENTOS",
+        "mapt1K": "mapt1K",
+        "LABTRIALS": "LabTrials",
+        "TECHTRIALS": "TechTrials",
+        "MARKETTRIALS": "MarketTrials",
+        "general_population": "general_population"
+    },
+    "sub_types": ["ewan", "mapt", "pod", "fdx"],
+    "tag_types": ["gpon"]
+}

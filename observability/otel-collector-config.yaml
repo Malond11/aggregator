@@ -1,0 +1,93 @@
+receivers:
+  # OTLP receivers for traces and metrics
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+  # Prometheus receiver for scraping metrics
+  prometheus:
+    config:
+      scrape_configs:
+        - job_name: 'otel-collector'
+          scrape_interval: 15s
+          static_configs:
+            - targets: ['localhost:8888']
+
+processors:
+  # Batch processor for better performance
+  batch:
+    send_batch_size: 1024
+    timeout: 10s
+
+  # Memory limiter to prevent OOM
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 512
+    spike_limit_mib: 128
+
+  # Attributes processor for enrichment
+  attributes:
+    actions:
+      - key: service.name
+        value: ata-analysis
+        action: insert
+      - key: environment
+        value: local-testing
+        action: insert
+
+  # Resource detection
+  resourcedetection:
+    detectors: [env, system]
+    timeout: 2s
+
+exporters:
+  # Elasticsearch exporter for logs only
+  elasticsearch:
+    endpoints:
+      - http://elasticsearch:9200
+    logs_index: "ata-logs"
+    retry:
+      enabled: true
+      initial_interval: 5s
+      max_interval: 30s
+    sending_queue:
+      enabled: true
+      num_consumers: 10
+      queue_size: 5000
+
+  # Prometheus exporter for metrics
+  prometheus:
+    endpoint: "0.0.0.0:8889"
+
+  # Logging exporter for debugging
+  logging:
+    loglevel: debug
+
+extensions:
+  # Health check endpoint
+  health_check:
+    endpoint: :13133
+
+service:
+  extensions: [health_check]
+  pipelines:
+    # Traces pipeline (debug logging only, not stored in Elasticsearch)
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, batch, attributes, resourcedetection]
+      exporters: [logging]
+
+    # Metrics pipeline
+    metrics:
+      receivers: [otlp, prometheus]
+      processors: [memory_limiter, batch, attributes, resourcedetection]
+      exporters: [prometheus, logging]
+
+    # Logs pipeline
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, batch, attributes, resourcedetection]
+      exporters: [elasticsearch, logging]

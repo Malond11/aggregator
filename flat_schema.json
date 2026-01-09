@@ -1,0 +1,75 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": ["created_date", "timestamp", "rdk_type", "xconf_group", "tenant_id", "feature", "metrics_date", "run_id", "attributes", "parameters"],
+    "properties": {
+      "created_date": {"bsonType": "date"},
+      "timestamp": {"bsonType": "long"},
+      "rdk_type": {"bsonType": "string"},
+      "xconf_group": {"bsonType": "string"},
+      "tenant_id": {"bsonType": "string"},
+      "feature": {"bsonType": "string"},
+      "metrics_date": {"bsonType": "date"},
+      "run_id": {"bsonType": "string"},
+      "comparison_type": {"bsonType": "string"},
+      
+      "attributes": {
+        "bsonType": "object",
+        "required": ["base_image_name", "compare_image_name", "model", "base_version", "compare_version", "cmts_type", "partner", "region", "division", "tenure", "base_total_count", "compare_total_count"],
+        "properties": {
+          "base_image_name": {"bsonType": "string"},
+          "compare_image_name": {"bsonType": "string"},
+          "model": {"bsonType": "string"},
+          "base_version": {"bsonType": "string"},
+          "compare_version": {"bsonType": "string"},
+          "cmts_type": {"bsonType": "string"},
+          "partner": {"bsonType": "string"},
+          "region": {"bsonType": "string"},
+          "division": {"bsonType": "string"},
+          "tenure": {"bsonType": "string"},
+          "base_total_count": {"bsonType": "int"},
+          "compare_total_count": {"bsonType": "int"},
+          "xconf_group_normalized": {"bsonType": "string"}
+        }
+      },
+      
+      "parameters": {
+        "bsonType": "object",
+        "additionalProperties": {
+          "bsonType": "object",
+          "required": ["metrics"],
+          "properties": {
+            "metrics": {
+              "bsonType": "object",
+              "required": [
+                "base_device_count", "compare_device_count", "base_percentage", 
+                "compare_percentage", "metrics_percentage", "base_moving_average",
+                "base_standard_deviation", "moving_average", "std_dev", 
+                "difference", "decision", "tickets"
+              ],
+              "properties": {
+                "base_device_count": {"bsonType": "int"},
+                "compare_device_count": {"bsonType": "int"},
+                "base_percentage": {"bsonType": "double"},
+                "compare_percentage": {"bsonType": "double"},
+                "metrics_percentage": {"bsonType": "double"},
+                "base_moving_average": {"bsonType": "double"},
+                "base_standard_deviation": {"bsonType": "double"},
+                "moving_average": {"bsonType": "double"},
+                "std_dev": {"bsonType": "double"},
+                "difference": {"bsonType": "double"},
+                "decision": {"bsonType": "string"},
+                "tickets": {"bsonType": "string"},
+                "base_count_by_occurance": {"bsonType": "int"},
+                "compare_count_by_occurance": {"bsonType": "int"},
+                "base_reboot_perc_by_occurance": {"bsonType": "double"},
+                "compare_reboot_perc_by_occurance": {"bsonType": "double"},
+                "impact_score": {"bsonType": "double"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

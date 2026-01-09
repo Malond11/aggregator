@@ -1,0 +1,82 @@
+{
+    "description": "Crashes analysis pipeline - refactored to match web_config pattern",
+    "parameters": {
+        "ultra_low_threshold": 0.00021,
+        "date_wise_min_threshold": 0.05,
+        "percentage_diff_threshold": 100.0,
+        "non_date_wise_diff_threshold": 2,
+        "sigma_multiplier": 3,
+        "min_device_count": 0,
+        "statistical_analysis_window": 7
+    },
+    "decision_modes": {
+        "pre": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 15,
+            "statistical_analysis_window": 15,
+            "note": "For PRE-release: base version uses BACKWARD window (base_version_date - N days to base_version_date) where N=affected_device_count_window, for averaging affected counts and statistics. Compare version uses SINGLE DAY only (compare_version_date) for 1:1 mapping with daily_metrics. The window size is fully configurable - adjust affected_device_count_window to control how much historical data is used for base version averaging. Legacy mode (single raw_data) does not fully support PRE-release and will use single day for both versions."
+        },
+        "post": {
+            "algorithm": "3sigma",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 7
+        },
+        "default": {
+            "algorithm": "3sigma",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 7
+        }
+    },
+    "decision_mode_field": "release_type",
+    "hierarchical_settings": {
+        "enabled": true,
+        "max_levels": 3,
+        "aggregation_method": "conservative"
+    },
+    "pipeline": [
+        {
+            "step_name": "calculate_metrics",
+            "module": "shared.ATA.business_logic.crashes.metrics_calculator",
+            "class": "CrashesMetricsCalculator",
+            "method": "calculate_metrics",
+            "dependencies": [
+                "data_fetcher",
+                "connection_manager",
+                "logger"
+            ],
+            "inputs": [
+                "raw_data",
+                "base_raw_data",
+                "compare_raw_data",
+                "base_version",
+                "compare_version",
+                "compare_date",
+                "base_version_date",
+                "compare_version_date",
+                "partner",
+                "vtc_entry",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "metrics_result"
+            ]
+        },
+        {
+            "step_name": "make_decision",
+            "module": "shared.ATA.business_logic.crashes.decision_engine",
+            "class": "CrashesDecisionEngine",
+            "method": "make_decision",
+            "dependencies": [
+                "logger"
+            ],
+            "inputs": [
+                "metrics_result",
+                "pipeline_parameters",
+                "vtc_entry"
+            ],
+            "outputs": [
+                "final_analysis_results"
+            ]
+        }
+    ]
+}

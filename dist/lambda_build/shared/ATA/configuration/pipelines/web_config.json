@@ -1,0 +1,87 @@
+{
+    "description": "Web Configuration failure analysis pipeline with dynamic algorithm selection and statistical thresholds",
+    "decision_modes": {
+        "pre": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 60,
+            "statistical_analysis_window": 15
+        },
+        "post": {
+            "algorithm": "3sigma",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        },
+        "default": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        }
+    },
+    "decision_mode_field": "release_type",
+    "hierarchical_settings": {
+        "enabled": true,
+        "max_depth": 3,
+        "path_separator": "/",
+        "aggregation_mode": "conservative",
+        "levels": {
+            "0": "web_config_metric",
+            "1": "error_code",
+            "2": "sub_error_detail"
+        }
+    },
+    "parameters": {
+        "ultra_low_threshold": 0.00021,
+        "date_wise_min_threshold": 0.05,
+        "percentage_diff_threshold": 100,
+        "non_date_wise_diff_threshold": 2,
+        "sigma_multiplier": 3,
+        "min_device_count": 10
+    },
+    "pipeline": [
+        {
+            "step_name": "calculate_metrics",
+            "description": "Calculates web config failure metrics with statistical analysis including moving averages and standard deviations",
+            "module": "shared.ATA.business_logic.web_config.metrics_calculator",
+            "class": "WebConfigMetricsCalculator",
+            "method": "calculate_metrics",
+            "dependencies": [
+                "data_fetcher",
+                "connection_manager",
+                "logger"
+            ],
+            "inputs": [
+                "raw_data",
+                "base_version",
+                "compare_version",
+                "compare_date",
+                "base_version_date",
+                "compare_version_date",
+                "partner",
+                "vtc_entry",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "metrics_result"
+            ]
+        },
+        {
+            "step_name": "apply_decision_rules",
+            "description": "Applies complex web config decision rules with dynamic algorithm selection (simplified vs 3-sigma)",
+            "module": "shared.ATA.business_logic.web_config.decision_engine",
+            "class": "WebConfigDecisionEngine",
+            "method": "make_decision",
+            "dependencies": [
+                "logger"
+            ],
+            "inputs": [
+                "metrics_result",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "final_analysis_results"
+            ]
+        }
+    ],
+    "error_policy": "fail",
+    "timeout": 300
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "feature": "xfinitywifi_tonnage",
+    "status": "PASSED",
+    "result": {
+      "status": "success",
+      "total_results": 0,
+      "results": [],
+      "stored_ids": [],
+      "schema_version": "5.0.0",
+      "storage_summary": {
+        "status": "skipped"
+      },
+      "database_statistics": {
+        "total_queries_executed": 3,
+        "total_queries": 3,
+        "total_documents": 4,
+        "total_duration_ms": 0.0,
+        "total_duration_seconds": 0.0,
+        "average_query_ms": 0.0,
+        "queries_per_second": 0.0,
+        "last_query": null
+      }
+    },
+    "validation": {
+      "total_parameters_checked": 0,
+      "mismatches": [],
+      "base_validation": {
+        "checked": 0,
+        "matched": 0,
+        "missing": 0
+      },
+      "compare_validation": {
+        "checked": 0,
+        "matched": 0,
+        "missing": 0
+      }
+    },
+    "errors": []
+  }
+]

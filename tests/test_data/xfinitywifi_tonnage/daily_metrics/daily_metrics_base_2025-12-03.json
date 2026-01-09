@@ -1,0 +1,55 @@
+{
+      "_id": "063a75cb-f022-42a8-9ec6-1f99b1c47b6f",
+      "xconf_group": "general_population",
+      "attributes": {
+        "partner": "comcast",
+        "imageName": "CGM4140COM_7.6P7S3_PROD_SEY",
+        "model": "CGM4140COM",
+        "version": "7.6P7S3",
+        "cmts_type": "n/a",
+        "region": "n/a",
+        "division": "n/a",
+        "tenure": "n/a"
+      },
+      "metrics_date": "2025-12-03T00:00:00",
+      "feature": "XfinityWifi_Tonnage",
+      "created_date": "2025-12-04T00:00:00",
+      "parameters": {
+        "Secure": {
+          "parameter": "Secure",
+          "metrics": {
+            "device_reported": 519841,
+            "total_reported": 2505855,
+            "metrics_percentage": 10197063.52,
+            "metrics_average": 101970.6352,
+            "metrics_sum": 101970.6352,
+            "metrics_25_percentile": 0.09115700790265557,
+            "metrics_50_percentile": 1.7120140326858728,
+            "metrics_75_percentile": 48.88050825698216,
+            "metrics_90_percentile": 780.6461213559186,
+            "metrics_95_percentile": 4492.962351672429,
+            "metrics_99_percentile": 52105.44988363154
+          }
+        },
+        "Unsecured": {
+          "parameter": "Unsecured",
+          "metrics": {
+            "device_reported": 217511,
+            "total_reported": 2505855,
+            "metrics_percentage": 39840906.41,
+            "metrics_average": 398409.0641,
+            "metrics_sum": 398409.0641,
+            "metrics_25_percentile": 0.10715836291718814,
+            "metrics_50_percentile": 3.168331445505222,
+            "metrics_75_percentile": 51.958906704663406,
+            "metrics_90_percentile": 305.1073008487001,
+            "metrics_95_percentile": 10725.42171028898,
+            "metrics_99_percentile": 218033.4918498029
+          }
+        }
+      },
+      "rdk_type": "rdkb",
+      "tenant_id": "default",
+      "timestamp": 1764806400000,
+      "uuid": "96714a92-cba4-43c5-8a69-da9a531c3f8b"
+    }

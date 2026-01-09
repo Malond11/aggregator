@@ -1,0 +1,33 @@
+{
+  "_id": "sample-web_config-base",
+  "xconf_group": "general_population_POD",
+  "attributes": {
+    "partner": "comcast",
+    "imageName": "SAMPLE_BASE_IMAGE",
+    "model": "SAMPLE_MODEL",
+    "version": "SAMPLE_BASE",
+    "cmts_type": "n/a",
+    "region": "n/a",
+    "division": "n/a",
+    "tenure": "n/a"
+  },
+  "metrics_date": "2025-10-21T00:00:00",
+  "feature": "web_config",
+  "created_date": "2025-10-23T00:00:00",
+  "parameters": {
+    "SAMPLE_PARAM": {
+      "parameter": "SAMPLE_PARAM",
+      "metrics": {
+        "device_reported": 22,
+        "total_reported": 640,
+        "metrics_percentage": 3.44,
+        "metrics_average": 0.344,
+        "metrics_sum": 0.344
+      }
+    }
+  },
+  "rdk_type": "rdkb",
+  "tenant_id": "default",
+  "timestamp": 1761177600000,
+  "uuid": "sample-web_config-base"
+}

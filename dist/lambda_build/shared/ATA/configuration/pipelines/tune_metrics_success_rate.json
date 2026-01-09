@@ -1,0 +1,111 @@
+{
+  "feature_name": "tune_metrics_success_rate",
+  "enabled": true,
+  "version": "2.0",
+  "description": "Tune metrics success rate analysis with complete data separation and schema compliance",
+
+  "data_requirements": {
+    "feature": "tune_metrics_success_rate",
+    "collection": "daily_metrics",
+    "schema_type": "flat",
+    "required_fields": [
+      "all_fields",
+      "code",
+      "count",
+      "metrics_average",
+      "metrics_date"
+    ],
+    "description": "Uses flat schema with dynamic marker discovery from 'code' column"
+  },
+
+  "decision_modes": {
+    "pre": {
+      "algorithm": "simplified",
+      "affected_device_count_window": 60,
+      "statistical_analysis_window": 15,
+      "description": "Pre-release: 60-day averaging for affected counts, 15-day statistics"
+    },
+    "post": {
+      "algorithm": "3sigma",
+      "affected_device_count_window": 1,
+      "statistical_analysis_window": 1,
+      "description": "Post-release: single-day affected counts, 15-day statistics"
+    }
+  },
+
+  "parameters": {
+    "go_threshold": -0.1,
+    "investigation_threshold": -0.2,
+    "sigma_multiplier": 3,
+    "min_device_count": 100,
+    "inverse_logic": true,
+    "description": "Drops in success rate are favorable (inverse logic), markers discovered dynamically from data"
+  },
+
+  "modules": {
+    "metrics_calculator": {
+      "module": "shared.ATA.business_logic.tune_metrics_success_rate.metrics_calculator",
+      "class": "TuneMetricsSuccessRateMetricsCalculator",
+      "methods": {
+        "primary": "calculate_metrics_separated",
+        "fallback": "calculate_metrics"
+      }
+    },
+    "decision_engine": {
+      "module": "shared.ATA.business_logic.tune_metrics_success_rate.decision_engine",
+      "class": "TuneMetricsSuccessRateDecisionEngine",
+      "methods": {
+        "primary": "make_decision",
+        "calculate": "calculate_decision_for_all_markers"
+      }
+    },
+    "workflow_coordinator": {
+      "module": "shared.ATA.orchestration.coordinators.tune_metrics_success_rate_workflow_coordinator",
+      "class": "TuneMetricsSuccessRateWorkflowCoordinator",
+      "methods": {
+        "primary": "process_vtc_entries",
+        "single": "process_single_vtc_entry"
+      }
+    }
+  },
+
+  "output_schema": {
+    "format": "ATA_RESULT_SCHEMA",
+    "version": "2.0",
+    "required_fields": ["feature", "metrics_date", "attributes", "parameters"],
+    "parameter_structure": {
+      "marker_name": {
+        "metrics": {
+          "decision": "string",
+          "base_device_count": "integer",
+          "compare_device_count": "integer",
+          "metrics_percentage": "float",
+          "base_percentage": "float",
+          "compare_percentage": "float",
+          "difference": "float",
+          "moving_average": "float",
+          "std_dev": "float",
+          "algorithm": "string",
+          "decision_reason": "string",
+          "tickets": "string"
+        }
+      }
+    }
+  },
+
+  "validation": {
+    "min_data_points": 1,
+    "required_time_range": "dynamic",
+    "data_separation": "mandatory",
+    "version_specific_dates": true,
+    "empty_result_filtering": true
+  },
+
+  "metadata": {
+    "created": "2025-09-22",
+    "last_updated": "2025-09-22",
+    "author": "ATA Team",
+    "parity_with": "all_issues_error_compare",
+    "notes": "Full feature parity implementation with data separation and schema compliance"
+  }
+}

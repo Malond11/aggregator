@@ -1,0 +1,727 @@
+#!/usr/bin/env python3
+"""
+Lambda Extension for ATA Platform Monitoring
+
+Captures Lambda platform events (REPORT, timeout, OOM) and forwards to OTEL endpoint
+with full ATA context (feature, partner, platform, run_id) for Grafana dashboards.
+
+Part of otel-generic-lambda-LAYER-v2
+
+Features:
+- Platform metrics: duration, memory, billed duration, cold start
+- Derived metrics: cost estimation, timeout proximity, memory headroom, efficiency score
+- ATA context: reads /tmp/ata_context.json written by the app for feature/partner correlation
+- Fault classification: accurate timeout vs OOM detection
+
+NOTE: Uses only Python standard library (no external dependencies like 'requests')
+      because Lambda extensions run in a separate process without access to /opt/python/
+"""
+
+import os
+import sys
+import json
+import signal
+import socket
+import time
+import urllib.request
+import urllib.error
+from http.server import HTTPServer, BaseHTTPRequestHandler
+from threading import Thread, Event
+from datetime import datetime
+
+# Configuration from environment (same as OTEL layer)
+OTEL_ENDPOINT = os.environ.get('OTEL_EXPORTER_OTLP_ENDPOINT', 'http://localhost:4318').rstrip('/')
+SERVICE_NAME = os.environ.get('OTEL_SERVICE_NAME', 'ata-analysis')
+ENVIRONMENT = os.environ.get('ENVIRONMENT', 'production')
+OTEL_TIMEOUT = float(os.environ.get('OTEL_EXTENSION_TIMEOUT', '5'))
+
+# Lambda function identity (available as env vars)
+FUNCTION_NAME = os.environ.get('AWS_LAMBDA_FUNCTION_NAME', 'unknown')
+FUNCTION_VERSION = os.environ.get('AWS_LAMBDA_FUNCTION_VERSION', '$LATEST')
+FUNCTION_MEMORY = int(os.environ.get('AWS_LAMBDA_FUNCTION_MEMORY_SIZE', '0'))
+FUNCTION_TIMEOUT = int(os.environ.get('AWS_LAMBDA_FUNCTION_TIMEOUT', '900'))  # Default 15 min
+AWS_REGION = os.environ.get('AWS_REGION', 'unknown')
+
+# Lambda pricing (us-east-1, adjust if needed)
+GB_SECOND_PRICE = 0.0000166667
+REQUEST_PRICE = 0.0000002
+
+# ATA context file path (written by app, read by extension)
+ATA_CONTEXT_FILE = '/tmp/ata_context.json'
+
+# OTLP headers (e.g., Authorization) same as app OTEL exporters
+OTEL_HEADERS = {}
+headers_env = os.environ.get('OTEL_EXPORTER_OTLP_HEADERS', '')
+if headers_env:
+    for pair in headers_env.split(','):
+        if '=' in pair:
+            key, value = pair.split('=', 1)
+            OTEL_HEADERS[key.strip()] = value.strip()
+
+# Lambda Extension API endpoints
+LAMBDA_RUNTIME_API = os.environ.get('AWS_LAMBDA_RUNTIME_API')
+if not LAMBDA_RUNTIME_API:
+    print("[Extension] ERROR: AWS_LAMBDA_RUNTIME_API not set. Not running in Lambda environment.", flush=True)
+    sys.exit(1)
+
+EXTENSION_API_BASE = f'http://{LAMBDA_RUNTIME_API}/2020-01-01/extension'
+TELEMETRY_API_BASE = f'http://{LAMBDA_RUNTIME_API}/2022-07-01/telemetry'
+
+# Global state
+extension_id = None
+shutdown_event = Event()
+
+
+def get_ata_context():
+    """
+    Read ATA context written by the application.
+    
+    The app writes context to /tmp/ata_context.json at invocation start.
+    This allows platform logs to include ATA fields (feature, partner, etc.)
+    for direct filtering in Grafana without joins.
+    
+    Returns:
+        dict: ATA context or empty dict if not available
+    """
+    try:
+        with open(ATA_CONTEXT_FILE, 'r') as f:
+            ctx = json.load(f)
+            return ctx if isinstance(ctx, dict) else {}
+    except (FileNotFoundError, json.JSONDecodeError, PermissionError):
+        return {}
+
+
+class TelemetryHandler(BaseHTTPRequestHandler):
+    """HTTP handler that receives telemetry from Lambda Telemetry API."""
+    
+    # Track events for debugging
+    total_events_received = 0
+    platform_events_forwarded = 0
+    event_types_seen = set()
+    
+    def do_POST(self):
+        """Handle incoming telemetry events."""
+        try:
+            content_length = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(content_length)
+            events = json.loads(body)
+            
+            TelemetryHandler.total_events_received += len(events)
+            
+            # List all event types in this batch
+            event_types = [e.get('type', 'unknown') for e in events]
+            print(f"[Extension] HTTP batch: {len(events)} events - types: {event_types}", flush=True)
+            
+            platform_count = 0
+            for event in events:
+                event_type = event.get('type', '')
+                TelemetryHandler.event_types_seen.add(event_type)
+                
+                # ONLY process platform events (ignore function logs)
+                if event_type.startswith('platform'):
+                    platform_count += 1
+                    forward_platform_event_to_otel(event)
+            
+            TelemetryHandler.platform_events_forwarded += platform_count
+            print(f"[Extension] Batch complete: forwarded {platform_count} platform events "
+                  f"(total: {TelemetryHandler.platform_events_forwarded})", flush=True)
+            
+            self.send_response(200)
+            self.end_headers()
+            
+        except Exception as e:
+            print(f"[Extension] Error handling telemetry: {e}", flush=True)
+            import traceback
+            traceback.print_exc()
+            self.send_response(500)
+            self.end_headers()
+    
+    def log_message(self, format, *args):
+        """Suppress HTTP server logs."""
+        pass
+
+
+def forward_platform_event_to_otel(event):
+    """Forward Lambda platform event to OTEL endpoint."""
+    event_type = event.get('type', '')
+    record = event.get('record', {})
+    
+    # Special logging for the critical platform.report event
+    if event_type == 'platform.report':
+        metrics = record.get('metrics', {})
+        print(f"[Extension] 📊 PLATFORM.REPORT received: duration={metrics.get('durationMs')}ms, "
+              f"memory={metrics.get('maxMemoryUsedMB')}MB, billed={metrics.get('billedDurationMs')}ms", flush=True)
+    
+    print(f"[Extension] Forwarding {event_type} to {OTEL_ENDPOINT}/v1/logs ...", flush=True)
+    try:
+        timestamp = event.get('time', '')
+        
+        # Build OTEL log payload
+        log_payload = {
+            'resourceLogs': [{
+                'resource': {
+                    'attributes': [
+                        {'key': 'service.name', 'value': {'stringValue': SERVICE_NAME}},
+                        {'key': 'service.environment', 'value': {'stringValue': ENVIRONMENT}},
+                        {'key': 'service.type', 'value': {'stringValue': 'lambda'}},
+                        {'key': 'cloud.region', 'value': {'stringValue': AWS_REGION}},
+                        {'key': 'faas.name', 'value': {'stringValue': FUNCTION_NAME}},
+                        {'key': 'faas.version', 'value': {'stringValue': FUNCTION_VERSION}},
+                    ]
+                },
+                'scopeLogs': [{
+                    'scope': {'name': 'lambda-platform-extension', 'version': '2.2.0'},
+                    'logRecords': [{
+                        'timeUnixNano': str(int(parse_timestamp(timestamp) * 1e9)),
+                        'severityText': get_severity(event_type),
+                        'severityNumber': get_severity_number(event_type),
+                        'body': {'stringValue': format_message(event_type, record)},
+                        'attributes': build_attributes(event_type, record)
+                    }]
+                }]
+            }]
+        }
+        
+        # Send to OTEL endpoint using urllib (standard library)
+        # NOTE: OTLP/HTTP supports both protobuf and JSON formats:
+        # - application/x-protobuf (default for SDK exporters)
+        # - application/json (what we're using since we can't easily do protobuf)
+        # The collector SHOULD accept JSON if properly configured.
+        headers = {'Content-Type': 'application/json'}
+        headers.update(OTEL_HEADERS)
+        
+        data = json.dumps(log_payload).encode('utf-8')
+        
+        # Debug: log payload details for platform.report
+        if event_type == 'platform.report':
+            print(f"[Extension] DEBUG: POST {OTEL_ENDPOINT}/v1/logs", flush=True)
+            print(f"[Extension] DEBUG: Content-Type: {headers.get('Content-Type')}", flush=True)
+            print(f"[Extension] DEBUG: Payload size: {len(data)} bytes", flush=True)
+            # Log sample attributes (not full payload to avoid huge logs)
+            attrs = log_payload.get('resourceLogs', [{}])[0].get('scopeLogs', [{}])[0].get('logRecords', [{}])[0].get('attributes', [])
+            attr_keys = [a.get('key') for a in attrs[:10]]
+            print(f"[Extension] DEBUG: Attribute keys (first 10): {attr_keys}", flush=True)
+        req = urllib.request.Request(
+            f'{OTEL_ENDPOINT}/v1/logs',
+            data=data,
+            headers=headers,
+            method='POST'
+        )
+        
+        try:
+            with urllib.request.urlopen(req, timeout=OTEL_TIMEOUT) as response:
+                response_body = response.read().decode('utf-8', errors='replace')
+                if response.status >= 400:
+                    print(f"[Extension] OTEL error: {response.status} - {response_body[:200]}", flush=True)
+                else:
+                    print(f"[Extension] ✓ OTEL accepted {event_type} (HTTP {response.status})", flush=True)
+                    if response_body and len(response_body) > 2:
+                        print(f"[Extension] OTEL response: {response_body[:200]}", flush=True)
+        except urllib.error.HTTPError as e:
+            error_body = e.read().decode('utf-8', errors='replace') if e.fp else ''
+            print(f"[Extension] OTEL HTTP error: {e.code} - {e.reason}", flush=True)
+            if error_body:
+                print(f"[Extension] OTEL error body: {error_body[:300]}", flush=True)
+            if e.code == 415:
+                print(f"[Extension] OTEL endpoint requires protobuf format, not JSON.", flush=True)
+    
+    except urllib.error.URLError as e:
+        print(f"[Extension] OTEL request failed: {e.reason}", flush=True)
+    except socket.timeout:
+        print(f"[Extension] OTEL timeout for event {event_type}", flush=True)
+    except Exception as e:
+        print(f"[Extension] Failed to forward event: {e}", flush=True)
+
+
+def build_attributes(event_type, record):
+    """Build OTLP log attributes from platform event.
+    
+    NOTE: Uses underscore-separated names (lambda_duration_ms) instead of dots
+    to match app's flat attribute naming and avoid ES nested field issues.
+    """
+    attributes = [
+        {'key': 'log_type', 'value': {'stringValue': 'lambda_platform'}},
+        {'key': 'event_kind', 'value': {'stringValue': 'event'}},
+        {'key': 'event_category', 'value': {'stringValue': 'observability'}},
+        {'key': 'lambda_event_type', 'value': {'stringValue': event_type}},
+        {'key': 'lambda_function_name', 'value': {'stringValue': FUNCTION_NAME}},
+        {'key': 'lambda_function_version', 'value': {'stringValue': FUNCTION_VERSION}},
+        {'key': 'lambda_region', 'value': {'stringValue': AWS_REGION}},
+    ]
+    
+    # Add request_id if present (correlate with app logs)
+    request_id = record.get('requestId')
+    if request_id:
+        attributes.append({
+            'key': 'lambda_request_id',
+            'value': {'stringValue': request_id}
+        })
+        # Also add aws_request_id to match app's naming
+        attributes.append({
+            'key': 'aws_request_id',
+            'value': {'stringValue': request_id}
+        })
+    
+    # Add ATA context from beacon file (feature, partner, platform, run_id, etc.)
+    # Use flat names to match app's attribute convention in ES
+    ata_ctx = get_ata_context()
+    if ata_ctx:
+        # Primary ATA fields - use same names as app for Grafana filtering consistency
+        if ata_ctx.get('feature'):
+            attributes.append({'key': 'feature', 'value': {'stringValue': str(ata_ctx['feature'])}})
+        if ata_ctx.get('partner'):
+            attributes.append({'key': 'partner', 'value': {'stringValue': str(ata_ctx['partner'])}})
+        if ata_ctx.get('platform'):
+            attributes.append({'key': 'platform', 'value': {'stringValue': str(ata_ctx['platform'])}})
+        if ata_ctx.get('compare_date'):
+            attributes.append({'key': 'compare_date', 'value': {'stringValue': str(ata_ctx['compare_date'])}})
+        if ata_ctx.get('run_id'):
+            attributes.append({'key': 'run_id', 'value': {'stringValue': str(ata_ctx['run_id'])}})
+        if ata_ctx.get('base_version'):
+            attributes.append({'key': 'base_version', 'value': {'stringValue': str(ata_ctx['base_version'])}})
+        if ata_ctx.get('compare_version'):
+            attributes.append({'key': 'compare_version', 'value': {'stringValue': str(ata_ctx['compare_version'])}})
+    
+    # Platform-specific attributes
+    if event_type == 'platform.report':
+        metrics = record.get('metrics', {})
+        duration_ms = metrics.get('durationMs', 0)
+        billed_duration_ms = metrics.get('billedDurationMs', 0)
+        memory_size = metrics.get('memorySizeMB', 0) or FUNCTION_MEMORY
+        memory_used = metrics.get('maxMemoryUsedMB', 0)
+        init_duration = metrics.get('initDurationMs', 0)
+        restore_duration = metrics.get('restoreDurationMs', 0)
+        
+        # Core metrics
+        attributes.extend([
+            {'key': 'lambda_duration_ms', 'value': {'doubleValue': float(duration_ms)}},
+            {'key': 'lambda_billed_duration_ms', 'value': {'doubleValue': float(billed_duration_ms)}},
+            {'key': 'lambda_memory_size_mb', 'value': {'intValue': int(memory_size)}},
+            {'key': 'lambda_max_memory_used_mb', 'value': {'intValue': int(memory_used)}},
+        ])
+        
+        # Cold start detection
+        if init_duration > 0:
+            attributes.extend([
+                {'key': 'lambda_init_duration_ms', 'value': {'doubleValue': float(init_duration)}},
+                {'key': 'lambda_cold_start', 'value': {'boolValue': True}},
+            ])
+        else:
+            attributes.append({'key': 'lambda_cold_start', 'value': {'boolValue': False}})
+        
+        # SnapStart restore detection
+        if restore_duration > 0:
+            attributes.extend([
+                {'key': 'lambda_restore_duration_ms', 'value': {'doubleValue': float(restore_duration)}},
+                {'key': 'lambda_snapstart_restore', 'value': {'boolValue': True}},
+            ])
+        
+        # Memory utilization and headroom
+        if memory_size > 0:
+            utilization = round((memory_used / memory_size) * 100, 2)
+            headroom_mb = memory_size - memory_used
+            headroom_percent = round(((memory_size - memory_used) / memory_size) * 100, 2)
+            
+            attributes.extend([
+                {'key': 'lambda_memory_utilization_percent', 'value': {'doubleValue': utilization}},
+                {'key': 'lambda_memory_headroom_mb', 'value': {'intValue': int(headroom_mb)}},
+                {'key': 'lambda_memory_headroom_percent', 'value': {'doubleValue': headroom_percent}},
+            ])
+        
+        # Timeout proximity (how close to timeout limit)
+        timeout_limit_ms = FUNCTION_TIMEOUT * 1000
+        if timeout_limit_ms > 0:
+            timeout_headroom_ms = timeout_limit_ms - duration_ms
+            timeout_proximity_percent = round((duration_ms / timeout_limit_ms) * 100, 2)
+            
+            attributes.extend([
+                {'key': 'lambda_timeout_limit_ms', 'value': {'doubleValue': float(timeout_limit_ms)}},
+                {'key': 'lambda_timeout_headroom_ms', 'value': {'doubleValue': float(timeout_headroom_ms)}},
+                {'key': 'lambda_timeout_proximity_percent', 'value': {'doubleValue': timeout_proximity_percent}},
+            ])
+            
+            # Near timeout warning (>80% of limit)
+            if timeout_proximity_percent > 80:
+                attributes.append({'key': 'lambda_near_timeout', 'value': {'boolValue': True}})
+        
+        # Cost estimation
+        if billed_duration_ms > 0 and memory_size > 0:
+            gb_seconds = (billed_duration_ms / 1000) * (memory_size / 1024)
+            estimated_cost = (gb_seconds * GB_SECOND_PRICE) + REQUEST_PRICE
+            
+            attributes.extend([
+                {'key': 'lambda_gb_seconds', 'value': {'doubleValue': round(gb_seconds, 6)}},
+                {'key': 'lambda_estimated_cost_usd', 'value': {'doubleValue': round(estimated_cost, 10)}},
+            ])
+        
+        # Efficiency score (composite metric, 0-100, higher = better)
+        if billed_duration_ms > 0 and memory_size > 0:
+            duration_efficiency = (duration_ms / billed_duration_ms) * 100 if billed_duration_ms > 0 else 100
+            memory_efficiency = (memory_used / memory_size) * 100 if memory_size > 0 else 0
+            efficiency_score = round((duration_efficiency * 0.5) + (memory_efficiency * 0.5), 2)
+            
+            attributes.append({
+                'key': 'lambda_efficiency_score',
+                'value': {'doubleValue': efficiency_score}
+            })
+        
+        # Success outcome for report
+        attributes.append({'key': 'event_outcome', 'value': {'stringValue': 'success'}})
+    
+    elif event_type == 'platform.fault':
+        error_message = record.get('errorMessage', 'Lambda fault')
+        error_type = record.get('errorType', 'UnknownError')
+        msg_lower = error_message.lower() if isinstance(error_message, str) else ''
+
+        is_timeout = 'timed out' in msg_lower
+        is_oom = 'signal 9' in msg_lower or 'sigkill' in msg_lower or 'out of memory' in msg_lower
+        
+        attributes.extend([
+            {'key': 'lambda_timed_out', 'value': {'boolValue': is_timeout}},
+            {'key': 'lambda_oom', 'value': {'boolValue': is_oom}},
+            {'key': 'event_outcome', 'value': {'stringValue': 'failure'}},
+            {'key': 'error_message', 'value': {'stringValue': error_message}},
+            {'key': 'error_type', 'value': {'stringValue': error_type}},
+        ])
+        
+        # Classify fault type for easier filtering
+        if is_timeout:
+            fault_type = 'timeout'
+        elif is_oom:
+            fault_type = 'oom'
+        else:
+            fault_type = 'error'
+        attributes.append({'key': 'lambda_fault_type', 'value': {'stringValue': fault_type}})
+    
+    elif event_type == 'platform.runtimeDone':
+        status = record.get('status', 'unknown')
+        attributes.extend([
+            {'key': 'lambda_status', 'value': {'stringValue': status}},
+            {'key': 'event_outcome', 'value': {'stringValue': 'success' if status == 'success' else 'failure'}},
+        ])
+        
+        metrics = record.get('metrics', {})
+        if metrics:
+            duration_ms = metrics.get('durationMs', 0)
+            attributes.append({
+                'key': 'lambda_duration_ms',
+                'value': {'doubleValue': float(duration_ms)}
+            })
+    
+    elif event_type == 'platform.start':
+        version = record.get('version')
+        if version:
+            attributes.append({
+                'key': 'lambda_version',
+                'value': {'stringValue': version}
+            })
+    
+    elif event_type == 'platform.end':
+        attributes.append({
+            'key': 'event_type',
+            'value': {'stringValue': 'end'}
+        })
+    
+    return attributes
+
+
+def format_message(event_type, record):
+    """Format human-readable message for log."""
+    ata_ctx = get_ata_context()
+    feature_str = f" [{ata_ctx.get('feature', 'unknown')}]" if ata_ctx.get('feature') else ""
+    
+    if event_type == 'platform.report':
+        metrics = record.get('metrics', {})
+        duration = metrics.get('durationMs', 0)
+        memory_used = metrics.get('maxMemoryUsedMB', 0)
+        memory_size = metrics.get('memorySizeMB', 0) or FUNCTION_MEMORY
+        return f"Lambda{feature_str} completed: {duration:.2f}ms, Memory: {memory_used}/{memory_size}MB"
+    
+    elif event_type == 'platform.fault':
+        error_msg = record.get('errorMessage', 'Unknown error')
+        return f"Lambda{feature_str} fault: {error_msg}"
+    
+    elif event_type == 'platform.end':
+        return f"Lambda{feature_str} invocation ended"
+    
+    elif event_type == 'platform.start':
+        version = record.get('version', 'unknown')
+        return f"Lambda{feature_str} invocation started (version: {version})"
+    
+    elif event_type == 'platform.runtimeDone':
+        status = record.get('status', 'unknown')
+        return f"Lambda{feature_str} runtime done (status: {status})"
+    
+    else:
+        return f"Lambda{feature_str} platform event: {event_type}"
+
+
+def get_severity(event_type):
+    """Map event type to OTLP severity text."""
+    if event_type == 'platform.fault':
+        return 'ERROR'
+    elif event_type == 'platform.report':
+        return 'INFO'
+    elif event_type == 'platform.runtimeDone':
+        return 'INFO'
+    elif event_type == 'platform.end':
+        return 'INFO'
+    else:
+        return 'DEBUG'
+
+
+def get_severity_number(event_type):
+    """Map event type to OTLP severity number."""
+    severity_map = {
+        'platform.fault': 17,  # ERROR
+        'platform.report': 9,   # INFO
+        'platform.runtimeDone': 9,  # INFO
+        'platform.end': 9,      # INFO
+        'platform.start': 5,    # DEBUG
+    }
+    return severity_map.get(event_type, 5)
+
+
+def parse_timestamp(timestamp_str):
+    """Parse ISO timestamp to Unix epoch seconds."""
+    try:
+        # Handle ISO format with Z or timezone
+        dt = datetime.fromisoformat(timestamp_str.replace('Z', '+00:00'))
+        return dt.timestamp()
+    except Exception as e:
+        print(f"[Extension] Failed to parse timestamp {timestamp_str}: {e}", flush=True)
+        return datetime.utcnow().timestamp()
+
+
+def register_extension():
+    """Register extension with Lambda Runtime API."""
+    global extension_id
+    
+    try:
+        data = json.dumps({'events': ['INVOKE', 'SHUTDOWN']}).encode('utf-8')
+        req = urllib.request.Request(
+            f'{EXTENSION_API_BASE}/register',
+            data=data,
+            headers={
+                'Content-Type': 'application/json',
+                'Lambda-Extension-Name': 'ata-platform-monitor'
+            },
+            method='POST'
+        )
+        
+        with urllib.request.urlopen(req, timeout=5) as response:
+            extension_id = response.headers.get('Lambda-Extension-Identifier')
+            print(f"[Extension] Registered with ID: {extension_id}", flush=True)
+            return extension_id
+    
+    except Exception as e:
+        print(f"[Extension] Failed to register: {e}", flush=True)
+        sys.exit(1)
+
+
+def subscribe_to_telemetry():
+    """Subscribe to Lambda Telemetry API."""
+    try:
+        subscription = {
+            'schemaVersion': '2022-12-13',  # Required by Telemetry API
+            'destination': {
+                'protocol': 'HTTP',
+                'URI': 'http://sandbox.localdomain:9001'
+            },
+            'types': ['platform'],  # Only platform events, not 'function'
+            'buffering': {
+                'maxItems': 1000,
+                'maxBytes': 262144,
+                'timeoutMs': 1000
+            }
+        }
+        
+        data = json.dumps(subscription).encode('utf-8')
+        req = urllib.request.Request(
+            TELEMETRY_API_BASE,
+            data=data,
+            headers={
+                'Content-Type': 'application/json',
+                'Lambda-Extension-Identifier': extension_id
+            },
+            method='PUT'
+        )
+        
+        print(f"[Extension] Subscribing to telemetry at {TELEMETRY_API_BASE}...", flush=True)
+        with urllib.request.urlopen(req, timeout=5) as response:
+            response_body = response.read().decode('utf-8')
+            if response.status == 200:
+                print(f"[Extension] Subscribed to platform telemetry successfully", flush=True)
+            else:
+                print(f"[Extension] Telemetry subscription returned: {response.status} - {response_body}", flush=True)
+    
+    except urllib.error.HTTPError as e:
+        error_body = e.read().decode('utf-8') if e.fp else ''
+        print(f"[Extension] Telemetry subscription error: {e.code} - {e.reason} - {error_body}", flush=True)
+    except Exception as e:
+        print(f"[Extension] Failed to subscribe to telemetry: {type(e).__name__}: {e}", flush=True)
+
+
+def next_event():
+    """Wait for next Lambda lifecycle event."""
+    try:
+        req = urllib.request.Request(
+            f'{EXTENSION_API_BASE}/event/next',
+            headers={'Lambda-Extension-Identifier': extension_id},
+            method='GET'
+        )
+        
+        # No timeout - block until next event
+        with urllib.request.urlopen(req) as response:
+            return json.loads(response.read().decode('utf-8'))
+    
+    except Exception as e:
+        print(f"[Extension] Failed to get next event: {e}", flush=True)
+        return None
+
+
+def start_telemetry_listener():
+    """Start HTTP server to receive telemetry events."""
+    try:
+        server = HTTPServer(('sandbox.localdomain', 9001), TelemetryHandler)
+        # Set timeout so handle_request() returns periodically (allows checking shutdown_event)
+        server.timeout = 1.0  # 1 second timeout
+        
+        def serve():
+            print("[Extension] Telemetry listener started on sandbox.localdomain:9001", flush=True)
+            request_count = 0
+            last_heartbeat = time.time()
+            
+            while not shutdown_event.is_set():
+                try:
+                    server.handle_request()  # Will timeout after 1 second if no request
+                    
+                    # Heartbeat every 60 seconds to confirm server is alive
+                    now = time.time()
+                    if now - last_heartbeat > 60:
+                        print(f"[Extension] HTTP server heartbeat: {TelemetryHandler.total_events_received} events received, "
+                              f"{TelemetryHandler.platform_events_forwarded} forwarded", flush=True)
+                        last_heartbeat = now
+                        
+                except Exception as e:
+                    if not shutdown_event.is_set():
+                        print(f"[Extension] Listener error: {type(e).__name__}: {e}", flush=True)
+                        import traceback
+                        traceback.print_exc()
+        
+        thread = Thread(target=serve, daemon=True)
+        thread.start()
+        return server
+    
+    except Exception as e:
+        print(f"[Extension] Failed to start listener: {e}", flush=True)
+        import traceback
+        traceback.print_exc()
+        return None
+
+
+def handle_shutdown(signum, frame):
+    """Handle graceful shutdown."""
+    print("[Extension] Shutdown signal received", flush=True)
+    shutdown_event.set()
+    sys.exit(0)
+
+
+def main():
+    """Extension main loop."""
+    print(f"[Extension] Starting ATA Platform Monitor Extension v2.2", flush=True)
+    print(f"[Extension] OTEL Endpoint: {OTEL_ENDPOINT}", flush=True)
+    print(f"[Extension] Service: {SERVICE_NAME} | Function: {FUNCTION_NAME} | Region: {AWS_REGION}", flush=True)
+    
+    # Log OTEL headers (keys only for security)
+    if OTEL_HEADERS:
+        header_keys = list(OTEL_HEADERS.keys())
+        print(f"[Extension] OTEL Headers configured: {header_keys}", flush=True)
+    else:
+        print(f"[Extension] WARNING: No OTEL headers configured (OTEL_EXPORTER_OTLP_HEADERS not set)", flush=True)
+
+    otel_enabled = os.environ.get('OTEL_LAYER_ENABLED', '').lower() in ('1', 'true')
+    endpoint_set = os.environ.get('OTEL_EXPORTER_OTLP_ENDPOINT') is not None
+    
+    # Register signal handlers
+    signal.signal(signal.SIGTERM, handle_shutdown)
+    signal.signal(signal.SIGINT, handle_shutdown)
+
+    # Early gating based on OTEL enablement and endpoint
+    if not otel_enabled or not endpoint_set:
+        print(f"[Extension] Skipping telemetry subscription (OTEL_LAYER_ENABLED={otel_enabled}, endpoint_set={endpoint_set})", flush=True)
+        register_extension()
+        # Passive loop to satisfy extension lifecycle
+        while True:
+            event = next_event()
+            if event and event.get('eventType') == 'SHUTDOWN':
+                break
+        print("[Extension] Shutdown complete (telemetry disabled)", flush=True)
+        return
+
+    # Register extension
+    register_extension()
+
+    # Start telemetry listener
+    server = start_telemetry_listener()
+    if not server:
+        print("[Extension] Failed to start - exiting", flush=True)
+        sys.exit(1)
+
+    # Subscribe to telemetry
+    subscribe_to_telemetry()
+
+    # Extension event loop
+    print("[Extension] Entering event loop", flush=True)
+    while True:
+        try:
+            event = next_event()
+            if not event:
+                break
+            
+            event_type = event.get('eventType', '')
+            print(f"[Extension] Lifecycle event: {event_type}", flush=True)
+            
+            if event_type == 'INVOKE':
+                # Log invoke details
+                request_id = event.get('requestId', 'unknown')
+                print(f"[Extension] INVOKE received: requestId={request_id}", flush=True)
+            
+            elif event_type == 'SHUTDOWN':
+                print("[Extension] SHUTDOWN event received", flush=True)
+                # CRITICAL: Wait for final telemetry batch (platform.report)
+                # The Telemetry API buffers events and sends them async
+                # platform.report arrives AFTER function completes but BEFORE extension exits
+                print("[Extension] Waiting 2s for final telemetry batch (platform.report)...", flush=True)
+                time.sleep(2)
+                
+                # Print summary of what was received
+                print(f"[Extension] === TELEMETRY SUMMARY ===", flush=True)
+                print(f"[Extension] Total events received: {TelemetryHandler.total_events_received}", flush=True)
+                print(f"[Extension] Platform events forwarded: {TelemetryHandler.platform_events_forwarded}", flush=True)
+                print(f"[Extension] Event types seen: {sorted(TelemetryHandler.event_types_seen)}", flush=True)
+                
+                # Check if we got the critical platform.report
+                if 'platform.report' in TelemetryHandler.event_types_seen:
+                    print(f"[Extension] ✓ platform.report was received and forwarded", flush=True)
+                else:
+                    print(f"[Extension] ⚠ WARNING: platform.report was NOT received!", flush=True)
+                
+                shutdown_event.set()
+                print("[Extension] Shutdown complete", flush=True)
+                break
+            
+        except KeyboardInterrupt:
+            print("[Extension] Keyboard interrupt - exiting", flush=True)
+            break
+        except Exception as e:
+            print(f"[Extension] Error in event loop: {e}", flush=True)
+            import traceback
+            traceback.print_exc()
+            break
+
+    print("[Extension] Extension terminated", flush=True)
+
+
+if __name__ == '__main__':
+    main()

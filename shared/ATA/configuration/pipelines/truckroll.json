@@ -1,0 +1,69 @@
+{
+    "description": "Truckroll Analysis Pipeline - Analyzes technician dispatch rate data to determine if software versions cause increased truck rolls.",
+    "decision_modes": {
+        "pre": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        },
+        "post": {
+            "algorithm": "3sigma",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 1
+        },
+        "default": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 1
+        }
+    },
+    "decision_mode_field": "release_type",
+    "parameters": {
+        "TRUCKROLL_THRESHOLD": 5,
+        "CONFIG_ATA_STD_MULTIPLIER": 3.0,
+        "CONFIG_ATA_MIN_DEVICE_THRESHOLD": 0
+    },
+    "pipeline": [
+        {
+            "step_name": "calculate_metrics",
+            "description": "Calculates truckroll metrics for base and compare versions.",
+            "module": "shared.ATA.business_logic.truckroll.metrics_calculator",
+            "class": "TruckrollMetricsCalculator",
+            "method": "calculate_metrics",
+            "dependencies": [
+                "logger"
+            ],
+            "inputs": [
+                "raw_data",
+                "base_version",
+                "compare_version",
+                "compare_date",
+                "base_version_date",
+                "compare_version_date",
+                "partner",
+                "vtc_entry",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "metrics_result"
+            ]
+        },
+        {
+            "step_name": "apply_decision_rules",
+            "description": "Applies decision logic to calculated truckroll metrics.",
+            "module": "shared.ATA.business_logic.truckroll.decision_engine",
+            "class": "TruckrollDecisionEngine",
+            "method": "calculate_decision_for_all_markers",
+            "dependencies": [
+                "logger"
+            ],
+            "inputs": [
+                "metrics_result",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "final_analysis_results"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,134 @@
+{
+  "feature_name": "post_tune_success_rate",
+  "description": "Post-tune success rate analysis pipeline with full feature parity",
+  "version": "1.0.0",
+  "parameters": {
+    "go_threshold": -0.1,
+    "investigation_threshold": -0.2,
+    "sigma_multiplier": 3,
+    "min_device_count": 100,
+    "success_markers": [
+      "QAM_LINEAR",
+      "QAM_MDVR",
+      "IP_LINEAR",
+      "INSTANT_VOD",
+      "IP_VOD",
+      "IP_EAS",
+      "IP_CDVR"
+    ]
+  },
+  "decision_modes": {
+    "pre": {
+      "algorithm": "simplified",
+      "affected_device_count_window": 60,
+      "statistical_analysis_window": 15
+    },
+    "post": {
+      "algorithm": "3sigma",
+      "affected_device_count_window": 1,
+      "statistical_analysis_window": 1
+    },
+    "default": {
+      "algorithm": "simplified",
+      "affected_device_count_window": 1,
+      "statistical_analysis_window": 15
+    }
+  },
+  "pipeline": [
+    {
+      "step_name": "fetch_base_data",
+      "module": "shared.ATA.orchestration.coordinators.post_tune_success_rate_workflow_coordinator",
+      "class": "PostTuneSuccessRateWorkflowCoordinator",
+      "method": "_fetch_base_data",
+      "inputs": [
+        "base_version",
+        "resolved_dates",
+        "feature",
+        "platform",
+        "partner"
+      ],
+      "outputs": ["base_data"],
+      "dependencies": ["data_fetcher", "logger"],
+      "error_policy": "fail"
+    },
+    {
+      "step_name": "fetch_compare_data",
+      "module": "shared.ATA.orchestration.coordinators.post_tune_success_rate_workflow_coordinator",
+      "class": "PostTuneSuccessRateWorkflowCoordinator",
+      "method": "_fetch_compare_data",
+      "inputs": [
+        "compare_version",
+        "resolved_dates",
+        "feature",
+        "platform",
+        "partner"
+      ],
+      "outputs": ["compare_data"],
+      "dependencies": ["data_fetcher", "logger"],
+      "error_policy": "fail"
+    },
+    {
+      "step_name": "calculate_metrics",
+      "module": "shared.ATA.business_logic.post_tune_success_rate.metrics_calculator",
+      "class": "PostTuneSuccessRateMetricsCalculator",
+      "method": "calculate_metrics_separated",
+      "inputs": [
+        "base_data",
+        "compare_data",
+        "base_version",
+        "compare_version",
+        "compare_date",
+        "vtc_entry",
+        "pipeline_parameters"
+      ],
+      "outputs": ["metrics_result"],
+      "dependencies": ["logger"],
+      "error_policy": "fail"
+    },
+    {
+      "step_name": "make_decision",
+      "module": "shared.ATA.business_logic.post_tune_success_rate.decision_engine",
+      "class": "PostTuneSuccessRateDecisionEngine",
+      "method": "calculate_decision_for_all_markers",
+      "inputs": ["metrics_result", "pipeline_parameters"],
+      "outputs": ["decision_result"],
+      "dependencies": ["logger"],
+      "error_policy": "fail"
+    },
+    {
+      "step_name": "build_result",
+      "module": "shared.ATA.orchestration.coordinators.post_tune_success_rate_workflow_coordinator",
+      "class": "PostTuneSuccessRateWorkflowCoordinator",
+      "method": "_build_result_document",
+      "inputs": [
+        "decision_result",
+        "vtc_entry",
+        "event",
+        "pipeline_parameters"
+      ],
+      "outputs": ["final_result"],
+      "dependencies": ["schema_transformer", "logger"],
+      "error_policy": "fail"
+    }
+  ],
+  "data_separation": {
+    "enabled": true,
+    "validation_required": true,
+    "tagging_fields": ["_data_source", "_doc_id"]
+  },
+  "hierarchical_processing": {
+    "enabled": false,
+    "max_levels": 1
+  },
+  "statistical_analysis": {
+    "window_days": 15,
+    "calculate_moving_average": true,
+    "calculate_std_dev": true,
+    "percentage_based": true
+  },
+  "error_handling": {
+    "continue_on_marker_error": true,
+    "log_level": "WARNING",
+    "max_retries": 1
+  }
+}

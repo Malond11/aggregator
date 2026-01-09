@@ -1,0 +1,33 @@
+{
+  "_id": "sample-performance_metrics-base",
+  "xconf_group": "general_population_POD",
+  "attributes": {
+    "partner": "comcast",
+    "imageName": "SAMPLE_BASE_IMAGE",
+    "model": "SAMPLE_MODEL",
+    "version": "SAMPLE_BASE",
+    "cmts_type": "n/a",
+    "region": "n/a",
+    "division": "n/a",
+    "tenure": "n/a"
+  },
+  "metrics_date": "2025-10-21T00:00:00",
+  "feature": "performance_metrics",
+  "created_date": "2025-10-23T00:00:00",
+  "parameters": {
+    "SAMPLE_PARAM": {
+      "parameter": "SAMPLE_PARAM",
+      "metrics": {
+        "device_reported": 60,
+        "total_reported": 900,
+        "metrics_percentage": 6.67,
+        "metrics_average": 0.667,
+        "metrics_sum": 0.667
+      }
+    }
+  },
+  "rdk_type": "rdkb",
+  "tenant_id": "default",
+  "timestamp": 1761177600000,
+  "uuid": "sample-performance_metrics-base"
+}

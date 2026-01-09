@@ -1,0 +1,180 @@
+{
+  "datasource": {
+    "type": "elasticsearch",
+    "uid": "logz-oaas-release-hound-app"
+  },
+  "fieldConfig": {
+    "defaults": {
+      "color": {
+        "mode": "thresholds"
+      },
+      "custom": {
+        "align": "center",
+        "cellOptions": {
+          "type": "auto"
+        },
+        "inspect": false,
+        "filterable": true
+      },
+      "mappings": [],
+      "thresholds": {
+        "mode": "absolute",
+        "steps": [
+          {
+            "color": "seagreen",
+            "value": null
+          },
+          {
+            "color": "yellow",
+            "value": 50
+          },
+          {
+            "color": "red",
+            "value": 70
+          }
+        ]
+      }
+    },
+    "overrides": [
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "Impact Score Range"
+        },
+        "properties": [
+          {
+            "id": "custom.width",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "Count"
+        },
+        "properties": [
+          {
+            "id": "custom.cellOptions",
+            "value": {
+              "type": "color-background"
+            }
+          },
+          {
+            "id": "custom.width",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "impact_score"
+        },
+        "properties": [
+          {
+            "id": "custom.cellOptions",
+            "value": {
+              "type": "color-background"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 110
+  },
+  "id": 33,
+  "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "sortBy": [
+      {
+        "displayName": "Count",
+        "desc": true
+      }
+    ],
+    "footer": {
+      "show": false,
+      "reducer": [
+        "sum"
+      ],
+      "countRows": false,
+      "fields": ""
+    }
+  },
+  "pluginVersion": "11.1.0",
+  "targets": [
+    {
+      "bucketAggs": [
+        {
+          "field": "Attributes.impact_score",
+          "id": "2",
+          "settings": {
+            "min_doc_count": "0",
+            "order": "asc",
+            "orderBy": "_key",
+            "size": 100
+          },
+          "type": "terms"
+        }
+      ],
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "logz-oaas-release-hound-app"
+      },
+      "metrics": [
+        {
+          "id": "1",
+          "type": "count"
+        }
+      ],
+      "query": "Body:\"ATA marker result\" AND Attributes.decision.keyword:\"No Go\" AND Attributes.impact_score:*",
+      "refId": "A",
+      "timeField": "@timestamp"
+    }
+  ],
+  "title": "📊 Impact Score Distribution - Buckets",
+  "transformations": [
+    {
+      "id": "organize",
+      "options": {
+        "excludeByName": {},
+        "indexByName": {},
+        "renameByName": {
+          "Attributes.impact_score": "Impact Score Range",
+          "Count": "Count"
+        }
+      }
+    },
+    {
+      "id": "addField",
+      "options": {
+        "name": "Bucket",
+        "value": "manual",
+        "standardOptions": {}
+      }
+    },
+    {
+      "id": "calculateField",
+      "options": {
+        "mode": "reduceRow",
+        "reduce": {
+          "reducer": "lastNotNull"
+        },
+        "alias": "Bucket Label",
+        "binary": {
+          "left": "Impact Score Range",
+          "operator": "+",
+          "right": "0",
+          "reducer": "sum"
+        }
+      }
+    }
+  ],
+  "type": "table"
+}

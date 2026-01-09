@@ -1,0 +1,256 @@
+{
+  "dashboard": {
+    "uid": null,
+    "title": "ATA Marker Trends",
+    "tags": ["ata", "markers", "trends"],
+    "timezone": "browser",
+    "schemaVersion": 39,
+    "refresh": "5m",
+    "time": {
+      "from": "now-24h",
+      "to": "now"
+    },
+    "templating": {
+      "list": [
+        {
+          "allValue": "*",
+          "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+          "includeAll": true,
+          "multi": false,
+          "name": "service",
+          "query": "{\"find\": \"terms\", \"field\": \"Attributes.lambda.function_name.keyword\"}",
+          "refresh": 1,
+          "type": "query"
+        },
+        {
+          "allValue": "*",
+          "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+          "includeAll": true,
+          "multi": true,
+          "name": "feature",
+          "query": "{\"find\": \"terms\", \"field\": \"Attributes.feature.keyword\"}",
+          "refresh": 1,
+          "type": "query"
+        },
+        {
+          "allValue": "*",
+          "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+          "includeAll": true,
+          "multi": true,
+          "name": "partner",
+          "query": "{\"find\": \"terms\", \"field\": \"Attributes.partner.keyword\"}",
+          "refresh": 1,
+          "type": "query"
+        },
+        {
+          "allValue": "*",
+          "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+          "includeAll": true,
+          "multi": true,
+          "name": "platform",
+          "query": "{\"find\": \"terms\", \"field\": \"Attributes.platform.keyword\"}",
+          "refresh": 1,
+          "type": "query"
+        },
+        {
+          "allValue": "*",
+          "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+          "includeAll": true,
+          "multi": true,
+          "name": "penetration",
+          "query": "{\"find\": \"terms\", \"field\": \"Attributes.penetration.keyword\"}",
+          "refresh": 1,
+          "type": "query"
+        },
+        {
+          "allValue": "*",
+          "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+          "includeAll": true,
+          "multi": true,
+          "name": "decision",
+          "query": "{\"find\": \"terms\", \"field\": \"Attributes.decision.keyword\"}",
+          "refresh": 1,
+          "type": "query"
+        },
+        {
+          "allValue": "*",
+          "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+          "includeAll": true,
+          "multi": false,
+          "name": "run_id",
+          "query": "{\"find\": \"terms\", \"field\": \"Attributes.run_id.keyword\"}",
+          "refresh": 1,
+          "type": "query"
+        },
+        {
+          "allValue": "*",
+          "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+          "includeAll": true,
+          "multi": true,
+          "name": "marker",
+          "query": "{\"find\": \"terms\", \"field\": \"Attributes.marker_name.keyword\"}",
+          "refresh": 1,
+          "type": "query"
+        }
+      ]
+    },
+    "panels": [
+      {
+        "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+        "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0},
+        "id": 1,
+        "options": {"colorMode": "value", "graphMode": "none", "reduceOptions": {"calcs": ["sum"], "fields": "", "values": false}},
+        "targets": [{"bucketAggs": [{"field": "@timestamp", "id": "2", "settings": {"interval": "auto"}, "type": "date_histogram"}], "metrics": [{"id": "1", "type": "count"}], "query": "Attributes.log_type:marker_result", "refId": "A"}],
+        "title": "Total Markers",
+        "type": "stat"
+      },
+      {
+        "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+        "fieldConfig": {"defaults": {"color": {"fixedColor": "green", "mode": "fixed"}}},
+        "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0},
+        "id": 2,
+        "options": {"colorMode": "value", "graphMode": "none", "reduceOptions": {"calcs": ["sum"], "fields": "", "values": false}},
+        "targets": [{"bucketAggs": [{"field": "@timestamp", "id": "2", "settings": {"interval": "auto"}, "type": "date_histogram"}], "metrics": [{"id": "1", "type": "count"}], "query": "Attributes.log_type:marker_result AND Attributes.decision.keyword:Go", "refId": "A"}],
+        "title": "Go Decisions",
+        "type": "stat"
+      },
+      {
+        "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+        "fieldConfig": {"defaults": {"color": {"fixedColor": "red", "mode": "fixed"}}},
+        "gridPos": {"h": 4, "w": 6, "x": 12, "y": 0},
+        "id": 3,
+        "options": {"colorMode": "value", "graphMode": "none", "reduceOptions": {"calcs": ["sum"], "fields": "", "values": false}},
+        "targets": [{"bucketAggs": [{"field": "@timestamp", "id": "2", "settings": {"interval": "auto"}, "type": "date_histogram"}], "metrics": [{"id": "1", "type": "count"}], "query": "Attributes.log_type:marker_result AND Attributes.decision.keyword:\"No Go\"", "refId": "A"}],
+        "title": "No Go Decisions",
+        "type": "stat"
+      },
+      {
+        "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+        "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}, "decimals": 1, "max": 100, "min": 0, "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "yellow", "value": 50}, {"color": "green", "value": 80}]}, "unit": "percent"}},
+        "gridPos": {"h": 4, "w": 6, "x": 18, "y": 0},
+        "id": 4,
+        "options": {"minVizHeight": 75, "minVizWidth": 75, "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "showThresholdLabels": false, "showThresholdMarkers": true},
+        "targets": [
+          {"alias": "go_count", "bucketAggs": [{"field": "@timestamp", "id": "2", "settings": {"interval": "auto"}, "type": "date_histogram"}], "metrics": [{"id": "1", "type": "count"}], "query": "Attributes.log_type:marker_result AND Attributes.decision.keyword:Go", "refId": "A"},
+          {"alias": "total_count", "bucketAggs": [{"field": "@timestamp", "id": "2", "settings": {"interval": "auto"}, "type": "date_histogram"}], "metrics": [{"id": "1", "type": "count"}], "query": "Attributes.log_type:marker_result", "refId": "B"}
+        ],
+        "title": "Go Rate %",
+        "transformations": [
+          {"id": "reduce", "options": {"includeTimeField": false, "mode": "seriesToRows", "reducers": ["sum"]}},
+          {"id": "rowsToFields", "options": {}},
+          {"id": "calculateField", "options": {"alias": "rate", "binary": {"left": "go_count", "operator": "/", "right": "total_count"}, "mode": "binary"}},
+          {"id": "calculateField", "options": {"alias": "Go Rate", "binary": {"left": "rate", "operator": "*", "right": "100"}, "mode": "binary"}},
+          {"id": "filterFieldsByName", "options": {"include": {"names": ["Go Rate"]}}}
+        ],
+        "type": "gauge"
+      },
+      {
+        "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+        "fieldConfig": {"defaults": {"custom": {"lineWidth": 2, "showPoints": "always", "spanNulls": true}}},
+        "gridPos": {"h": 8, "w": 24, "x": 0, "y": 4},
+        "id": 5,
+        "options": {"legend": {"calcs": ["sum", "lastNotNull"], "displayMode": "table", "placement": "right"}},
+        "targets": [{"bucketAggs": [{"field": "Attributes.feature.keyword", "id": "3", "settings": {"order": "desc", "orderBy": "_count", "size": "10"}, "type": "terms"}, {"field": "Attributes.decision.keyword", "id": "4", "settings": {"order": "desc", "orderBy": "_count", "size": "10"}, "type": "terms"}, {"field": "@timestamp", "id": "2", "settings": {"interval": "1h"}, "type": "date_histogram"}], "metrics": [{"id": "1", "type": "count"}], "query": "Attributes.log_type:\"marker_result\" AND Attributes.feature.keyword:$feature AND Attributes.partner.keyword:$partner AND Attributes.platform.keyword:$platform AND Attributes.penetration.keyword:$penetration", "refId": "A"}],
+        "title": "Decisions Trend by Feature",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+        "fieldConfig": {"defaults": {"custom": {"lineWidth": 2, "showPoints": "always", "spanNulls": true}}, "overrides": [{"matcher": {"id": "byRegexp", "options": "/Std Dev.*/"}, "properties": [{"id": "custom.lineStyle", "value": {"fill": "solid"}}, {"id": "color", "value": {"fixedColor": "blue", "mode": "fixed"}}]}, {"matcher": {"id": "byRegexp", "options": "/Moving Avg.*/"}, "properties": [{"id": "custom.lineStyle", "value": {"dash": [10, 10], "fill": "dash"}}, {"id": "color", "value": {"fixedColor": "orange", "mode": "fixed"}}]}]},
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 12},
+        "id": 6,
+        "options": {"legend": {"displayMode": "list", "placement": "bottom"}},
+        "targets": [
+          {"alias": "Std Dev - {{Attributes.feature.keyword}}", "bucketAggs": [{"field": "Attributes.feature.keyword", "id": "3", "settings": {"order": "desc", "orderBy": "_count", "size": "10"}, "type": "terms"}, {"field": "@timestamp", "id": "2", "settings": {"interval": "1h"}, "type": "date_histogram"}], "metrics": [{"field": "Attributes.std_dev", "id": "1", "type": "avg"}], "query": "Attributes.log_type:\"marker_result\" AND Attributes.std_dev:* AND Attributes.feature.keyword:$feature AND Attributes.partner.keyword:$partner AND Attributes.platform.keyword:$platform AND Attributes.penetration.keyword:$penetration", "refId": "A"},
+          {"alias": "Moving Avg - {{Attributes.feature.keyword}}", "bucketAggs": [{"field": "Attributes.feature.keyword", "id": "3", "settings": {"order": "desc", "orderBy": "_count", "size": "10"}, "type": "terms"}, {"field": "@timestamp", "id": "2", "settings": {"interval": "1h"}, "type": "date_histogram"}], "metrics": [{"field": "Attributes.moving_average", "id": "1", "type": "avg"}], "query": "Attributes.log_type:\"marker_result\" AND Attributes.moving_average:* AND Attributes.feature.keyword:$feature AND Attributes.partner.keyword:$partner AND Attributes.platform.keyword:$platform AND Attributes.penetration.keyword:$penetration", "refId": "B"}
+        ],
+        "title": "Std Dev & Moving Average Trends per Feature",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+        "fieldConfig": {"defaults": {"custom": {"lineWidth": 2, "showPoints": "always", "spanNulls": true}}, "overrides": [{"matcher": {"id": "byRegexp", "options": "/Std Dev.*/"}, "properties": [{"id": "custom.lineStyle", "value": {"fill": "solid"}}, {"id": "color", "value": {"fixedColor": "blue", "mode": "fixed"}}]}, {"matcher": {"id": "byRegexp", "options": "/Moving Avg.*/"}, "properties": [{"id": "custom.lineStyle", "value": {"dash": [10, 10], "fill": "dash"}}, {"id": "color", "value": {"fixedColor": "orange", "mode": "fixed"}}]}]},
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 12},
+        "id": 12,
+        "options": {"legend": {"calcs": ["mean", "lastNotNull"], "displayMode": "table", "placement": "right"}},
+        "targets": [
+          {"alias": "Std Dev - {{Attributes.marker_name.keyword}}", "bucketAggs": [{"field": "Attributes.marker_name.keyword", "id": "3", "settings": {"order": "desc", "orderBy": "_count", "size": "20"}, "type": "terms"}, {"field": "@timestamp", "id": "2", "settings": {"interval": "1h"}, "type": "date_histogram"}], "metrics": [{"field": "Attributes.std_dev", "id": "1", "type": "avg"}], "query": "Attributes.log_type:\"marker_result\" AND Attributes.std_dev:* AND Attributes.feature.keyword:$feature AND Attributes.partner.keyword:$partner AND Attributes.platform.keyword:$platform AND Attributes.penetration.keyword:$penetration AND Attributes.marker_name.keyword:$marker", "refId": "A"},
+          {"alias": "Moving Avg - {{Attributes.marker_name.keyword}}", "bucketAggs": [{"field": "Attributes.marker_name.keyword", "id": "3", "settings": {"order": "desc", "orderBy": "_count", "size": "20"}, "type": "terms"}, {"field": "@timestamp", "id": "2", "settings": {"interval": "1h"}, "type": "date_histogram"}], "metrics": [{"field": "Attributes.moving_average", "id": "1", "type": "avg"}], "query": "Attributes.log_type:\"marker_result\" AND Attributes.moving_average:* AND Attributes.feature.keyword:$feature AND Attributes.partner.keyword:$partner AND Attributes.platform.keyword:$platform AND Attributes.penetration.keyword:$penetration AND Attributes.marker_name.keyword:$marker", "refId": "B"}
+        ],
+        "title": "Std Dev & Moving Average Trends per Marker",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+        "fieldConfig": {"defaults": {"custom": {"lineWidth": 2, "showPoints": "always", "spanNulls": true}}},
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 20},
+        "id": 7,
+        "options": {"legend": {"displayMode": "list", "placement": "bottom"}},
+        "targets": [{"bucketAggs": [{"field": "Attributes.feature.keyword", "id": "3", "settings": {"order": "desc", "orderBy": "_count", "size": "10"}, "type": "terms"}, {"field": "@timestamp", "id": "2", "settings": {"interval": "1h"}, "type": "date_histogram"}], "metrics": [{"field": "Attributes.threshold", "id": "1", "type": "avg"}], "query": "Attributes.log_type:\"marker_result\" AND Attributes.threshold:* AND Attributes.feature.keyword:$feature AND Attributes.partner.keyword:$partner AND Attributes.platform.keyword:$platform AND Attributes.penetration.keyword:$penetration", "refId": "A"}],
+        "title": "Threshold Trend per Feature",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+        "fieldConfig": {"defaults": {"custom": {"lineWidth": 2, "showPoints": "always", "spanNulls": true}}},
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 20},
+        "id": 11,
+        "options": {"legend": {"calcs": ["mean", "lastNotNull"], "displayMode": "table", "placement": "right"}},
+        "targets": [{"bucketAggs": [{"field": "Attributes.marker_name.keyword", "id": "3", "settings": {"order": "desc", "orderBy": "_count", "size": "20"}, "type": "terms"}, {"field": "@timestamp", "id": "2", "settings": {"interval": "1h"}, "type": "date_histogram"}], "metrics": [{"field": "Attributes.threshold", "id": "1", "type": "avg"}], "query": "Attributes.log_type:\"marker_result\" AND Attributes.threshold:* AND Attributes.feature.keyword:$feature AND Attributes.partner.keyword:$partner AND Attributes.platform.keyword:$platform AND Attributes.penetration.keyword:$penetration AND Attributes.marker_name.keyword:$marker", "refId": "A"}],
+        "title": "Threshold Trend per Marker",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+        "fieldConfig": {"defaults": {"custom": {"lineWidth": 2, "showPoints": "always", "spanNulls": true}, "unit": "percent"}, "overrides": [{"matcher": {"id": "byRegexp", "options": "/Base.*/"}, "properties": [{"id": "custom.lineStyle", "value": {"fill": "solid"}}, {"id": "color", "value": {"fixedColor": "green", "mode": "fixed"}}]}, {"matcher": {"id": "byRegexp", "options": "/Compare.*/"}, "properties": [{"id": "custom.lineStyle", "value": {"dash": [10, 10], "fill": "dash"}}, {"id": "color", "value": {"fixedColor": "blue", "mode": "fixed"}}]}, {"matcher": {"id": "byRegexp", "options": "/Diff.*/"}, "properties": [{"id": "custom.axisPlacement", "value": "right"}, {"id": "custom.lineWidth", "value": 3}, {"id": "custom.fillOpacity", "value": 10}, {"id": "color", "value": {"fixedColor": "red", "mode": "fixed"}}, {"id": "unit", "value": "percent"}]}]},
+        "gridPos": {"h": 8, "w": 24, "x": 0, "y": 28},
+        "id": 8,
+        "options": {"legend": {"displayMode": "table", "placement": "right"}},
+        "targets": [
+          {"alias": "Base - {{Attributes.marker_name.keyword}}", "bucketAggs": [{"field": "Attributes.marker_name.keyword", "id": "3", "settings": {"order": "desc", "orderBy": "_count", "size": "20"}, "type": "terms"}, {"field": "@timestamp", "id": "2", "settings": {"interval": "1h"}, "type": "date_histogram"}], "metrics": [{"field": "Attributes.base_percentage", "id": "1", "type": "avg"}], "query": "Attributes.log_type:\"marker_result\" AND Attributes.base_percentage:* AND Attributes.feature.keyword:$feature AND Attributes.partner.keyword:$partner AND Attributes.platform.keyword:$platform AND Attributes.penetration.keyword:$penetration AND Attributes.marker_name.keyword:$marker", "refId": "A"},
+          {"alias": "Compare - {{Attributes.marker_name.keyword}}", "bucketAggs": [{"field": "Attributes.marker_name.keyword", "id": "3", "settings": {"order": "desc", "orderBy": "_count", "size": "20"}, "type": "terms"}, {"field": "@timestamp", "id": "2", "settings": {"interval": "1h"}, "type": "date_histogram"}], "metrics": [{"field": "Attributes.compare_percentage", "id": "1", "type": "avg"}], "query": "Attributes.log_type:\"marker_result\" AND Attributes.compare_percentage:* AND Attributes.feature.keyword:$feature AND Attributes.partner.keyword:$partner AND Attributes.platform.keyword:$platform AND Attributes.penetration.keyword:$penetration AND Attributes.marker_name.keyword:$marker", "refId": "B"},
+          {"alias": "Diff - {{Attributes.marker_name.keyword}}", "bucketAggs": [{"field": "Attributes.marker_name.keyword", "id": "3", "settings": {"order": "desc", "orderBy": "_count", "size": "20"}, "type": "terms"}, {"field": "@timestamp", "id": "2", "settings": {"interval": "1h"}, "type": "date_histogram"}], "metrics": [{"field": "Attributes.percentage_diff", "id": "1", "type": "avg"}], "query": "Attributes.log_type:\"marker_result\" AND Attributes.percentage_diff:* AND Attributes.feature.keyword:$feature AND Attributes.partner.keyword:$partner AND Attributes.platform.keyword:$platform AND Attributes.penetration.keyword:$penetration AND Attributes.marker_name.keyword:$marker", "refId": "C"}
+        ],
+        "title": "Base vs Compare Percentage per Marker",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 36},
+        "id": 9,
+        "options": {"showHeader": true},
+        "targets": [{"bucketAggs": [{"field": "Attributes.marker_name.keyword", "id": "3", "settings": {"order": "desc", "orderBy": "_count", "size": "20"}, "type": "terms"}, {"field": "Attributes.feature.keyword", "id": "4", "settings": {"order": "desc", "orderBy": "_count", "size": "10"}, "type": "terms"}], "metrics": [{"id": "1", "type": "count"}, {"field": "Attributes.percentage_diff", "id": "2", "type": "avg"}], "query": "Attributes.log_type:\"marker_result\" AND Attributes.decision:\"No Go\" AND Attributes.feature.keyword:$feature AND Attributes.partner.keyword:$partner AND Attributes.platform.keyword:$platform AND Attributes.penetration.keyword:$penetration", "refId": "A"}],
+        "title": "Top No Go Markers",
+        "type": "table"
+      },
+      {
+        "datasource": {"type": "elasticsearch", "uid": "${DS_ELASTICSEARCH}"},
+        "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}}, "overrides": []},
+        "gridPos": {"h": 6, "w": 24, "x": 0, "y": 44},
+        "id": 10,
+        "options": {"cellHeight": "sm", "footer": {"countRows": false, "fields": "", "reducer": ["sum"], "show": false}, "showHeader": true, "sortBy": [{"desc": true, "displayName": "Count"}]},
+        "targets": [{"bucketAggs": [{"field": "Attributes.decision.keyword", "id": "2", "settings": {"order": "desc", "orderBy": "_count", "size": "10"}, "type": "terms"}], "metrics": [{"id": "1", "type": "count"}, {"field": "Attributes.percentage_diff", "id": "3", "type": "avg"}, {"field": "Attributes.percentage_diff", "id": "4", "type": "min"}, {"field": "Attributes.percentage_diff", "id": "5", "type": "max"}], "query": "Attributes.log_type:\"marker_result\" AND Attributes.percentage_diff:*", "refId": "A"}],
+        "title": "Percentage Diff Stats by Decision",
+        "type": "table"
+      }
+    ]
+  },
+  "__inputs": [
+    {
+      "name": "DS_ELASTICSEARCH",
+      "label": "Elasticsearch",
+      "description": "Elasticsearch datasource for ATA logs",
+      "type": "datasource",
+      "pluginId": "elasticsearch",
+      "pluginName": "Elasticsearch"
+    }
+  ],
+  "__requires": [
+    {"type": "grafana", "id": "grafana", "name": "Grafana", "version": "10.0.0"},
+    {"type": "datasource", "id": "elasticsearch", "name": "Elasticsearch", "version": "1.0.0"},
+    {"type": "panel", "id": "stat", "name": "Stat", "version": ""},
+    {"type": "panel", "id": "gauge", "name": "Gauge", "version": ""},
+    {"type": "panel", "id": "timeseries", "name": "Time series", "version": ""},
+    {"type": "panel", "id": "table", "name": "Table", "version": ""}
+  ]
+}

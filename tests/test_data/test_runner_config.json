@@ -1,0 +1,151 @@
+{
+  "defaults": {
+    "options": {
+      "flatten_daily_metrics": true,
+      "normalize_vtc_sub_type": true,
+      "normalize_xconf_group": true
+    },
+    "analysis_parameters": {}
+  },
+  "features": {
+    "all_issues_error_compare": {
+      "vtc_path": "vtc/vtc.json",
+      "daily_metrics": {
+        "base_path_template": "daily_metrics/daily_metrics_base_{compare_date}.json",
+        "compare_path_template": "daily_metrics/daily_metrics_compare_{compare_date}.json"
+      }
+    },
+    "crashes": {
+      "vtc_path": "tests/test_data/crashes/vtc/vtc.json",
+      "daily_metrics": {
+        "base_path_template": "tests/test_data/crashes/daily_metrics/daily_metrics_base_2025-10-21.json",
+        "compare_path_template": "tests/test_data/crashes/daily_metrics/daily_metrics_compare_2025-10-21.json"
+      }
+    },
+    "app_errors": {
+      "vtc_path": "tests/test_data/app_errors/vtc/vtc.json",
+      "daily_metrics": {
+        "base_path_template": "tests/test_data/app_errors/daily_metrics/daily_metrics_base_2025-10-21.json",
+        "compare_path_template": "tests/test_data/app_errors/daily_metrics/daily_metrics_compare_2025-10-21.json"
+      }
+    },
+    "performance_metrics": {
+      "vtc_path": "tests/test_data/performance_metrics/vtc/vtc.json",
+      "daily_metrics": {
+        "base_path_template": "tests/test_data/performance_metrics/daily_metrics/daily_metrics_base_2025-10-21.json",
+        "compare_path_template": "tests/test_data/performance_metrics/daily_metrics/daily_metrics_compare_2025-10-21.json"
+      }
+    },
+    "cpu_info_video": {
+      "vtc_path": "tests/test_data/cpu_info_video/vtc/vtc.json",
+      "daily_metrics": {
+        "base_path_template": "tests/test_data/cpu_info_video/daily_metrics/daily_metrics_base_2025-10-21.json",
+        "compare_path_template": "tests/test_data/cpu_info_video/daily_metrics/daily_metrics_compare_2025-10-21.json"
+      }
+    },
+    "subprocess": {
+      "vtc_path": "vtc/vtc.json",
+      "daily_metrics": {
+        "base_path_template": "daily_metrics/daily_metrics_base_{compare_date}.json",
+        "compare_path_template": "daily_metrics/daily_metrics_compare_{compare_date}.json"
+      }
+    },
+    "tune_latency_time": {
+      "vtc_path": "tests/test_data/tune_latency_time/vtc/vtc.json",
+      "daily_metrics": {
+        "base_path_template": "tests/test_data/tune_latency_time/daily_metrics/daily_metrics_base_{compare_date}.json",
+        "compare_path_template": "tests/test_data/tune_latency_time/daily_metrics/daily_metrics_compare_{compare_date}.json"
+      },
+      "options": {
+        "skip_mapping_validation": true
+      }
+    },
+    "tune_metrics_success_rate": {
+      "vtc_path": "tests/test_data/tune_metrics_success_rate/vtc/vtc.json",
+      "daily_metrics": {
+        "base_path_template": "tests/test_data/tune_metrics_success_rate/daily_metrics/daily_metrics_base_2025-10-21.json",
+        "compare_path_template": "tests/test_data/tune_metrics_success_rate/daily_metrics/daily_metrics_compare_2025-10-21.json"
+      }
+    },
+    "post_tune_success_rate": {
+      "vtc_path": "tests/test_data/post_tune_success_rate/vtc/vtc.json",
+      "daily_metrics": {
+        "base_path_template": "tests/test_data/post_tune_success_rate/daily_metrics/daily_metrics_base_2025-10-21.json",
+        "compare_path_template": "tests/test_data/post_tune_success_rate/daily_metrics/daily_metrics_compare_2025-10-21.json"
+      }
+    },
+    "xfinitywifi_tonnage": {
+      "vtc_path": "vtc/vtc.json",
+      "daily_metrics": {
+        "base_path_template": "daily_metrics/daily_metrics_base_{compare_date}.json",
+        "compare_path_template": "daily_metrics/daily_metrics_compare_{compare_date}.json"
+      }
+    },
+    "speed_test": {
+      "vtc_path": "tests/test_data/speed_test/vtc/vtc.json",
+      "daily_metrics": {
+        "base_path_template": "daily_metrics/daily_metrics_base_{compare_date}.json",
+        "compare_path_template": "daily_metrics/daily_metrics_compare_{compare_date}.json"
+      },
+      "options": {
+        "flatten_daily_metrics": false
+      }
+    },
+    "storm_ready": {
+      "vtc_path": "tests/test_data/storm_ready/vtc/vtc.json",
+      "daily_metrics": {
+        "base_path_template": "tests/test_data/storm_ready/daily_metrics/daily_metrics_base_2025-10-21.json",
+        "compare_path_template": "tests/test_data/storm_ready/daily_metrics/daily_metrics_compare_2025-10-21.json"
+      }
+    },
+    "reflex": {
+      "vtc_path": "tests/test_data/reflex/vtc/vtc.json",
+      "daily_metrics": {
+        "base_path_template": "tests/test_data/reflex/daily_metrics/daily_metrics_base_2025-10-21.json",
+        "compare_path_template": "tests/test_data/reflex/daily_metrics/daily_metrics_compare_2025-10-21.json"
+      }
+    },
+    "cir": {
+      "vtc_path": "tests/test_data/cir/vtc/vtc.json",
+      "daily_metrics": {
+        "base_path_template": "tests/test_data/cir/daily_metrics/daily_metrics_base_2025-10-21.json",
+        "compare_path_template": "tests/test_data/cir/daily_metrics/daily_metrics_compare_2025-10-21.json"
+      }
+    },
+    "web_config": {
+      "vtc_path": "tests/test_data/web_config/vtc/vtc.json",
+      "daily_metrics": {
+        "base_path_template": "tests/test_data/web_config/daily_metrics/daily_metrics_base_2025-10-21.json",
+        "compare_path_template": "tests/test_data/web_config/daily_metrics/daily_metrics_compare_2025-10-21.json"
+      }
+    },
+    "relay": {
+      "vtc_path": "tests/test_data/relay/vtc/vtc.json",
+      "daily_metrics": {
+        "base_path_template": "tests/test_data/relay/daily_metrics/daily_metrics_base_2025-10-21.json",
+        "compare_path_template": "tests/test_data/relay/daily_metrics/daily_metrics_compare_2025-10-21.json"
+      }
+    },
+    "pod_offline": {
+      "vtc_path": "tests/test_data/pod_offline/vtc/vtc.json",
+      "daily_metrics": {
+        "base_path_template": "tests/test_data/pod_offline/daily_metrics/daily_metrics_base_{compare_date}.json",
+        "compare_path_template": "tests/test_data/pod_offline/daily_metrics/daily_metrics_compare_{compare_date}.json"
+      }
+    },
+    "aamp_error": {
+      "vtc_path": "tests/test_data/aamp_error/vtc/vtc.json",
+      "daily_metrics": {
+        "base_path_template": "tests/test_data/aamp_error/daily_metrics/daily_metrics_base_2025-10-21.json",
+        "compare_path_template": "tests/test_data/aamp_error/daily_metrics/daily_metrics_compare_2025-10-21.json"
+      }
+    },
+    "unscheduled_reboots": {
+      "vtc_path": "tests/test_data/unscheduled_reboots/vtc/vtc.json",
+      "daily_metrics": {
+        "base_path_template": "tests/test_data/unscheduled_reboots/daily_metrics/daily_metrics_base_2025-10-21.json",
+        "compare_path_template": "tests/test_data/unscheduled_reboots/daily_metrics/daily_metrics_compare_2025-10-21.json"
+      }
+    }
+  }
+}

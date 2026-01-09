@@ -1,0 +1,47 @@
+{
+  "datasource": {
+    "type": "elasticsearch",
+    "uid": "logz-oaas-release-hound-app"
+  },
+  "gridPos": {
+    "h": 10,
+    "w": 24,
+    "x": 0,
+    "y": 92
+  },
+  "id": 29,
+  "options": {
+    "showTime": true,
+    "showLabels": false,
+    "showCommonLabels": false,
+    "wrapLogMessage": true,
+    "prettifyLogMessage": false,
+    "enableLogDetails": true,
+    "dedupStrategy": "none",
+    "sortOrder": "Descending",
+    "groupByLogMessage": true
+  },
+  "targets": [
+    {
+      "bucketAggs": [],
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "logz-oaas-release-hound-app"
+      },
+      "metrics": [
+        {
+          "id": "1",
+          "settings": {
+            "limit": "500"
+          },
+          "type": "logs"
+        }
+      ],
+      "query": "Attributes.run_id.keyword:$run_id",
+      "refId": "A",
+      "timeField": "@timestamp"
+    }
+  ],
+  "title": "Logs for Selected Run ID",
+  "type": "logs"
+}

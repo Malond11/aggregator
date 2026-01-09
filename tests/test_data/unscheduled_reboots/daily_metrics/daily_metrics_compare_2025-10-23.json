@@ -1,0 +1,199 @@
+[
+  {
+    "_id": "af214d3e-09b1-4ec5-b523-873ad7f940ca",
+    "xconf_group": "PP2",
+    "attributes": {
+      "partner": "comcast",
+      "imageName": "CGM4981COM_8.1p11s1_PROD_sey",
+      "model": "CGM4981COM",
+      "version": "8.1p11s1",
+      "cmts_type": "n/a",
+      "region": "n/a",
+      "division": "n/a",
+      "tenure": "n/a"
+    },
+    "metrics_date": "2025-10-23T00:00:00",
+    "feature": "unscheduled_reboots",
+    "created_date": "2025-10-24T00:00:00",
+    "parameters": {
+      "power-on-reset": {
+        "parameter": "power-on-reset",
+        "metrics": {
+          "device_reported": 22,
+          "total_reported": 22,
+          "metrics_percentage": 1.29,
+          "metrics_average": 0.0,
+          "metrics_sum": 0.0,
+          "metrics_25_percentile": 30.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        }
+      },
+      "webpa-reboot": {
+        "parameter": "webpa-reboot",
+        "metrics": {
+          "device_reported": 1,
+          "total_reported": 1,
+          "metrics_percentage": 0.06,
+          "metrics_average": 0.0,
+          "metrics_sum": 0.0,
+          "metrics_25_percentile": 1.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        }
+      },
+      "unknown": {
+        "parameter": "unknown",
+        "metrics": {
+          "device_reported": 5,
+          "total_reported": 5,
+          "metrics_percentage": 0.29,
+          "metrics_average": 0.0,
+          "metrics_sum": 0.0,
+          "metrics_25_percentile": 11.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        }
+      }
+    },
+    "rdk_type": "rdkb",
+    "tenant_id": "default",
+    "timestamp": 1761264000000,
+    "uuid": "6104db78-85be-4542-b483-c76657a5df4a"
+  },
+  {
+    "_id": "ee6e73b1-0178-4278-95b5-0181f14042e9",
+    "xconf_group": "I2",
+    "attributes": {
+      "partner": "comcast",
+      "imageName": "CGM4981COM_8.1p11s1_PROD_sey",
+      "model": "CGM4981COM",
+      "version": "8.1p11s1",
+      "cmts_type": "n/a",
+      "region": "n/a",
+      "division": "n/a",
+      "tenure": "n/a"
+    },
+    "metrics_date": "2025-10-23T00:00:00",
+    "feature": "unscheduled_reboots",
+    "created_date": "2025-10-24T00:00:00",
+    "parameters": {
+      "unknown": {
+        "parameter": "unknown",
+        "metrics": {
+          "device_reported": 1,
+          "total_reported": 1,
+          "metrics_percentage": 0.06,
+          "metrics_average": 0.0,
+          "metrics_sum": 0.0,
+          "metrics_25_percentile": 1.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        }
+      }
+    },
+    "rdk_type": "rdkb",
+    "tenant_id": "default",
+    "timestamp": 1761264000000,
+    "uuid": "3a76a659-56ab-4683-a728-230f008d8488"
+  },
+  {
+    "_id": "c5c9d1c6-c120-4afc-8a44-ca643de33339",
+    "xconf_group": "EMP2",
+    "attributes": {
+      "partner": "comcast",
+      "imageName": "CGM4981COM_8.1p11s1_PROD_sey",
+      "model": "CGM4981COM",
+      "version": "8.1p11s1",
+      "cmts_type": "n/a",
+      "region": "n/a",
+      "division": "n/a",
+      "tenure": "n/a"
+    },
+    "metrics_date": "2025-10-23T00:00:00",
+    "feature": "unscheduled_reboots",
+    "created_date": "2025-10-24T00:00:00",
+    "parameters": {
+      "snmp-reboot": {
+        "parameter": "snmp-reboot",
+        "metrics": {
+          "device_reported": 2,
+          "total_reported": 2,
+          "metrics_percentage": 0.12,
+          "metrics_average": 0.0,
+          "metrics_sum": 0.0,
+          "metrics_25_percentile": 2.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        }
+      },
+      "power-on-reset": {
+        "parameter": "power-on-reset",
+        "metrics": {
+          "device_reported": 152,
+          "total_reported": 152,
+          "metrics_percentage": 8.9,
+          "metrics_average": 0.0,
+          "metrics_sum": 0.0,
+          "metrics_25_percentile": 173.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        }
+      },
+      "unknown": {
+        "parameter": "unknown",
+        "metrics": {
+          "device_reported": 18,
+          "total_reported": 18,
+          "metrics_percentage": 1.05,
+          "metrics_average": 0.0,
+          "metrics_sum": 0.0,
+          "metrics_25_percentile": 18.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        }
+      },
+      "webpa-reboot": {
+        "parameter": "webpa-reboot",
+        "metrics": {
+          "device_reported": 38,
+          "total_reported": 38,
+          "metrics_percentage": 2.22,
+          "metrics_average": 0.0,
+          "metrics_sum": 0.0,
+          "metrics_25_percentile": 44.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        }
+      }
+    },
+    "rdk_type": "rdkb",
+    "tenant_id": "default",
+    "timestamp": 1761264000000,
+    "uuid": "ba891049-ccb0-44cc-9774-73986d74a83d"
+  }
+]

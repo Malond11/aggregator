@@ -1,0 +1,173 @@
+{
+  "feature_name": "home_fiber",
+  "description": "Home Fiber readiness analysis pipeline with SQL decision logic and hierarchical support",
+  "version": "2.0.0",
+  "enabled": true,
+  "decision_modes": {
+    "pre": {
+      "algorithm": "sql_parity_simplified",
+      "affected_device_count_window": 60,
+      "statistical_analysis_window": 15,
+      "description": "Pre-release mode: Averages metrics over 60-day window, Simplified submarker-based SQL logic"
+    },
+    "post": {
+      "algorithm": "sql_parity_simplified",
+      "affected_device_count_window": 1,
+      "statistical_analysis_window": 15,
+      "description": "Post-release mode: Single-day metrics, Simplified submarker-based SQL logic"
+    },
+    "default": {
+      "algorithm": "sql_parity_simplified",
+      "affected_device_count_window": 1,
+      "statistical_analysis_window": 15
+    }
+  },
+  "parameters": {
+    "enable_hierarchical_processing": true,
+    "enable_data_separation": true,
+    "enable_pre_release_averaging": true,
+    "enable_statistical_analysis": true,
+    "comparison_type": "Date Wise Comparison",
+    "decision_logic": {
+      "type": "sql_parity_simplified",
+      "change_threshold": 0.05,
+      "success_logic": "decrease_greater_than_5_percent_no_go",
+      "failure_flips_logic": "increase_greater_than_5_percent_no_go",
+      "submarker_based_decisions": true,
+      "hierarchical_aggregation": "any_no_go_propagates",
+      "note": "Simplified SQL logic: Success submarker with >5% decrease = No Go, Failure/Flips with >5% increase = No Go"
+    }
+  },
+  "pipeline": [
+    {
+      "step_name": "fetch_base_data",
+      "module": "shared.ATA.orchestration.coordinators.home_fiber_workflow_coordinator",
+      "class": "HomeFiberWorkflowCoordinator",
+      "method": "_fetch_version_data",
+      "inputs": ["base_version", "feature", "partner", "platform", "reference_date", "window_days"],
+      "outputs": ["base_data"],
+      "dependencies": ["logger", "data_fetcher"],
+      "error_policy": "fail"
+    },
+    {
+      "step_name": "fetch_compare_data",
+      "module": "shared.ATA.orchestration.coordinators.home_fiber_workflow_coordinator",
+      "class": "HomeFiberWorkflowCoordinator",
+      "method": "_fetch_version_data",
+      "inputs": ["compare_version", "feature", "partner", "platform", "reference_date", "window_days"],
+      "outputs": ["compare_data"],
+      "dependencies": ["logger", "data_fetcher"],
+      "error_policy": "fail"
+    },
+    {
+      "step_name": "calculate_metrics",
+      "module": "shared.ATA.business_logic.home_fiber.metrics_calculator",
+      "class": "HomeFiberMetricsCalculator",
+      "method": "calculate_metrics_separated",
+      "inputs": ["base_data", "compare_data", "base_total_device_count", "compare_total_device_count", "release_type", "affected_window_days", "statistical_window_days", "compare_date"],
+      "outputs": ["metrics"],
+      "dependencies": ["logger", "data_fetcher"],
+      "error_policy": "fail"
+    },
+    {
+      "step_name": "calculate_decisions",
+      "module": "shared.ATA.business_logic.home_fiber.decision_engine",
+      "class": "HomeFiberDecisionEngine",
+      "method": "calculate_decision_for_all_markers",
+      "inputs": ["metrics", "context"],
+      "outputs": ["decision_results"],
+      "dependencies": ["logger"],
+      "error_policy": "fail",
+      "description": "Apply simplified SQL-parity decision logic based on submarker type and 5% threshold"
+    },
+    {
+      "step_name": "build_result",
+      "module": "shared.ATA.orchestration.coordinators.home_fiber_workflow_coordinator",
+      "class": "HomeFiberWorkflowCoordinator",
+      "method": "_build_result_document",
+      "inputs": ["vtc_entry", "event", "decision_results", "resolved_dates"],
+      "outputs": ["result_document"],
+      "dependencies": ["logger", "hierarchical_reconstructor"],
+      "error_policy": "fail",
+      "description": "Build hierarchical result document with levelone structure"
+    }
+  ],
+  "data_requirements": {
+    "collections": ["vtc", "daily_metrics"],
+    "required_fields": {
+      "vtc": ["base_version", "compare_version", "base_total_device_count", "compare_total_device_count", "release_type"],
+      "daily_metrics": ["metrics_date", "attributes", "parameters", "feature"]
+    },
+    "future_requirements": {
+      "home_fiber_deep_level_compare": ["run_id", "marker", "decision"]
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["created_date", "timestamp", "feature", "attributes", "parameters"],
+    "properties": {
+      "created_date": {"type": "string", "format": "date-time"},
+      "timestamp": {"type": "integer"},
+      "feature": {"const": "home_fiber"},
+      "attributes": {
+        "type": "object",
+        "required": ["base_version", "compare_version", "partner", "platform", "xconf_group"],
+        "properties": {
+          "base_version": {"type": "string"},
+          "compare_version": {"type": "string"},
+          "partner": {"type": "string"},
+          "platform": {"type": "string"},
+          "xconf_group": {"type": "string"}
+        }
+      },
+      "parameters": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "parameter": {"type": "string"},
+            "metrics": {
+              "type": "object",
+              "required": ["base_device_count", "compare_device_count", "decision"],
+              "properties": {
+                "base_device_count": {"type": "integer"},
+                "compare_device_count": {"type": "integer"},
+                "metrics_percentage": {"type": "number"},
+                "base_percentage": {"type": "number"},
+                "compare_percentage": {"type": "number"},
+                "moving_average": {"type": "number"},
+                "std_dev": {"type": "number"},
+                "difference": {"type": "number"},
+                "relative_change": {"type": "number"},
+                "decision": {"type": "string", "enum": ["Go", "No Go"]},
+                "reason": {"type": "string"},
+                "submarker": {"type": "string"}
+              }
+            },
+            "levelone": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "parameter": {"type": "string"},
+                  "metrics": {
+                    "type": "object",
+                    "properties": {
+                      "base_device_count": {"type": "integer"},
+                      "compare_device_count": {"type": "integer"},
+                      "metrics_percentage": {"type": "number"},
+                      "base_percentage": {"type": "number"},
+                      "compare_percentage": {"type": "number"},
+                      "decision": {"type": "string", "enum": ["Go", "No Go"]},
+                      "reason": {"type": "string"}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

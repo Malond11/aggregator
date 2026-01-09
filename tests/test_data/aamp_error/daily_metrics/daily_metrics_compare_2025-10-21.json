@@ -1,0 +1,1496 @@
+
+    {
+      "_id": "dec16287-e82a-4b83-ac38-e8f4c30a7979",
+      "xconf_group": "general_population_POD",
+      "attributes": {
+        "partner": "comcast",
+        "imageName": "CGM4331COM_8.1p11s1_PROD_sey",
+        "model": "CGM4331COM",
+        "version": "8.1p11s1",
+        "cmts_type": "n/a",
+        "region": "n/a",
+        "division": "n/a",
+        "tenure": "n/a"
+      },
+      "metrics_date": "2025-10-21T00:00:00",
+    "feature": "aamp_error",
+      "created_date": "2025-10-23T00:00:00",
+      "parameters": {
+        "RF_INFO_Transition_RedLED": {
+          "parameter": "RF_INFO_Transition_RedLED",
+          "metrics": {
+            "device_reported": 70,
+            "total_reported": 43007,
+            "metrics_percentage": 16.28,
+            "metrics_average": 0.1628,
+            "metrics_sum": 0.1628,
+            "metrics_25_percentile": 1.05,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 2.0,
+            "metrics_99_percentile": 2.0
+          }
+        },
+        "WIFI_INFO_5GLessClientAftUPgrade": {
+          "parameter": "WIFI_INFO_5GLessClientAftUPgrade",
+          "metrics": {
+            "device_reported": 2,
+            "total_reported": 43007,
+            "metrics_percentage": 0.47,
+            "metrics_average": 0.0047,
+            "metrics_sum": 0.0047,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_INFO_HeartBeat": {
+          "parameter": "SYS_INFO_HeartBeat",
+          "metrics": {
+            "device_reported": 43007,
+            "total_reported": 43007,
+            "metrics_percentage": 10000.0,
+            "metrics_average": 100.0,
+            "metrics_sum": 100.0,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "RF_INFO_CMSTATUS21": {
+          "parameter": "RF_INFO_CMSTATUS21",
+          "metrics": {
+            "device_reported": 275,
+            "total_reported": 43007,
+            "metrics_percentage": 63.94,
+            "metrics_average": 0.6394,
+            "metrics_sum": 0.6394,
+            "metrics_25_percentile": 10.04,
+            "metrics_50_percentile": 3.0,
+            "metrics_75_percentile": 13.28,
+            "metrics_90_percentile": 31.76,
+            "metrics_95_percentile": 40.33,
+            "metrics_99_percentile": 55.31
+          }
+        },
+        "SYS_ERROR_ParodusConlost": {
+          "parameter": "SYS_ERROR_ParodusConlost",
+          "metrics": {
+            "device_reported": 24,
+            "total_reported": 43007,
+            "metrics_percentage": 5.58,
+            "metrics_average": 0.0558,
+            "metrics_sum": 0.0558,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_INFO_gwlan_refresh": {
+          "parameter": "SYS_INFO_gwlan_refresh",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 43007,
+            "metrics_percentage": 0.23,
+            "metrics_average": 0.0023,
+            "metrics_sum": 0.0023,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "RF_INFO_CMSTATUS16": {
+          "parameter": "RF_INFO_CMSTATUS16",
+          "metrics": {
+            "device_reported": 13498,
+            "total_reported": 43007,
+            "metrics_percentage": 3138.56,
+            "metrics_average": 31.3856,
+            "metrics_sum": 31.3856,
+            "metrics_25_percentile": 2.85,
+            "metrics_50_percentile": 2.95,
+            "metrics_75_percentile": 3.0,
+            "metrics_90_percentile": 5.99,
+            "metrics_95_percentile": 6.1,
+            "metrics_99_percentile": 11.16
+          }
+        },
+        "RF_ERROR_erouter_ip_loss": {
+          "parameter": "RF_ERROR_erouter_ip_loss",
+          "metrics": {
+            "device_reported": 661,
+            "total_reported": 43007,
+            "metrics_percentage": 153.7,
+            "metrics_average": 1.537,
+            "metrics_sum": 1.537,
+            "metrics_25_percentile": 2.07,
+            "metrics_50_percentile": 2.0,
+            "metrics_75_percentile": 2.66,
+            "metrics_90_percentile": 3.07,
+            "metrics_95_percentile": 4.46,
+            "metrics_99_percentile": 7.0
+          }
+        },
+        "SYS_ERROR_WEBPASetFailure": {
+          "parameter": "SYS_ERROR_WEBPASetFailure",
+          "metrics": {
+            "device_reported": 159,
+            "total_reported": 43007,
+            "metrics_percentage": 36.97,
+            "metrics_average": 0.3697,
+            "metrics_sum": 0.3697,
+            "metrics_25_percentile": 1.12,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 2.0,
+            "metrics_99_percentile": 4.0
+          }
+        },
+        "RF_INFO_RDKB_FIREWALL_RESTART": {
+          "parameter": "RF_INFO_RDKB_FIREWALL_RESTART",
+          "metrics": {
+            "device_reported": 136,
+            "total_reported": 43007,
+            "metrics_percentage": 31.62,
+            "metrics_average": 0.3162,
+            "metrics_sum": 0.3162,
+            "metrics_25_percentile": 3.22,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 6.0,
+            "metrics_90_percentile": 6.0,
+            "metrics_95_percentile": 6.0,
+            "metrics_99_percentile": 6.0
+          }
+        },
+        "SYS_ERROR_MemAbove550": {
+          "parameter": "SYS_ERROR_MemAbove550",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 43007,
+            "metrics_percentage": 0.23,
+            "metrics_average": 0.0023,
+            "metrics_sum": 0.0023,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_ERROR_PC_Zigbee": {
+          "parameter": "SYS_ERROR_PC_Zigbee",
+          "metrics": {
+            "device_reported": 12,
+            "total_reported": 43007,
+            "metrics_percentage": 2.79,
+            "metrics_average": 0.0279,
+            "metrics_sum": 0.0279,
+            "metrics_25_percentile": 1.13,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 5.0
+          }
+        },
+        "SYS_ERROR_Zombie_dnsmasq": {
+          "parameter": "SYS_ERROR_Zombie_dnsmasq",
+          "metrics": {
+            "device_reported": 11,
+            "total_reported": 43007,
+            "metrics_percentage": 2.56,
+            "metrics_average": 0.0256,
+            "metrics_sum": 0.0256,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_SH_onewifi_restart": {
+          "parameter": "SYS_SH_onewifi_restart",
+          "metrics": {
+            "device_reported": 3,
+            "total_reported": 43007,
+            "metrics_percentage": 0.7,
+            "metrics_average": 0.007,
+            "metrics_sum": 0.007,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_ERROR_LoadAbove3": {
+          "parameter": "SYS_ERROR_LoadAbove3",
+          "metrics": {
+            "device_reported": 5,
+            "total_reported": 43007,
+            "metrics_percentage": 1.16,
+            "metrics_average": 0.0116,
+            "metrics_sum": 0.0116,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_ERROR_WCConnFail": {
+          "parameter": "SYS_ERROR_WCConnFail",
+          "metrics": {
+            "device_reported": 52,
+            "total_reported": 43007,
+            "metrics_percentage": 12.09,
+            "metrics_average": 0.1209,
+            "metrics_sum": 0.1209,
+            "metrics_25_percentile": 3.0,
+            "metrics_50_percentile": 3.0,
+            "metrics_75_percentile": 4.0,
+            "metrics_90_percentile": 5.0,
+            "metrics_95_percentile": 6.0,
+            "metrics_99_percentile": 7.0
+          }
+        },
+        "RF_INFO_CMSTATUS2": {
+          "parameter": "RF_INFO_CMSTATUS2",
+          "metrics": {
+            "device_reported": 1569,
+            "total_reported": 43007,
+            "metrics_percentage": 364.82,
+            "metrics_average": 3.6482,
+            "metrics_sum": 3.6482,
+            "metrics_25_percentile": 21.12,
+            "metrics_50_percentile": 11.75,
+            "metrics_75_percentile": 30.16,
+            "metrics_90_percentile": 54.85,
+            "metrics_95_percentile": 72.59,
+            "metrics_99_percentile": 107.98
+          }
+        },
+        "SYS_SH_Parodus_restart": {
+          "parameter": "SYS_SH_Parodus_restart",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 43007,
+            "metrics_percentage": 0.23,
+            "metrics_average": 0.0023,
+            "metrics_sum": 0.0023,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_SH_Dibbler_restart": {
+          "parameter": "SYS_SH_Dibbler_restart",
+          "metrics": {
+            "device_reported": 76,
+            "total_reported": 43007,
+            "metrics_percentage": 17.67,
+            "metrics_average": 0.1767,
+            "metrics_sum": 0.1767,
+            "metrics_25_percentile": 2.36,
+            "metrics_50_percentile": 3.0,
+            "metrics_75_percentile": 3.0,
+            "metrics_90_percentile": 3.0,
+            "metrics_95_percentile": 3.0,
+            "metrics_99_percentile": 3.0
+          }
+        },
+        "SYS_ERROR_PORTFWD_WCNACK": {
+          "parameter": "SYS_ERROR_PORTFWD_WCNACK",
+          "metrics": {
+            "device_reported": 20,
+            "total_reported": 43007,
+            "metrics_percentage": 4.65,
+            "metrics_average": 0.0465,
+            "metrics_sum": 0.0465,
+            "metrics_25_percentile": 1.28,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.53,
+            "metrics_90_percentile": 2.0,
+            "metrics_95_percentile": 2.0,
+            "metrics_99_percentile": 3.0
+          }
+        },
+        "WIFI_INFO_SendActFail": {
+          "parameter": "WIFI_INFO_SendActFail",
+          "metrics": {
+            "device_reported": 1000,
+            "total_reported": 43007,
+            "metrics_percentage": 232.52,
+            "metrics_average": 2.3252,
+            "metrics_sum": 2.3252,
+            "metrics_25_percentile": 2.83,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 2.78,
+            "metrics_95_percentile": 4.0,
+            "metrics_99_percentile": 57.5
+          }
+        },
+        "SYS_WARN_ParodusReconnSSL": {
+          "parameter": "SYS_WARN_ParodusReconnSSL",
+          "metrics": {
+            "device_reported": 1156,
+            "total_reported": 43007,
+            "metrics_percentage": 268.79,
+            "metrics_average": 2.6879,
+            "metrics_sum": 2.6879,
+            "metrics_25_percentile": 1.03,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 2.0
+          }
+        },
+        "SYS_INFO_SH_Rbus_t2hung_restart": {
+          "parameter": "SYS_INFO_SH_Rbus_t2hung_restart",
+          "metrics": {
+            "device_reported": 569,
+            "total_reported": 43007,
+            "metrics_percentage": 132.3,
+            "metrics_average": 1.323,
+            "metrics_sum": 1.323,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_ERROR_SpeedtestAuthFail": {
+          "parameter": "SYS_ERROR_SpeedtestAuthFail",
+          "metrics": {
+            "device_reported": 16,
+            "total_reported": 43007,
+            "metrics_percentage": 3.72,
+            "metrics_average": 0.0372,
+            "metrics_sum": 0.0372,
+            "metrics_25_percentile": 2.0,
+            "metrics_50_percentile": 2.0,
+            "metrics_75_percentile": 2.0,
+            "metrics_90_percentile": 2.0,
+            "metrics_95_percentile": 2.0,
+            "metrics_99_percentile": 2.0
+          }
+        },
+        "WIFI_ERROR_5gFatalReinit": {
+          "parameter": "WIFI_ERROR_5gFatalReinit",
+          "metrics": {
+            "device_reported": 328,
+            "total_reported": 43007,
+            "metrics_percentage": 76.27,
+            "metrics_average": 0.7627,
+            "metrics_sum": 0.7627,
+            "metrics_25_percentile": 79.21,
+            "metrics_50_percentile": 2.0,
+            "metrics_75_percentile": 11.25,
+            "metrics_90_percentile": 345.94,
+            "metrics_95_percentile": 346.0,
+            "metrics_99_percentile": 800.0
+          }
+        },
+        "SYS_INFO_ParodusInit_error": {
+          "parameter": "SYS_INFO_ParodusInit_error",
+          "metrics": {
+            "device_reported": 159,
+            "total_reported": 43007,
+            "metrics_percentage": 36.97,
+            "metrics_average": 0.3697,
+            "metrics_sum": 0.3697,
+            "metrics_25_percentile": 26.86,
+            "metrics_50_percentile": 20.75,
+            "metrics_75_percentile": 45.23,
+            "metrics_90_percentile": 52.58,
+            "metrics_95_percentile": 56.0,
+            "metrics_99_percentile": 76.0
+          }
+        },
+        "WIFI_INFO_ClientTransitionToXfininityWifi": {
+          "parameter": "WIFI_INFO_ClientTransitionToXfininityWifi",
+          "metrics": {
+            "device_reported": 408,
+            "total_reported": 43007,
+            "metrics_percentage": 94.87,
+            "metrics_average": 0.9487,
+            "metrics_sum": 0.9487,
+            "metrics_25_percentile": 1.37,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 2.0,
+            "metrics_95_percentile": 3.0,
+            "metrics_99_percentile": 6.17
+          }
+        },
+        "WIFI_WARN_IntfDown": {
+          "parameter": "WIFI_WARN_IntfDown",
+          "metrics": {
+            "device_reported": 672,
+            "total_reported": 43007,
+            "metrics_percentage": 156.25,
+            "metrics_average": 1.5625,
+            "metrics_sum": 1.5625,
+            "metrics_25_percentile": 9.0,
+            "metrics_50_percentile": 8.0,
+            "metrics_75_percentile": 12.05,
+            "metrics_90_percentile": 14.0,
+            "metrics_95_percentile": 24.54,
+            "metrics_99_percentile": 32.0
+          }
+        },
+        "SYS_ERROR_HOTSPOT_WCNACK": {
+          "parameter": "SYS_ERROR_HOTSPOT_WCNACK",
+          "metrics": {
+            "device_reported": 1397,
+            "total_reported": 43007,
+            "metrics_percentage": 324.83,
+            "metrics_average": 3.2483,
+            "metrics_sum": 3.2483,
+            "metrics_25_percentile": 1.16,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.99,
+            "metrics_95_percentile": 2.0,
+            "metrics_99_percentile": 3.0
+          }
+        },
+        "SYS_INFO_WCrequest": {
+          "parameter": "SYS_INFO_WCrequest",
+          "metrics": {
+            "device_reported": 42674,
+            "total_reported": 43007,
+            "metrics_percentage": 9922.57,
+            "metrics_average": 99.2257,
+            "metrics_sum": 99.2257,
+            "metrics_25_percentile": 1.09,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.99,
+            "metrics_99_percentile": 3.0
+          }
+        },
+        "RF_INFO_CMSTATUS20": {
+          "parameter": "RF_INFO_CMSTATUS20",
+          "metrics": {
+            "device_reported": 4869,
+            "total_reported": 43007,
+            "metrics_percentage": 1132.14,
+            "metrics_average": 11.3214,
+            "metrics_sum": 11.3214,
+            "metrics_25_percentile": 2.55,
+            "metrics_50_percentile": 3.0,
+            "metrics_75_percentile": 3.0,
+            "metrics_90_percentile": 3.04,
+            "metrics_95_percentile": 6.0,
+            "metrics_99_percentile": 8.82
+          }
+        },
+        "SYS_ERROR_nf_conntrack_table_full": {
+          "parameter": "SYS_ERROR_nf_conntrack_table_full",
+          "metrics": {
+            "device_reported": 2,
+            "total_reported": 43007,
+            "metrics_percentage": 0.47,
+            "metrics_average": 0.0047,
+            "metrics_sum": 0.0047,
+            "metrics_25_percentile": 18.0,
+            "metrics_50_percentile": 10.0,
+            "metrics_75_percentile": 36.0,
+            "metrics_90_percentile": 38.0,
+            "metrics_95_percentile": 38.0,
+            "metrics_99_percentile": 38.0
+          }
+        },
+        "WIFI_ERROR_2gFatalReinit": {
+          "parameter": "WIFI_ERROR_2gFatalReinit",
+          "metrics": {
+            "device_reported": 217,
+            "total_reported": 43007,
+            "metrics_percentage": 50.46,
+            "metrics_average": 0.5046,
+            "metrics_sum": 0.5046,
+            "metrics_25_percentile": 265.93,
+            "metrics_50_percentile": 350.69,
+            "metrics_75_percentile": 354.0,
+            "metrics_90_percentile": 354.0,
+            "metrics_95_percentile": 356.0,
+            "metrics_99_percentile": 358.0
+          }
+        },
+        "SYS_ERROR_OneWayAudio": {
+          "parameter": "SYS_ERROR_OneWayAudio",
+          "metrics": {
+            "device_reported": 61,
+            "total_reported": 43007,
+            "metrics_percentage": 14.18,
+            "metrics_average": 0.1418,
+            "metrics_sum": 0.1418,
+            "metrics_25_percentile": 1.06,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 2.0,
+            "metrics_99_percentile": 2.0
+          }
+        },
+        "SYS_ERROR_XPKISeedCertError": {
+          "parameter": "SYS_ERROR_XPKISeedCertError",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 43007,
+            "metrics_percentage": 0.23,
+            "metrics_average": 0.0023,
+            "metrics_sum": 0.0023,
+            "metrics_25_percentile": 3.0,
+            "metrics_50_percentile": 3.0,
+            "metrics_75_percentile": 3.0,
+            "metrics_90_percentile": 3.0,
+            "metrics_95_percentile": 3.0,
+            "metrics_99_percentile": 3.0
+          }
+        },
+        "RF_INFO_Cable_Disconnect": {
+          "parameter": "RF_INFO_Cable_Disconnect",
+          "metrics": {
+            "device_reported": 558,
+            "total_reported": 43007,
+            "metrics_percentage": 129.75,
+            "metrics_average": 1.2975,
+            "metrics_sum": 1.2975,
+            "metrics_25_percentile": 2.82,
+            "metrics_50_percentile": 1.97,
+            "metrics_75_percentile": 4.4,
+            "metrics_90_percentile": 7.0,
+            "metrics_95_percentile": 8.0,
+            "metrics_99_percentile": 8.0
+          }
+        },
+        "WIFI_INFO_4W_Hndske_Tmout": {
+          "parameter": "WIFI_INFO_4W_Hndske_Tmout",
+          "metrics": {
+            "device_reported": 17650,
+            "total_reported": 43007,
+            "metrics_percentage": 4103.98,
+            "metrics_average": 41.0398,
+            "metrics_sum": 41.0398,
+            "metrics_25_percentile": 16.62,
+            "metrics_50_percentile": 2.01,
+            "metrics_75_percentile": 14.12,
+            "metrics_90_percentile": 51.19,
+            "metrics_95_percentile": 84.52,
+            "metrics_99_percentile": 156.71
+          }
+        },
+        "SYS_SH_IDM_restart": {
+          "parameter": "SYS_SH_IDM_restart",
+          "metrics": {
+            "device_reported": 5,
+            "total_reported": 43007,
+            "metrics_percentage": 1.16,
+            "metrics_average": 0.0116,
+            "metrics_sum": 0.0116,
+            "metrics_25_percentile": 1.48,
+            "metrics_50_percentile": 1.15,
+            "metrics_75_percentile": 2.0,
+            "metrics_90_percentile": 2.0,
+            "metrics_95_percentile": 2.0,
+            "metrics_99_percentile": 2.0
+          }
+        },
+        "SYS_ERROR_CUJO_cloud_assoc_fail": {
+          "parameter": "SYS_ERROR_CUJO_cloud_assoc_fail",
+          "metrics": {
+            "device_reported": 1300,
+            "total_reported": 43007,
+            "metrics_percentage": 302.28,
+            "metrics_average": 3.0228,
+            "metrics_sum": 3.0228,
+            "metrics_25_percentile": 1.04,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 2.0
+          }
+        },
+        "SYS_ERROR_brlan0_not_created": {
+          "parameter": "SYS_ERROR_brlan0_not_created",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 43007,
+            "metrics_percentage": 0.23,
+            "metrics_average": 0.0023,
+            "metrics_sum": 0.0023,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "RF_INFO_T3_Retries_limit_exceeded": {
+          "parameter": "RF_INFO_T3_Retries_limit_exceeded",
+          "metrics": {
+            "device_reported": 2175,
+            "total_reported": 43007,
+            "metrics_percentage": 505.73,
+            "metrics_average": 5.0573,
+            "metrics_sum": 5.0573,
+            "metrics_25_percentile": 10.93,
+            "metrics_50_percentile": 8.62,
+            "metrics_75_percentile": 11.52,
+            "metrics_90_percentile": 25.26,
+            "metrics_95_percentile": 32.56,
+            "metrics_99_percentile": 42.21
+          }
+        },
+        "WIFI_INFO_Zero_2G_Clients": {
+          "parameter": "WIFI_INFO_Zero_2G_Clients",
+          "metrics": {
+            "device_reported": 10723,
+            "total_reported": 43007,
+            "metrics_percentage": 2493.32,
+            "metrics_average": 24.9332,
+            "metrics_sum": 24.9332,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_INFO_MAXhost": {
+          "parameter": "SYS_INFO_MAXhost",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 43007,
+            "metrics_percentage": 0.23,
+            "metrics_average": 0.0023,
+            "metrics_sum": 0.0023,
+            "metrics_25_percentile": 504.74,
+            "metrics_50_percentile": 581.8,
+            "metrics_75_percentile": 715.34,
+            "metrics_90_percentile": 920.0,
+            "metrics_95_percentile": 1012.0,
+            "metrics_99_percentile": 1197.0
+          }
+        },
+        "RF_ERROR_ParseTLV_failed": {
+          "parameter": "RF_ERROR_ParseTLV_failed",
+          "metrics": {
+            "device_reported": 3,
+            "total_reported": 43007,
+            "metrics_percentage": 0.7,
+            "metrics_average": 0.007,
+            "metrics_sum": 0.007,
+            "metrics_25_percentile": 258.44,
+            "metrics_50_percentile": 185.0,
+            "metrics_75_percentile": 334.11,
+            "metrics_90_percentile": 503.0,
+            "metrics_95_percentile": 697.0,
+            "metrics_99_percentile": 933.0
+          }
+        },
+        "WIFI_INFO_RedirectorConnFail": {
+          "parameter": "WIFI_INFO_RedirectorConnFail",
+          "metrics": {
+            "device_reported": 518,
+            "total_reported": 43007,
+            "metrics_percentage": 120.45,
+            "metrics_average": 1.2045,
+            "metrics_sum": 1.2045,
+            "metrics_25_percentile": 62.9,
+            "metrics_50_percentile": 39.36,
+            "metrics_75_percentile": 99.72,
+            "metrics_90_percentile": 157.68,
+            "metrics_95_percentile": 197.81,
+            "metrics_99_percentile": 236.27
+          }
+        },
+        "SYS_INFO_ETHClientDisConn": {
+          "parameter": "SYS_INFO_ETHClientDisConn",
+          "metrics": {
+            "device_reported": 10077,
+            "total_reported": 43007,
+            "metrics_percentage": 2343.11,
+            "metrics_average": 23.4311,
+            "metrics_sum": 23.4311,
+            "metrics_25_percentile": 1.51,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.84,
+            "metrics_90_percentile": 2.42,
+            "metrics_95_percentile": 3.31,
+            "metrics_99_percentile": 6.7
+          }
+        },
+        "WIFI_INFO_XHCAM_offline": {
+          "parameter": "WIFI_INFO_XHCAM_offline",
+          "metrics": {
+            "device_reported": 185,
+            "total_reported": 43007,
+            "metrics_percentage": 43.02,
+            "metrics_average": 0.4302,
+            "metrics_sum": 0.4302,
+            "metrics_25_percentile": 1.11,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 2.0,
+            "metrics_99_percentile": 3.0
+          }
+        },
+        "SYS_SH_Zebra_restart": {
+          "parameter": "SYS_SH_Zebra_restart",
+          "metrics": {
+            "device_reported": 16,
+            "total_reported": 43007,
+            "metrics_percentage": 3.72,
+            "metrics_average": 0.0372,
+            "metrics_sum": 0.0372,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_ERROR_IPV6_Missing": {
+          "parameter": "SYS_ERROR_IPV6_Missing",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 43007,
+            "metrics_percentage": 0.23,
+            "metrics_average": 0.0023,
+            "metrics_sum": 0.0023,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "WIFI_WARN_FramecmdFail": {
+          "parameter": "WIFI_WARN_FramecmdFail",
+          "metrics": {
+            "device_reported": 354,
+            "total_reported": 43007,
+            "metrics_percentage": 82.31,
+            "metrics_average": 0.8231,
+            "metrics_sum": 0.8231,
+            "metrics_25_percentile": 50.8,
+            "metrics_50_percentile": 5.32,
+            "metrics_75_percentile": 11.71,
+            "metrics_90_percentile": 32.85,
+            "metrics_95_percentile": 454.55,
+            "metrics_99_percentile": 955.69
+          }
+        },
+        "SYS_ERROR_NoSpaceLeft": {
+          "parameter": "SYS_ERROR_NoSpaceLeft",
+          "metrics": {
+            "device_reported": 17,
+            "total_reported": 43007,
+            "metrics_percentage": 3.95,
+            "metrics_average": 0.0395,
+            "metrics_sum": 0.0395,
+            "metrics_25_percentile": 2.29,
+            "metrics_50_percentile": 2.0,
+            "metrics_75_percentile": 2.0,
+            "metrics_90_percentile": 2.0,
+            "metrics_95_percentile": 2.23,
+            "metrics_99_percentile": 17.0
+          }
+        },
+        "SYS_ERROR_XMBOOST_WCNACK": {
+          "parameter": "SYS_ERROR_XMBOOST_WCNACK",
+          "metrics": {
+            "device_reported": 3,
+            "total_reported": 43007,
+            "metrics_percentage": 0.7,
+            "metrics_average": 0.007,
+            "metrics_sum": 0.007,
+            "metrics_25_percentile": 1.08,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 2.0,
+            "metrics_99_percentile": 2.0
+          }
+        },
+        "RF_INFO_CMSTATUS1": {
+          "parameter": "RF_INFO_CMSTATUS1",
+          "metrics": {
+            "device_reported": 2770,
+            "total_reported": 43007,
+            "metrics_percentage": 644.08,
+            "metrics_average": 6.4408,
+            "metrics_sum": 6.4408,
+            "metrics_25_percentile": 8.06,
+            "metrics_50_percentile": 4.44,
+            "metrics_75_percentile": 11.2,
+            "metrics_90_percentile": 20.13,
+            "metrics_95_percentile": 26.78,
+            "metrics_99_percentile": 39.53
+          }
+        },
+        "SYS_INFO_differentSSID": {
+          "parameter": "SYS_INFO_differentSSID",
+          "metrics": {
+            "device_reported": 66,
+            "total_reported": 43007,
+            "metrics_percentage": 15.35,
+            "metrics_average": 0.1535,
+            "metrics_sum": 0.1535,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "WIFI_INFO_Zero_5G_Clients": {
+          "parameter": "WIFI_INFO_Zero_5G_Clients",
+          "metrics": {
+            "device_reported": 4220,
+            "total_reported": 43007,
+            "metrics_percentage": 981.24,
+            "metrics_average": 9.8124,
+            "metrics_sum": 9.8124,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_ERROR_LoadAbove2": {
+          "parameter": "SYS_ERROR_LoadAbove2",
+          "metrics": {
+            "device_reported": 17,
+            "total_reported": 43007,
+            "metrics_percentage": 3.95,
+            "metrics_average": 0.0395,
+            "metrics_sum": 0.0395,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_ERROR_cpuUSG100": {
+          "parameter": "SYS_ERROR_cpuUSG100",
+          "metrics": {
+            "device_reported": 5,
+            "total_reported": 43007,
+            "metrics_percentage": 1.16,
+            "metrics_average": 0.0116,
+            "metrics_sum": 0.0116,
+            "metrics_25_percentile": 1.25,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 4.0,
+            "metrics_99_percentile": 4.0
+          }
+        },
+        "WIFI_INFO_MaxHosts": {
+          "parameter": "WIFI_INFO_MaxHosts",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 43007,
+            "metrics_percentage": 0.23,
+            "metrics_average": 0.0023,
+            "metrics_sum": 0.0023,
+            "metrics_25_percentile": 504.76,
+            "metrics_50_percentile": 581.8,
+            "metrics_75_percentile": 715.34,
+            "metrics_90_percentile": 920.0,
+            "metrics_95_percentile": 1012.0,
+            "metrics_99_percentile": 1197.0
+          }
+        },
+        "SYS_ERROR_MOCA_WCNACK": {
+          "parameter": "SYS_ERROR_MOCA_WCNACK",
+          "metrics": {
+            "device_reported": 3,
+            "total_reported": 43007,
+            "metrics_percentage": 0.7,
+            "metrics_average": 0.007,
+            "metrics_sum": 0.007,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_SH_dnsmasq_restart": {
+          "parameter": "SYS_SH_dnsmasq_restart",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 43007,
+            "metrics_percentage": 0.23,
+            "metrics_average": 0.0023,
+            "metrics_sum": 0.0023,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "WIFI_INFO_EthPodTimeout": {
+          "parameter": "WIFI_INFO_EthPodTimeout",
+          "metrics": {
+            "device_reported": 7,
+            "total_reported": 43007,
+            "metrics_percentage": 1.63,
+            "metrics_average": 0.0163,
+            "metrics_sum": 0.0163,
+            "metrics_25_percentile": 4.74,
+            "metrics_50_percentile": 2.0,
+            "metrics_75_percentile": 9.0,
+            "metrics_90_percentile": 9.0,
+            "metrics_95_percentile": 9.0,
+            "metrics_99_percentile": 10.0
+          }
+        },
+        "WIFI_INFO_XHTS_offline": {
+          "parameter": "WIFI_INFO_XHTS_offline",
+          "metrics": {
+            "device_reported": 189,
+            "total_reported": 43007,
+            "metrics_percentage": 43.95,
+            "metrics_average": 0.4395,
+            "metrics_sum": 0.4395,
+            "metrics_25_percentile": 1.5,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 2.0,
+            "metrics_90_percentile": 3.0,
+            "metrics_95_percentile": 4.0,
+            "metrics_99_percentile": 7.0
+          }
+        },
+        "SYS_ERROR_Webpareconnect_PingMiss": {
+          "parameter": "SYS_ERROR_Webpareconnect_PingMiss",
+          "metrics": {
+            "device_reported": 69,
+            "total_reported": 43007,
+            "metrics_percentage": 16.04,
+            "metrics_average": 0.1604,
+            "metrics_sum": 0.1604,
+            "metrics_25_percentile": 1.05,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 2.0,
+            "metrics_99_percentile": 2.0
+          }
+        },
+        "WIFI_INFO_2G_DISABLED": {
+          "parameter": "WIFI_INFO_2G_DISABLED",
+          "metrics": {
+            "device_reported": 2,
+            "total_reported": 43007,
+            "metrics_percentage": 0.47,
+            "metrics_average": 0.0047,
+            "metrics_sum": 0.0047,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_INFO_Nflua_NoMem": {
+          "parameter": "SYS_INFO_Nflua_NoMem",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 43007,
+            "metrics_percentage": 0.23,
+            "metrics_average": 0.0023,
+            "metrics_sum": 0.0023,
+            "metrics_25_percentile": 9.25,
+            "metrics_50_percentile": 11.0,
+            "metrics_75_percentile": 15.0,
+            "metrics_90_percentile": 15.0,
+            "metrics_95_percentile": 15.0,
+            "metrics_99_percentile": 15.0
+          }
+        },
+        "WIFI_INFO_MQTT_ConnFail": {
+          "parameter": "WIFI_INFO_MQTT_ConnFail",
+          "metrics": {
+            "device_reported": 543,
+            "total_reported": 43007,
+            "metrics_percentage": 126.26,
+            "metrics_average": 1.2626,
+            "metrics_sum": 1.2626,
+            "metrics_25_percentile": 3.31,
+            "metrics_50_percentile": 2.0,
+            "metrics_75_percentile": 4.53,
+            "metrics_90_percentile": 8.0,
+            "metrics_95_percentile": 9.0,
+            "metrics_99_percentile": 10.0
+          }
+        },
+        "SYS_ERROR_LoadAbove4": {
+          "parameter": "SYS_ERROR_LoadAbove4",
+          "metrics": {
+            "device_reported": 2,
+            "total_reported": 43007,
+            "metrics_percentage": 0.47,
+            "metrics_average": 0.0047,
+            "metrics_sum": 0.0047,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_INFO_S3CoreUploaded": {
+          "parameter": "SYS_INFO_S3CoreUploaded",
+          "metrics": {
+            "device_reported": 8,
+            "total_reported": 43007,
+            "metrics_percentage": 1.86,
+            "metrics_average": 0.0186,
+            "metrics_sum": 0.0186,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_ERROR_5min_avg_cpu_100": {
+          "parameter": "SYS_ERROR_5min_avg_cpu_100",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 43007,
+            "metrics_percentage": 0.23,
+            "metrics_average": 0.0023,
+            "metrics_sum": 0.0023,
+            "metrics_25_percentile": 1.2,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 2.0,
+            "metrics_95_percentile": 2.0,
+            "metrics_99_percentile": 2.0
+          }
+        },
+        "WIFI_INFO_CloudAssocFail": {
+          "parameter": "WIFI_INFO_CloudAssocFail",
+          "metrics": {
+            "device_reported": 1185,
+            "total_reported": 43007,
+            "metrics_percentage": 275.54,
+            "metrics_average": 2.7554,
+            "metrics_sum": 2.7554,
+            "metrics_25_percentile": 3.09,
+            "metrics_50_percentile": 3.0,
+            "metrics_75_percentile": 4.0,
+            "metrics_90_percentile": 5.6,
+            "metrics_95_percentile": 6.0,
+            "metrics_99_percentile": 9.0
+          }
+        },
+        "WIFI_ERROR_XLE_HB_Lost": {
+          "parameter": "WIFI_ERROR_XLE_HB_Lost",
+          "metrics": {
+            "device_reported": 10,
+            "total_reported": 43007,
+            "metrics_percentage": 2.33,
+            "metrics_average": 0.0233,
+            "metrics_sum": 0.0233,
+            "metrics_25_percentile": 1.79,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 6.0,
+            "metrics_95_percentile": 10.0,
+            "metrics_99_percentile": 10.0
+          }
+        },
+        "WIFI_INFO_PODLinkChanged": {
+          "parameter": "WIFI_INFO_PODLinkChanged",
+          "metrics": {
+            "device_reported": 9898,
+            "total_reported": 43007,
+            "metrics_percentage": 2301.49,
+            "metrics_average": 23.0149,
+            "metrics_sum": 23.0149,
+            "metrics_25_percentile": 3.37,
+            "metrics_50_percentile": 2.01,
+            "metrics_75_percentile": 4.12,
+            "metrics_90_percentile": 7.56,
+            "metrics_95_percentile": 10.13,
+            "metrics_99_percentile": 16.98
+          }
+        },
+        "SYS_INFO_FPM_Pool_InvalidToken": {
+          "parameter": "SYS_INFO_FPM_Pool_InvalidToken",
+          "metrics": {
+            "device_reported": 51,
+            "total_reported": 43007,
+            "metrics_percentage": 11.86,
+            "metrics_average": 0.1186,
+            "metrics_sum": 0.1186,
+            "metrics_25_percentile": 7.87,
+            "metrics_50_percentile": 3.0,
+            "metrics_75_percentile": 11.0,
+            "metrics_90_percentile": 22.63,
+            "metrics_95_percentile": 30.0,
+            "metrics_99_percentile": 43.0
+          }
+        },
+        "RF_INFO_IPV6PingFailed": {
+          "parameter": "RF_INFO_IPV6PingFailed",
+          "metrics": {
+            "device_reported": 14,
+            "total_reported": 43007,
+            "metrics_percentage": 3.26,
+            "metrics_average": 0.0326,
+            "metrics_sum": 0.0326,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_INFO_LOGS_UPLOADED": {
+          "parameter": "SYS_INFO_LOGS_UPLOADED",
+          "metrics": {
+            "device_reported": 14335,
+            "total_reported": 43007,
+            "metrics_percentage": 3333.18,
+            "metrics_average": 33.3318,
+            "metrics_sum": 33.3318,
+            "metrics_25_percentile": 1.02,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 2.0
+          }
+        },
+        "SYS_ERROR_SH_Rt_request_timeout": {
+          "parameter": "SYS_ERROR_SH_Rt_request_timeout",
+          "metrics": {
+            "device_reported": 343,
+            "total_reported": 43007,
+            "metrics_percentage": 79.75,
+            "metrics_average": 0.7975,
+            "metrics_sum": 0.7975,
+            "metrics_25_percentile": 13.67,
+            "metrics_50_percentile": 12.55,
+            "metrics_75_percentile": 22.77,
+            "metrics_90_percentile": 23.0,
+            "metrics_95_percentile": 23.0,
+            "metrics_99_percentile": 24.0
+          }
+        },
+        "RF_INFO_T4_TIMEOUTS": {
+          "parameter": "RF_INFO_T4_TIMEOUTS",
+          "metrics": {
+            "device_reported": 427,
+            "total_reported": 43007,
+            "metrics_percentage": 99.29,
+            "metrics_average": 0.9929,
+            "metrics_sum": 0.9929,
+            "metrics_25_percentile": 21.34,
+            "metrics_50_percentile": 17.56,
+            "metrics_75_percentile": 25.64,
+            "metrics_90_percentile": 41.1,
+            "metrics_95_percentile": 68.48,
+            "metrics_99_percentile": 123.23
+          }
+        },
+        "SYS_ERROR_ConntrackMax": {
+          "parameter": "SYS_ERROR_ConntrackMax",
+          "metrics": {
+            "device_reported": 11,
+            "total_reported": 43007,
+            "metrics_percentage": 2.56,
+            "metrics_average": 0.0256,
+            "metrics_sum": 0.0256,
+            "metrics_25_percentile": 1.05,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 2.0,
+            "metrics_99_percentile": 2.0
+          }
+        },
+        "WIFI_INFO_XLE_HB_detect": {
+          "parameter": "WIFI_INFO_XLE_HB_detect",
+          "metrics": {
+            "device_reported": 8,
+            "total_reported": 43007,
+            "metrics_percentage": 1.86,
+            "metrics_average": 0.0186,
+            "metrics_sum": 0.0186,
+            "metrics_25_percentile": 2.14,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 6.0,
+            "metrics_95_percentile": 11.0,
+            "metrics_99_percentile": 11.0
+          }
+        },
+        "SYS_SH_CUJO_restart": {
+          "parameter": "SYS_SH_CUJO_restart",
+          "metrics": {
+            "device_reported": 10,
+            "total_reported": 43007,
+            "metrics_percentage": 2.33,
+            "metrics_average": 0.0233,
+            "metrics_sum": 0.0233,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_INFO_eth1device_down": {
+          "parameter": "SYS_INFO_eth1device_down",
+          "metrics": {
+            "device_reported": 3365,
+            "total_reported": 43007,
+            "metrics_percentage": 782.43,
+            "metrics_average": 7.8243,
+            "metrics_sum": 7.8243,
+            "metrics_25_percentile": 11.74,
+            "metrics_50_percentile": 2.0,
+            "metrics_75_percentile": 4.58,
+            "metrics_90_percentile": 17.95,
+            "metrics_95_percentile": 47.57,
+            "metrics_99_percentile": 208.73
+          }
+        },
+        "WIFI_INFO_clientdisconnect": {
+          "parameter": "WIFI_INFO_clientdisconnect",
+          "metrics": {
+            "device_reported": 42243,
+            "total_reported": 43007,
+            "metrics_percentage": 9822.35,
+            "metrics_average": 98.2235,
+            "metrics_sum": 98.2235,
+            "metrics_25_percentile": 2.83,
+            "metrics_50_percentile": 1.6,
+            "metrics_75_percentile": 3.0,
+            "metrics_90_percentile": 5.61,
+            "metrics_95_percentile": 8.45,
+            "metrics_99_percentile": 19.34
+          }
+        },
+        "SYS_ERROR_NO_IPV6": {
+          "parameter": "SYS_ERROR_NO_IPV6",
+          "metrics": {
+            "device_reported": 10,
+            "total_reported": 43007,
+            "metrics_percentage": 2.33,
+            "metrics_average": 0.0233,
+            "metrics_sum": 0.0233,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_INFO_Safebrowsing_disabled": {
+          "parameter": "SYS_INFO_Safebrowsing_disabled",
+          "metrics": {
+            "device_reported": 42,
+            "total_reported": 43007,
+            "metrics_percentage": 9.77,
+            "metrics_average": 0.0977,
+            "metrics_sum": 0.0977,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_ERROR_LOGUPLOAD_FAILED": {
+          "parameter": "SYS_ERROR_LOGUPLOAD_FAILED",
+          "metrics": {
+            "device_reported": 15,
+            "total_reported": 43007,
+            "metrics_percentage": 3.49,
+            "metrics_average": 0.0349,
+            "metrics_sum": 0.0349,
+            "metrics_25_percentile": 1.04,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 2.0
+          }
+        },
+        "SYS_SH_BM_Restart": {
+          "parameter": "SYS_SH_BM_Restart",
+          "metrics": {
+            "device_reported": 13,
+            "total_reported": 43007,
+            "metrics_percentage": 3.02,
+            "metrics_average": 0.0302,
+            "metrics_sum": 0.0302,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "SYS_ERROR_Parodus_curl_timeout": {
+          "parameter": "SYS_ERROR_Parodus_curl_timeout",
+          "metrics": {
+            "device_reported": 55,
+            "total_reported": 43007,
+            "metrics_percentage": 12.79,
+            "metrics_average": 0.1279,
+            "metrics_sum": 0.1279,
+            "metrics_25_percentile": 1.04,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 2.0
+          }
+        },
+        "SYS_SH_IPTableFW_restart": {
+          "parameter": "SYS_SH_IPTableFW_restart",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 43007,
+            "metrics_percentage": 0.23,
+            "metrics_average": 0.0023,
+            "metrics_sum": 0.0023,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "WIFI_INFO_LNF_ClientConnectionFailed": {
+          "parameter": "WIFI_INFO_LNF_ClientConnectionFailed",
+          "metrics": {
+            "device_reported": 206,
+            "total_reported": 43007,
+            "metrics_percentage": 47.9,
+            "metrics_average": 0.479,
+            "metrics_sum": 0.479,
+            "metrics_25_percentile": 9.86,
+            "metrics_50_percentile": 9.09,
+            "metrics_75_percentile": 14.97,
+            "metrics_90_percentile": 19.24,
+            "metrics_95_percentile": 21.95,
+            "metrics_99_percentile": 27.87
+          }
+        },
+        "SYS_INFO_BridgeMode": {
+          "parameter": "SYS_INFO_BridgeMode",
+          "metrics": {
+            "device_reported": 1,
+            "total_reported": 43007,
+            "metrics_percentage": 0.23,
+            "metrics_average": 0.0023,
+            "metrics_sum": 0.0023,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "WIFI_INFO_5G_DISABLED": {
+          "parameter": "WIFI_INFO_5G_DISABLED",
+          "metrics": {
+            "device_reported": 24,
+            "total_reported": 43007,
+            "metrics_percentage": 5.58,
+            "metrics_average": 0.0558,
+            "metrics_sum": 0.0558,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        },
+        "WIFI_SH_hotspot_restart": {
+          "parameter": "WIFI_SH_hotspot_restart",
+          "metrics": {
+            "device_reported": 2,
+            "total_reported": 43007,
+            "metrics_percentage": 0.47,
+            "metrics_average": 0.0047,
+            "metrics_sum": 0.0047,
+            "metrics_25_percentile": 1.0,
+            "metrics_50_percentile": 1.0,
+            "metrics_75_percentile": 1.0,
+            "metrics_90_percentile": 1.0,
+            "metrics_95_percentile": 1.0,
+            "metrics_99_percentile": 1.0
+          }
+        }
+      },
+      "rdk_type": "rdkb",
+      "tenant_id": "default",
+      "timestamp": 1761177600000,
+      "uuid": "9eb98b84-da3c-4f78-b357-25be11fee229"
+    }

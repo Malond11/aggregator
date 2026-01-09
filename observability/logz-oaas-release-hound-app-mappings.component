@@ -1,0 +1,386 @@
+{
+  "template": {
+    "mappings": {
+      "properties": {
+        "@timestamp": {
+          "type": "date"
+        },
+        "Body": {
+          "type": "match_only_text"
+        },
+        "message": {
+          "type": "match_only_text"
+        },
+        "sessionId": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "SeverityText": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "SeverityNumber": {
+          "type": "integer"
+        },
+        "loggerClass": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "TraceId": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "SpanId": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "TraceFlags": {
+          "type": "integer"
+        },
+        "Attributes.run_id": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.feature": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.partner": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.platform": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.compare_date": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.base_version": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.compare_version": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.base_image_name": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.compare_image_name": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.release_type": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.comparison_type": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.penetration": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.lambda.duration_ms": {
+          "type": "double"
+        },
+        "Attributes.lambda.invocation_id": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.lambda.function_name": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.lambda.memory_size": {
+          "type": "integer"
+        },
+        "Attributes.lambda.remaining_ms": {
+          "type": "double"
+        },
+        "Attributes.lambda.result": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.lambda.error_type": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.base_device_count_total": {
+          "type": "integer"
+        },
+        "Attributes.compare_device_count_total": {
+          "type": "integer"
+        },
+        "Attributes.base_count": {
+          "type": "integer"
+        },
+        "Attributes.compare_count": {
+          "type": "integer"
+        },
+        "Attributes.base_device_count": {
+          "type": "integer"
+        },
+        "Attributes.compare_device_count": {
+          "type": "integer"
+        },
+        "Attributes.marker_name": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.decision": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.reasoning": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.base_percentage": {
+          "type": "double"
+        },
+        "Attributes.compare_percentage": {
+          "type": "double"
+        },
+        "Attributes.percentage_diff": {
+          "type": "double"
+        },
+        "Attributes.frequency_diff": {
+          "type": "double"
+        },
+        "Attributes.threshold": {
+          "type": "double"
+        },
+        "Attributes.std_dev": {
+          "type": "double"
+        },
+        "Attributes.impact_score": {
+          "type": "double"
+        },
+        "Attributes.moving_average": {
+          "type": "double"
+        },
+        "Attributes.algorithm": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.operation": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.status": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.event_type": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.log_type": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.correlation_id": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.ata_status": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.total_vtc_entries": {
+          "type": "integer"
+        },
+        "Attributes.filtered_entries": {
+          "type": "integer"
+        },
+        "Attributes.filtered_percentage": {
+          "type": "double"
+        },
+        "Attributes.remaining_vtc_entries": {
+          "type": "integer"
+        },
+        "Attributes.schema_validation": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.schema_validation_errors": {
+          "type": "integer"
+        },
+        "Attributes.schema_type": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.level_count": {
+          "type": "integer"
+        },
+        "Attributes.entries_found": {
+          "type": "integer"
+        },
+        "Attributes.total_daily_metrics": {
+          "type": "integer"
+        },
+        "Attributes.fetch_duration_seconds": {
+          "type": "double"
+        },
+        "Attributes.query_count": {
+          "type": "integer"
+        },
+        "Attributes.max_time_window": {
+          "type": "integer"
+        },
+        "Attributes.release_type_distribution": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.error_type": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.error_message": {
+          "type": "match_only_text"
+        },
+        "Attributes.component": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.code.filepath": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.service.name": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.service.type": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.service.version": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.service.namespace": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.service.environment": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.deployment.environment": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.log.level": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.event.kind": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.event.category": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.event.type": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.event.dataset": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.event.module": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.ata_total_results": {
+          "type": "integer"
+        },
+        "Attributes.ata_stored_results": {
+          "type": "integer"
+        },
+        "Attributes.db_query_result_count": {
+          "type": "integer"
+        },
+        "Attributes.db_query_duration_seconds": {
+          "type": "double"
+        },
+        "Attributes.ata_s3_export_status": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.duration_seconds": {
+          "type": "double"
+        },
+        "Attributes.step_name": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.step_duration_seconds": {
+          "type": "double"
+        },
+        "Attributes.step_status": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.aws_request_id": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.lambda_function_name": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.lambda_region": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.lambda_event_type": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.event_kind": {
+          "type": "keyword",
+          "ignore_above": 512
+        },
+        "Attributes.lambda_billed_duration_ms": {
+          "type": "double"
+        },
+        "Attributes.lambda_init_duration_ms": {
+          "type": "double"
+        },
+        "Attributes.lambda_duration_ms": {
+          "type": "double"
+        },
+        "Attributes.lambda_memory_size_mb": {
+          "type": "integer"
+        },
+        "Attributes.lambda_max_memory_used_mb": {
+          "type": "double"
+        },
+        "Attributes.lambda_memory_utilization_percent": {
+          "type": "double"
+        },
+        "Attributes.lambda_memory_headroom_mb": {
+          "type": "double"
+        },
+        "Attributes.lambda_memory_headroom_percent": {
+          "type": "double"
+        },
+        "Attributes.lambda_cold_start": {
+          "type": "boolean"
+        },
+        "Attributes.lambda_efficiency_score": {
+          "type": "double"
+        }
+      }
+    }
+  }
+}

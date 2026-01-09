@@ -1,0 +1,33 @@
+{
+  "status": "success",
+  "total_results": 0,
+  "results": [],
+  "stored_ids": [],
+  "schema_version": "5.0.0",
+  "processing_skipped": true,
+  "skip_reason": "No daily metrics data found for specified date range",
+  "metadata": {
+    "compare_date": "2025-10-21",
+    "documents_fetched": 0,
+    "date_range": "2025-10-06 to 2025-10-21",
+    "feature": "web_config",
+    "partner": "all",
+    "platform": "all",
+    "unique_versions_queried": 2,
+    "message": "Processing skipped to prevent timeout - no daily metrics data available"
+  },
+  "storage_summary": {
+    "status": "skipped",
+    "reason": "no_data"
+  },
+  "database_statistics": {
+    "total_queries_executed": 2,
+    "total_queries": 2,
+    "total_documents": 1,
+    "total_duration_ms": 0.0,
+    "total_duration_seconds": 0.0,
+    "average_query_ms": 0.0,
+    "queries_per_second": 0.0,
+    "last_query": null
+  }
+}

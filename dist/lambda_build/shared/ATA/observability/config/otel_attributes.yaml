@@ -1,0 +1,557 @@
+# OTEL Attribute Registry for ATA Analysis
+# Single source of truth for all OpenTelemetry attributes emitted by ATA
+#
+# This file defines:
+# - Attribute names, types, and descriptions
+# - Which attributes go to logs vs markers
+# - Feature-specific attribute overrides
+#
+# When this file changes, run: python -m shared.ATA.observability.es_mapping_generator
+# Or push to main - GitHub Actions will auto-sync the ES mapping
+
+attribute_groups:
+  # =========================================================================
+  # Core Correlation Fields - Primary keys for filtering in Grafana
+  # =========================================================================
+  correlation:
+    - name: run_id
+      type: keyword
+      description: "Unique analysis run identifier (correlates all logs from a single analysis)"
+      target: [log, marker]
+      required: true
+
+    - name: feature
+      type: keyword
+      description: "ATA feature being analyzed (crashes, speed_test, bootup_time, etc.)"
+      target: [log, marker]
+      required: true
+
+    - name: partner
+      type: keyword
+      description: "Partner name (comcast, cox, suddenlink, etc.)"
+      target: [log, marker]
+
+    - name: platform
+      type: keyword
+      description: "Platform/box type (SCXI11BEI, SCXI11A1, etc.)"
+      target: [log, marker]
+
+    - name: compare_date
+      type: keyword
+      description: "Analysis comparison date (YYYY-MM-DD format)"
+      target: [log, marker]
+      required: true
+
+  # =========================================================================
+  # Version Correlation Fields - Links base and compare versions
+  # =========================================================================
+  versions:
+    - name: base_version
+      type: keyword
+      description: "Base firmware version for comparison"
+      target: [log, marker]
+      required: true
+
+    - name: compare_version
+      type: keyword
+      description: "Version being evaluated"
+      target: [log, marker]
+      required: true
+
+    - name: base_image_name
+      type: keyword
+      description: "Alternative base version field (from VTC image_name)"
+      target: [log, marker]
+
+    - name: compare_image_name
+      type: keyword
+      description: "Alternative compare version field (from VTC image_name)"
+      target: [log, marker]
+
+    - name: release_type
+      type: keyword
+      description: "Release type: pre (multi-day avg) or post (single day)"
+      target: [log, marker]
+
+    - name: comparison_type
+      type: keyword
+      description: "Comparison type: standard, gate_wise, etc."
+      target: [log, marker]
+
+    - name: penetration
+      type: keyword
+      description: "User penetration group (I1, I2, general_population, etc.)"
+      target: [log, marker]
+
+  # =========================================================================
+  # Lambda Execution Context - Uses dot notation to match existing ES mapping
+  # =========================================================================
+  lambda_context:
+    - name: lambda.duration_ms
+      type: double
+      description: "Lambda execution duration in milliseconds"
+      target: [log, marker]
+
+    - name: lambda.invocation_id
+      type: keyword
+      description: "Lambda invocation identifier"
+      target: [log]
+
+    - name: lambda.function_name
+      type: keyword
+      description: "Lambda function name"
+      target: [log]
+
+    - name: lambda.memory_size
+      type: integer
+      description: "Lambda allocated memory in MB"
+      target: [log]
+
+    - name: lambda.remaining_ms
+      type: double
+      description: "Lambda remaining time before timeout (ms)"
+      target: [log]
+
+    - name: lambda.result
+      type: keyword
+      description: "Lambda execution result: success or error"
+      target: [log]
+
+    - name: lambda.error_type
+      type: keyword
+      description: "Error type if Lambda failed"
+      target: [log]
+
+  # =========================================================================
+  # Device Count Correlation - For percentage calculations
+  # =========================================================================
+  device_counts:
+    - name: base_device_count_total
+      type: integer
+      description: "Total devices in base population"
+      target: [log, marker]
+
+    - name: compare_device_count_total
+      type: integer
+      description: "Total devices in compare population"
+      target: [log, marker]
+
+    - name: base_count
+      type: integer
+      description: "Base affected device count"
+      target: [marker]
+
+    - name: compare_count
+      type: integer
+      description: "Compare affected device count"
+      target: [marker]
+
+    - name: base_device_count
+      type: integer
+      description: "Base device count (alternative field)"
+      target: [marker]
+
+    - name: compare_device_count
+      type: integer
+      description: "Compare device count (alternative field)"
+      target: [marker]
+
+  # =========================================================================
+  # Marker Metrics - Decision data for individual markers
+  # =========================================================================
+  marker_metrics:
+    - name: marker_name
+      type: keyword
+      description: "Name of the marker/metric (e.g., app_crash, boot_to_192)"
+      target: [marker]
+
+    - name: decision
+      type: keyword
+      description: "Decision: Go, No Go, or Unknown"
+      target: [marker]
+
+    - name: base_percentage
+      type: double
+      description: "Base percentage affected (0-100)"
+      target: [marker]
+
+    - name: compare_percentage
+      type: double
+      description: "Compare percentage affected (0-100)"
+      target: [marker]
+
+    - name: percentage_diff
+      type: double
+      description: "Percentage difference (compare - base)"
+      target: [marker]
+
+    - name: frequency_diff
+      type: double
+      description: "Frequency difference in occurrences"
+      target: [marker]
+
+    - name: threshold
+      type: double
+      description: "Decision threshold value (3-sigma)"
+      target: [marker]
+
+    - name: std_dev
+      type: double
+      description: "Standard deviation of base values"
+      target: [marker]
+
+    - name: impact_score
+      type: double
+      description: "Calculated impact score"
+      target: [marker]
+
+    - name: moving_average
+      type: double
+      description: "Moving average value for the metric"
+      target: [marker]
+
+  # =========================================================================
+  # Analysis Metadata - Pipeline and algorithm info
+  # =========================================================================
+  analysis:
+    - name: algorithm
+      type: keyword
+      description: "Algorithm used (3_sigma, etc.)"
+      target: [log, marker]
+
+    - name: operation
+      type: keyword
+      description: "Operation being performed"
+      target: [log]
+
+    - name: status
+      type: keyword
+      description: "Status of the operation (success, error, warning)"
+      target: [log]
+
+    - name: event_type
+      type: keyword
+      description: "Type of event (vtc_ata_start, vtc_ata_complete, etc.)"
+      target: [log]
+
+    - name: log_type
+      type: keyword
+      description: "Log type identifier (marker_result, health_check, etc.)"
+      target: [log, marker]
+
+    # Legacy/compatibility fields (existing in ES mapping)
+    - name: correlation_id
+      type: keyword
+      description: "Correlation ID (legacy, for backward compatibility)"
+      target: [log, marker]
+
+    - name: ata_status
+      type: keyword
+      description: "ATA status (legacy field)"
+      target: [log]
+
+  # =========================================================================
+  # VTC Processing Fields - VTC entry processing metrics
+  # =========================================================================
+  vtc_processing:
+    - name: total_vtc_entries
+      type: integer
+      description: "Total VTC entries processed"
+      target: [log]
+
+    - name: filtered_entries
+      type: integer
+      description: "Number of filtered VTC entries"
+      target: [log]
+
+    - name: filtered_percentage
+      type: double
+      description: "Percentage of filtered entries"
+      target: [log]
+
+    - name: remaining_vtc_entries
+      type: integer
+      description: "Remaining VTC entries after filtering"
+      target: [log]
+
+    - name: schema_validation
+      type: keyword
+      description: "Schema validation status"
+      target: [log]
+
+    - name: schema_validation_errors
+      type: integer
+      description: "Number of schema validation errors"
+      target: [log]
+
+    - name: schema_type
+      type: keyword
+      description: "Schema type"
+      target: [log]
+
+    - name: level_count
+      type: integer
+      description: "Hierarchy level count"
+      target: [log]
+
+    - name: entries_found
+      type: integer
+      description: "Number of entries found"
+      target: [log]
+
+    - name: total_daily_metrics
+      type: integer
+      description: "Total daily metrics retrieved"
+      target: [log]
+
+    - name: fetch_duration_seconds
+      type: double
+      description: "Data fetch duration"
+      target: [log]
+
+    - name: query_count
+      type: integer
+      description: "Number of queries executed"
+      target: [log]
+
+    - name: max_time_window
+      type: integer
+      description: "Maximum time window used"
+      target: [log]
+
+    - name: release_type_distribution
+      type: keyword
+      description: "Release type distribution"
+      target: [log]
+
+  # =========================================================================
+  # Error Tracking Fields
+  # =========================================================================
+  error_tracking:
+    - name: error_type
+      type: keyword
+      description: "Error type"
+      target: [log]
+
+    - name: error_message
+      type: match_only_text
+      description: "Error message"
+      target: [log]
+
+    - name: component
+      type: keyword
+      description: "Component that generated the log"
+      target: [log]
+
+  # =========================================================================
+  # Code Context Fields
+  # =========================================================================
+  code_context:
+    - name: code.filepath
+      type: keyword
+      description: "Source code file path"
+      target: [log]
+
+  # =========================================================================
+  # ECS Standard Fields - Uses dot notation to match existing ES mapping
+  # =========================================================================
+  ecs:
+    - name: service.name
+      type: keyword
+      description: "Service name (ata-{feature})"
+      target: [log, marker]
+
+    - name: service.type
+      type: keyword
+      description: "Service type (analysis)"
+      target: [log, marker]
+
+    - name: service.version
+      type: keyword
+      description: "Service version"
+      target: [log, marker]
+
+    - name: service.namespace
+      type: keyword
+      description: "Service namespace"
+      target: [log, marker]
+
+    - name: service.environment
+      type: keyword
+      description: "Environment (production, development)"
+      target: [log, marker]
+
+    - name: deployment.environment
+      type: keyword
+      description: "Deployment environment"
+      target: [log, marker]
+
+    - name: log.level
+      type: keyword
+      description: "Log level (info, error, warning, debug)"
+      target: [log, marker]
+
+    - name: event.kind
+      type: keyword
+      description: "Event kind (event, metric, etc.)"
+      target: [log, marker]
+
+    - name: event.category
+      type: keyword
+      description: "Event category (process, analysis, etc.)"
+      target: [log, marker]
+
+    - name: event.type
+      type: keyword
+      description: "Event type (info, error, warning, etc.)"
+      target: [log, marker]
+
+    - name: event.dataset
+      type: keyword
+      description: "Dataset name (ata)"
+      target: [log, marker]
+
+    - name: event.module
+      type: keyword
+      description: "Module name (automated_threshold_analysis)"
+      target: [log, marker]
+
+  # =========================================================================
+  # Performance Metrics - Query and timing statistics
+  # =========================================================================
+  performance:
+    - name: ata_total_results
+      type: integer
+      description: "Total results from analysis"
+      target: [log]
+
+    - name: ata_stored_results
+      type: integer
+      description: "Number of results stored"
+      target: [log]
+
+    # Database query metrics - correlated via run_id for full context
+    - name: db_query_result_count
+      type: integer
+      description: "Number of documents returned by query"
+      target: [log]
+
+    - name: db_query_duration_seconds
+      type: double
+      description: "Query execution time in seconds"
+      target: [log]
+
+    - name: ata_s3_export_status
+      type: keyword
+      description: "S3 export status (success, error, skipped)"
+      target: [log]
+
+    - name: duration_seconds
+      type: double
+      description: "Operation duration in seconds"
+      target: [log]
+
+    - name: step_name
+      type: keyword
+      description: "Pipeline step name"
+      target: [log]
+
+    - name: step_duration_seconds
+      type: double
+      description: "Pipeline step duration"
+      target: [log]
+
+    - name: step_status
+      type: keyword
+      description: "Pipeline step status"
+      target: [log]
+
+  # =========================================================================
+  # Lambda Platform Monitoring Extension - ACTUAL extension-emitted fields
+  # =========================================================================
+  # NOTE: The ata-platform-monitor Lambda extension uses underscore naming
+  # (Python convention), NOT dot notation. These fields are emitted by the
+  # extension and appear unmapped in Elasticsearch until infra team adds them.
+  # =========================================================================
+  lambda_platform_monitoring_extension:
+    # AWS Lambda identifiers
+    - name: aws_request_id
+      type: keyword
+      description: "AWS Lambda request ID (extension-emitted)"
+      target: [log]
+
+    - name: lambda_function_name
+      type: keyword
+      description: "Lambda function name (extension-emitted)"
+      target: [log]
+
+    - name: lambda_region
+      type: keyword
+      description: "AWS region (extension-emitted)"
+      target: [log]
+
+    # Event classification
+    - name: lambda_event_type
+      type: keyword
+      description: "Specific platform event type (extension-emitted)"
+      target: [log]
+
+    - name: event_kind
+      type: keyword
+      description: "Event kind (extension-emitted)"
+      target: [log]
+
+    # Duration metrics (extension-emitted, underscore naming)
+    - name: lambda_billed_duration_ms
+      type: double
+      description: "Billed duration in milliseconds for cost calculation (extension-emitted)"
+      target: [log]
+
+    - name: lambda_init_duration_ms
+      type: double
+      description: "Cold start initialization time in milliseconds (extension-emitted)"
+      target: [log]
+
+    - name: lambda_duration_ms
+      type: double
+      description: "Lambda execution duration in milliseconds (extension-emitted)"
+      target: [log]
+
+    # Memory metrics (extension-emitted, underscore naming)
+    - name: lambda_memory_size_mb
+      type: integer
+      description: "Lambda allocated memory in MB (extension-emitted)"
+      target: [log]
+
+    - name: lambda_max_memory_used_mb
+      type: double
+      description: "Maximum memory actually used in MB (extension-emitted)"
+      target: [log]
+
+    - name: lambda_memory_utilization_percent
+      type: double
+      description: "Memory usage percentage (extension-emitted)"
+      target: [log]
+
+    - name: lambda_memory_headroom_mb
+      type: double
+      description: "Available memory headroom in MB (extension-emitted)"
+      target: [log]
+
+    - name: lambda_memory_headroom_percent
+      type: double
+      description: "Memory headroom percentage (extension-emitted)"
+      target: [log]
+
+    # Boolean flags (extension-emitted, underscore naming)
+    - name: lambda_cold_start
+      type: boolean
+      description: "True if cold start occurred (extension-emitted)"
+      target: [log]
+
+    # Efficiency metrics (extension-emitted, underscore naming)
+    - name: lambda_efficiency_score
+      type: double
+      description: "Composite efficiency metric (0-100) (extension-emitted)"
+      target: [log]
+

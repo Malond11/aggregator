@@ -1,0 +1,777 @@
+[
+  {
+    "_id": "476b074a-909b-4569-bbda-44fe648099e3",
+    "xconf_group": "PP1",
+    "attributes": {
+      "partner": "comcast",
+      "imageName": "SCXI11BEI_038.022.00.8.2p22s1_PROD_sdy_XOE",
+      "model": "SCXI11BEI",
+      "version": "038.022.00.8.2p22s1",
+      "cmts_type": "n/a",
+      "region": "n/a",
+      "division": "n/a",
+      "tenure": "n/a"
+    },
+    "metrics_date": "2025-10-14T00:00:00",
+    "feature": "subprocess",
+    "created_date": "2025-10-15T00:00:00",
+    "parameters": {
+      "mem_epg_ui": {
+        "parameter": "mem_epg_ui",
+        "metrics": {
+          "device_reported": 109,
+          "total_reported": 109,
+          "metrics_percentage": 10000.0,
+          "metrics_average": 100.0,
+          "metrics_sum": 100.0,
+          "metrics_25_percentile": 0.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        },
+        "marker": [
+          {
+            "parameter": "EPGUI_MEMORY 50 to 100",
+            "metrics": {
+              "device_reported": 36,
+              "total_reported": 110,
+              "metrics_percentage": 3333.33,
+              "metrics_average": 33.3333,
+              "metrics_sum": 33.3333,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          },
+          {
+            "parameter": "EPGUI_MEMORY 100 to 200",
+            "metrics": {
+              "device_reported": 73,
+              "total_reported": 110,
+              "metrics_percentage": 6666.67,
+              "metrics_average": 66.6667,
+              "metrics_sum": 66.6667,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          }
+        ]
+      },
+      "cpu_ripple": {
+        "parameter": "cpu_ripple",
+        "metrics": {
+          "device_reported": 110,
+          "total_reported": 110,
+          "metrics_percentage": 10000.0,
+          "metrics_average": 100.0,
+          "metrics_sum": 100.0,
+          "metrics_25_percentile": 0.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        },
+        "marker": [
+          {
+            "parameter": "RIPPLE_CPU 0 to 10",
+            "metrics": {
+              "device_reported": 110,
+              "total_reported": 110,
+              "metrics_percentage": 10000.0,
+              "metrics_average": 100.0,
+              "metrics_sum": 100.0,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          }
+        ]
+      },
+      "wpe_web_process_cpu": {
+        "parameter": "wpe_web_process_cpu",
+        "metrics": {
+          "device_reported": 109,
+          "total_reported": 109,
+          "metrics_percentage": 10000.01,
+          "metrics_average": 100.0001,
+          "metrics_sum": 100.0001,
+          "metrics_25_percentile": 0.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        },
+        "marker": [
+          {
+            "parameter": "WEB_PROCESS_CPU 10 to 20",
+            "metrics": {
+              "device_reported": 4,
+              "total_reported": 110,
+              "metrics_percentage": 363.64,
+              "metrics_average": 3.6364,
+              "metrics_sum": 3.6364,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          },
+          {
+            "parameter": "WEB_PROCESS_CPU 40+",
+            "metrics": {
+              "device_reported": 0,
+              "total_reported": 110,
+              "metrics_percentage": 60.61,
+              "metrics_average": 0.6061,
+              "metrics_sum": 0.6061,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          },
+          {
+            "parameter": "WEB_PROCESS_CPU 0 to 10",
+            "metrics": {
+              "device_reported": 105,
+              "total_reported": 110,
+              "metrics_percentage": 9575.76,
+              "metrics_average": 95.7576,
+              "metrics_sum": 95.7576,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          }
+        ]
+      },
+      "cpu_SkyCobalt": {
+        "parameter": "cpu_SkyCobalt",
+        "metrics": {
+          "device_reported": 39,
+          "total_reported": 39,
+          "metrics_percentage": 3606.06,
+          "metrics_average": 36.0606,
+          "metrics_sum": 36.0606,
+          "metrics_25_percentile": 0.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        },
+        "marker": [
+          {
+            "parameter": "SKYCOBALT_CPU 10 to 20",
+            "metrics": {
+              "device_reported": 0,
+              "total_reported": 110,
+              "metrics_percentage": 60.61,
+              "metrics_average": 0.6061,
+              "metrics_sum": 0.6061,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          },
+          {
+            "parameter": "SKYCOBALT_CPU 0 to 10",
+            "metrics": {
+              "device_reported": 39,
+              "total_reported": 110,
+              "metrics_percentage": 3545.45,
+              "metrics_average": 35.4545,
+              "metrics_sum": 35.4545,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          }
+        ]
+      },
+      "wpe_network_process_mem": {
+        "parameter": "wpe_network_process_mem",
+        "metrics": {
+          "device_reported": 110,
+          "total_reported": 110,
+          "metrics_percentage": 10000.0,
+          "metrics_average": 100.0,
+          "metrics_sum": 100.0,
+          "metrics_25_percentile": 0.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        },
+        "marker": [
+          {
+            "parameter": "WPENETWORKPROCESS_MEMORY 100 to 200 MB",
+            "metrics": {
+              "device_reported": 1,
+              "total_reported": 110,
+              "metrics_percentage": 90.91,
+              "metrics_average": 0.9091,
+              "metrics_sum": 0.9091,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          },
+          {
+            "parameter": "WPENETWORKPROCESS_MEMORY 25 to 50 MB",
+            "metrics": {
+              "device_reported": 2,
+              "total_reported": 110,
+              "metrics_percentage": 181.82,
+              "metrics_average": 1.8182,
+              "metrics_sum": 1.8182,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          },
+          {
+            "parameter": "WPENETWORKPROCESS_MEMORY 50 to 100 MB",
+            "metrics": {
+              "device_reported": 107,
+              "total_reported": 110,
+              "metrics_percentage": 9727.27,
+              "metrics_average": 97.2727,
+              "metrics_sum": 97.2727,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          }
+        ]
+      },
+      "wpe_network_process_cpu": {
+        "parameter": "wpe_network_process_cpu",
+        "metrics": {
+          "device_reported": 110,
+          "total_reported": 110,
+          "metrics_percentage": 10000.0,
+          "metrics_average": 100.0,
+          "metrics_sum": 100.0,
+          "metrics_25_percentile": 0.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        },
+        "marker": [
+          {
+            "parameter": "WPENETWORKPROCESS_CPU 0 to 10",
+            "metrics": {
+              "device_reported": 110,
+              "total_reported": 110,
+              "metrics_percentage": 10000.0,
+              "metrics_average": 100.0,
+              "metrics_sum": 100.0,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          }
+        ]
+      },
+      "cpu_appsserviced": {
+        "parameter": "cpu_appsserviced",
+        "metrics": {
+          "device_reported": 109,
+          "total_reported": 109,
+          "metrics_percentage": 10000.0,
+          "metrics_average": 100.0,
+          "metrics_sum": 100.0,
+          "metrics_25_percentile": 0.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        },
+        "marker": [
+          {
+            "parameter": "APPSSERVICED_CPU 10 to 20",
+            "metrics": {
+              "device_reported": 5,
+              "total_reported": 110,
+              "metrics_percentage": 515.15,
+              "metrics_average": 5.1515,
+              "metrics_sum": 5.1515,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          },
+          {
+            "parameter": "APPSSERVICED_CPU 0 to 10",
+            "metrics": {
+              "device_reported": 104,
+              "total_reported": 110,
+              "metrics_percentage": 9484.85,
+              "metrics_average": 94.8485,
+              "metrics_sum": 94.8485,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          }
+        ]
+      },
+      "mem_appsserviced": {
+        "parameter": "mem_appsserviced",
+        "metrics": {
+          "device_reported": 109,
+          "total_reported": 109,
+          "metrics_percentage": 10000.0,
+          "metrics_average": 100.0,
+          "metrics_sum": 100.0,
+          "metrics_25_percentile": 0.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        },
+        "marker": [
+          {
+            "parameter": "APPSSERVICED_MEMORY 50 to 100",
+            "metrics": {
+              "device_reported": 0,
+              "total_reported": 110,
+              "metrics_percentage": 30.3,
+              "metrics_average": 0.303,
+              "metrics_sum": 0.303,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          },
+          {
+            "parameter": "APPSSERVICED_MEMORY 25 to 50",
+            "metrics": {
+              "device_reported": 109,
+              "total_reported": 110,
+              "metrics_percentage": 9969.7,
+              "metrics_average": 99.697,
+              "metrics_sum": 99.697,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          }
+        ]
+      },
+      "mem_SkyCobalt": {
+        "parameter": "mem_SkyCobalt",
+        "metrics": {
+          "device_reported": 38,
+          "total_reported": 38,
+          "metrics_percentage": 3606.06,
+          "metrics_average": 36.0606,
+          "metrics_sum": 36.0606,
+          "metrics_25_percentile": 0.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        },
+        "marker": [
+          {
+            "parameter": "SKYCOBALT_MEMORY 50 to 100",
+            "metrics": {
+              "device_reported": 27,
+              "total_reported": 110,
+              "metrics_percentage": 2515.15,
+              "metrics_average": 25.1515,
+              "metrics_sum": 25.1515,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          },
+          {
+            "parameter": "SKYCOBALT_MEMORY 200+",
+            "metrics": {
+              "device_reported": 0,
+              "total_reported": 110,
+              "metrics_percentage": 60.61,
+              "metrics_average": 0.6061,
+              "metrics_sum": 0.6061,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          },
+          {
+            "parameter": "SKYCOBALT_MEMORY 100 to 200",
+            "metrics": {
+              "device_reported": 11,
+              "total_reported": 110,
+              "metrics_percentage": 1030.3,
+              "metrics_average": 10.303,
+              "metrics_sum": 10.303,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          }
+        ]
+      },
+      "cpu_epg_ui": {
+        "parameter": "cpu_epg_ui",
+        "metrics": {
+          "device_reported": 109,
+          "total_reported": 109,
+          "metrics_percentage": 10000.0,
+          "metrics_average": 100.0,
+          "metrics_sum": 100.0,
+          "metrics_25_percentile": 0.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        },
+        "marker": [
+          {
+            "parameter": "EPGUI_CPU 0 to 10",
+            "metrics": {
+              "device_reported": 109,
+              "total_reported": 110,
+              "metrics_percentage": 9939.39,
+              "metrics_average": 99.3939,
+              "metrics_sum": 99.3939,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          },
+          {
+            "parameter": "EPGUI_CPU 10 to 20",
+            "metrics": {
+              "device_reported": 0,
+              "total_reported": 110,
+              "metrics_percentage": 60.61,
+              "metrics_average": 0.6061,
+              "metrics_sum": 0.6061,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          }
+        ]
+      },
+      "wpe_web_process_mem": {
+        "parameter": "wpe_web_process_mem",
+        "metrics": {
+          "device_reported": 109,
+          "total_reported": 109,
+          "metrics_percentage": 10000.0,
+          "metrics_average": 100.0,
+          "metrics_sum": 100.0,
+          "metrics_25_percentile": 0.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        },
+        "marker": [
+          {
+            "parameter": "WPEWEBPROCESS_MEMORY 200+ MB",
+            "metrics": {
+              "device_reported": 107,
+              "total_reported": 110,
+              "metrics_percentage": 9787.88,
+              "metrics_average": 97.8788,
+              "metrics_sum": 97.8788,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          },
+          {
+            "parameter": "WPEWEBPROCESS_MEMORY 100 to 200 MB",
+            "metrics": {
+              "device_reported": 2,
+              "total_reported": 110,
+              "metrics_percentage": 212.12,
+              "metrics_average": 2.1212,
+              "metrics_sum": 2.1212,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          }
+        ]
+      },
+      "wpe_framework_cpu": {
+        "parameter": "wpe_framework_cpu",
+        "metrics": {
+          "device_reported": 110,
+          "total_reported": 110,
+          "metrics_percentage": 10000.0,
+          "metrics_average": 100.0,
+          "metrics_sum": 100.0,
+          "metrics_25_percentile": 0.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        },
+        "marker": [
+          {
+            "parameter": "WPEFRAMEWORKPROCESS_CPU 0 to 10",
+            "metrics": {
+              "device_reported": 110,
+              "total_reported": 110,
+              "metrics_percentage": 10000.0,
+              "metrics_average": 100.0,
+              "metrics_sum": 100.0,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          }
+        ]
+      },
+      "wpe_framework_mem": {
+        "parameter": "wpe_framework_mem",
+        "metrics": {
+          "device_reported": 110,
+          "total_reported": 110,
+          "metrics_percentage": 10000.0,
+          "metrics_average": 100.0,
+          "metrics_sum": 100.0,
+          "metrics_25_percentile": 0.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        },
+        "marker": [
+          {
+            "parameter": "WPEFRAMEWORK_MEMORY 25 to 50",
+            "metrics": {
+              "device_reported": 110,
+              "total_reported": 110,
+              "metrics_percentage": 10000.0,
+              "metrics_average": 100.0,
+              "metrics_sum": 100.0,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          }
+        ]
+      },
+      "mem_ripple": {
+        "parameter": "mem_ripple",
+        "metrics": {
+          "device_reported": 109,
+          "total_reported": 109,
+          "metrics_percentage": 10000.0,
+          "metrics_average": 100.0,
+          "metrics_sum": 100.0,
+          "metrics_25_percentile": 0.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        },
+        "marker": [
+          {
+            "parameter": "RIPPLE_MEMORY 50 to 100 MB",
+            "metrics": {
+              "device_reported": 44,
+              "total_reported": 110,
+              "metrics_percentage": 4060.61,
+              "metrics_average": 40.6061,
+              "metrics_sum": 40.6061,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          },
+          {
+            "parameter": "RIPPLE_MEMORY 25 to 50 MB",
+            "metrics": {
+              "device_reported": 65,
+              "total_reported": 110,
+              "metrics_percentage": 5939.39,
+              "metrics_average": 59.3939,
+              "metrics_sum": 59.3939,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          }
+        ]
+      },
+      "wpe_process_mem": {
+        "parameter": "wpe_process_mem",
+        "metrics": {
+          "device_reported": 110,
+          "total_reported": 110,
+          "metrics_percentage": 10000.0,
+          "metrics_average": 100.0,
+          "metrics_sum": 100.0,
+          "metrics_25_percentile": 0.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        },
+        "marker": [
+          {
+            "parameter": "WPEPROCESS_MEMORY 50 to 100 MB",
+            "metrics": {
+              "device_reported": 110,
+              "total_reported": 110,
+              "metrics_percentage": 10000.0,
+              "metrics_average": 100.0,
+              "metrics_sum": 100.0,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          }
+        ]
+      },
+      "wpe_process_cpu": {
+        "parameter": "wpe_process_cpu",
+        "metrics": {
+          "device_reported": 110,
+          "total_reported": 110,
+          "metrics_percentage": 10000.0,
+          "metrics_average": 100.0,
+          "metrics_sum": 100.0,
+          "metrics_25_percentile": 0.0,
+          "metrics_50_percentile": 0.0,
+          "metrics_75_percentile": 0.0,
+          "metrics_90_percentile": 0.0,
+          "metrics_95_percentile": 0.0,
+          "metrics_99_percentile": 0.0
+        },
+        "marker": [
+          {
+            "parameter": "WPEPROCESS_CPU 0 to 10",
+            "metrics": {
+              "device_reported": 110,
+              "total_reported": 110,
+              "metrics_percentage": 10000.0,
+              "metrics_average": 100.0,
+              "metrics_sum": 100.0,
+              "metrics_25_percentile": 0.0,
+              "metrics_50_percentile": 0.0,
+              "metrics_75_percentile": 0.0,
+              "metrics_90_percentile": 0.0,
+              "metrics_95_percentile": 0.0,
+              "metrics_99_percentile": 0.0
+            }
+          }
+        ]
+      }
+    },
+    "rdk_type": "rdkv",
+    "tenant_id": "default",
+    "timestamp": 1760486400000,
+    "uuid": "38d992f3-1093-491e-9d52-71e2dd0bef20"
+  }
+]

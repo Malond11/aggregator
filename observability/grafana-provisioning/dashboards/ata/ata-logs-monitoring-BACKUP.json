@@ -1,0 +1,292 @@
+{
+    "annotations": {
+        "list": [
+          {
+            "builtIn": 1,
+            "datasource": "-- Grafana --",
+            "enable": true,
+            "hide": true,
+            "iconColor": "rgba(0, 211, 255, 1)",
+            "name": "Annotations & Alerts",
+            "type": "dashboard"
+          }
+        ]
+    },
+    "editable": true,
+    "gnetId": null,
+    "graphTooltip": 0,
+    "id": null,
+    "links": [],
+    "panels": [
+        {
+            "datasource": {
+                "type": "elasticsearch",
+                "uid": "elasticsearch-logs"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "color": {"mode": "thresholds"},
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "blue",
+                                "value": null
+                            },
+                            {
+                                "color": "red",
+                                "value": 1
+                            }
+                        ]
+                    },
+                    "unit": "short"
+                },
+                "overrides": []
+            },
+            "gridPos": {"h": 4, "w": 6, "x": 0, "y": 8},
+            "id": 1,
+            "options": {
+                "colorMode": "background",
+                "graphMode": "area",,
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "reduceOptions": {"calcs": ["sum"], "fields": "", "values": False},
+                "textMode": "auto"
+            },
+            "targets": [
+                {
+                    "bucketAggs": [
+                        {
+                            "field": "@timestamp",
+                            "id": "2",
+                            "settings": {
+                                "interval": "auto",
+                                "min_doc_count": "0",
+                                "trimEdges": "0"
+                            },
+                            "type": "date_histogram"
+                        }
+                    ],
+                    "datasource": {
+                        "type": "elasticsearch",
+                        "uid": "elasticsearch-logs"
+                    },
+                    "metrics": [
+                        {
+                            "id": "1",
+                            "type": "count"
+                        }
+                    ],
+                    "query": "SeverityNumber:5",
+                    "refId": "A",
+                    "timeField": "@timestamp"
+                }
+            ],
+            "title": "DEBUG Logs",
+            "type": "stat"
+        },
+        {
+            "datasource": {
+                "type": "elasticsearch",
+                "uid": "elasticsearch-logs"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "color": {"mode": "thresholds"},
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            },
+                            {
+                                "color": "yellow", 
+                                "value": 1
+                            },
+                            {
+                                "color": "red",
+                                "value": 1
+                            }
+                        ]
+                    },
+                    "unit": "short"
+                },
+                "overrides": []
+            }, 
+            "gridPos": {"h": 4, "w": 6, "x": 6, "y": 8},
+            "id": 2,
+            "options": {
+                "colorMode": "background",
+                "graphMode": "area",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "reduceOptions": {"calcs": ["sum"], "fields": "", "values": False}, "textMode": "auto"}
+            },
+            "targets": [
+                {
+                    "bucketAggs": [
+                        {
+                            "field": "@timestamp",
+                            "id": "2",
+                            "settings": {
+                                "interval": "auto",
+                                "min_doc_count": "0",
+                                "trimEdges": "0"
+                            },
+                            "type": "date_histogram"
+                        }
+                    ],
+                    "datasource": {
+                        "type": "elasticsearch", 
+                        "uid": "elasticsearch-logs"
+                    },
+                    "metrics": [
+                        {
+                            "id": "1", "type": "count"
+                        }
+                    ],
+                    "query": "SeverityNumber:9",
+                    "refId": "A",
+                    "timeField": "@timestamp"
+                }
+            ],
+            "title": "INFO Logs",
+            "type": "stat"
+        },
+        {
+            "datasource": {
+                "type": "elasticsearch",
+                "uid": "elasticsearch-logs"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "color": {"mode": "thresholds"},
+                    "mappings": [], 
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            },
+                            {
+                                "color": "yellow", 
+                                "value": 1
+                            },
+                            {
+                                "color": "red",
+                                "value": 1
+                            }
+                        ]
+                    },
+                    "unit": "short"
+                },
+                "overrides": []
+            }, 
+            "gridPos": {"h": 4, "w": 6, "x": 12, "y": 8},
+            "id": 3,
+            "options": {
+                "colorMode": "background",
+                "graphMode": "area",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "reduceOptions": {"calcs": ["sum"], "fields": "", "values": False}, "textMode": "auto"}
+            },
+            "targets": [
+                {
+                    "bucketAggs": [
+                        {
+                            "field": "@timestamp",
+                            "id": "2",
+                            "settings": {
+                                "interval": "auto",
+                                "min_doc_count": "0",
+                                "trimEdges": "0"
+                            },
+                            "type": "date_histogram"
+                        }
+                    ],
+                    "datasource": {"type": "elasticsearch", "uid": "elasticsearch-logs"},
+                    "metrics": [
+                        {
+                            "id": "1", "type": "count"}
+                        }
+                    ],
+                    "query": "SeverityNumber:13",
+                    "refId": "A",
+                    "timeField": "@timestamp"
+                }
+            ],
+            "title": "WARNING Logs",
+            "type": "stat"
+        },
+        {
+            "datasource": {
+                "type": "elasticsearch",
+                "uid": "elasticsearch-logs"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "color": {"mode": "thresholds"},
+                    "mappings": [], 
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {"color": "green", "value": null}, 
+                            {"color": "red", "value": 1}
+                        ]
+                    },
+                    "unit": "short"
+                },
+                "overrides": []
+            }, 
+            "gridPos": {"h": 4, "w": 6, "x": 18, "y": 8},
+            "id": 4,
+            "options": {
+                "colorMode": "background",
+                "graphMode": "area",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "reduceOptions": {"calcs": ["sum"], "fields": "", "values": False}, "textMode": "auto"}
+            },  
+            "targets": [{
+                "bucketAggs": [
+                    {
+                        "field": "@timestamp",
+                        "id": "2",
+                        "settings": {
+                            "interval": "auto",
+                            "min_doc_count": "0",
+                            "trimEdges": "0"
+                        },
+                        "type": "date_histogram"
+                    }
+                ],
+                "datasource": {"type": "elasticsearch", "uid": "elasticsearch-logs"},
+                "metrics": [{"id": "1", "type": "count"}],
+                "query": "SeverityNumber:17", "refId": "A", "timeField": "@timestamp"
+            }],
+            "title": "ERROR Logs",
+            "type": "stat"
+        }
+    ],
+    "refresh": "10s",
+    "schemaVersion": 38,
+    "style": "dark",
+    "tags": [
+        "ata",
+        "logs", 
+        "otel",
+        "observability"
+    ],
+    "templating": {"list": []},
+    "time": {"from": "now-7d", "to": "now"},
+    "timepicker": {},
+    "timezone": "",
+    "title": "ATA Logs Monitoring - Severity-Based",
+    "uid": "ata-logs-monitoring",
+    "version": 5
+}

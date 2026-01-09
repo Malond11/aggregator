@@ -1,0 +1,132 @@
+{
+    "description": "Call-In Rate (CIR) analysis pipeline with full parity to all_issues_error_compare.",
+    "feature_name": "cir",
+    "hierarchical_enabled": false,
+    "decision_modes": {
+        "pre": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        },
+        "post": {
+            "algorithm": "3sigma",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        },
+        "default": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        }
+    },
+    "decision_mode_field": "release_type",
+    "base_version_date": "base_version_date",
+    "compare_version_date": "compare_version_date",
+    "parameters": {
+        "CIR_THRESHOLD": 5.0,
+        "CONFIG_ATA_STD_MULTIPLIER": 3.0,
+        "CONFIG_ATA_MIN_DEVICE_THRESHOLD": 0,
+        "use_separated_workflow": true,
+        "enable_data_validation": true,
+        "enable_percentage_statistics": true
+    },
+    "pipeline": [
+        {
+            "step_name": "calculate_metrics",
+            "description": "Calculates CIR-specific metrics with separated data and percentage-based statistics.",
+            "module": "shared.ATA.business_logic.cir.metrics_calculator",
+            "class": "CirMetricsCalculator",
+            "method": "calculate_metrics_separated",
+            "dependencies": [
+                "data_fetcher",
+                "logger"
+            ],
+            "inputs": [
+                "base_raw_data",
+                "compare_raw_data",
+                "base_statistical_data",
+                "base_version",
+                "compare_version",
+                "compare_date",
+                "base_version_date",
+                "compare_version_date",
+                "partner",
+                "vtc_entry",
+                "pipeline_parameters",
+                "affected_window_days",
+                "statistical_window_days"
+            ],
+            "outputs": [
+                "metrics_result"
+            ],
+            "error_policy": "fail",
+            "metadata": {
+                "requires_data_separation": true,
+                "supports_pre_release_averaging": true,
+                "supports_percentage_statistics": true
+            }
+        },
+        {
+            "step_name": "apply_decision_rules",
+            "description": "Applies CIR-specific decision logic with 5% absolute difference threshold.",
+            "module": "shared.ATA.business_logic.cir.decision_engine",
+            "class": "CirDecisionEngine",
+            "method": "calculate_decision_for_all_markers",
+            "dependencies": [],
+            "inputs": [
+                "metrics_result",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "final_analysis_results"
+            ],
+            "error_policy": "fail",
+            "metadata": {
+                "decision_constraint": "binary_only",
+                "allowed_decisions": ["Go", "No Go"],
+                "aggregation_method": "conservative"
+            }
+        }
+    ],
+    "workflow_coordinator": {
+        "class": "CirWorkflowCoordinator",
+        "module": "shared.ATA.orchestration.coordinators.cir_workflow_coordinator",
+        "features": [
+            "separated_data_fetching",
+            "data_source_tagging",
+            "version_date_resolution",
+            "validation_enforcement",
+            "percentage_based_statistics"
+        ]
+    },
+    "data_requirements": {
+        "collections": ["daily_metrics", "vtc"],
+        "fields_required": {
+            "daily_metrics": ["metrics_date", "attributes", "parameters", "feature"],
+            "vtc": ["base_version", "compare_version", "base_total_device_count", "compare_total_device_count"]
+        },
+        "time_range": "dynamic_based_on_release_type"
+    },
+    "validation": {
+        "data_separation": true,
+        "zero_count_filtering": true,
+        "duplicate_handling": "first_value",
+        "missing_data_policy": "warn_and_continue"
+    },
+    "parity_statement": {
+        "reference_feature": "all_issues_error_compare",
+        "parity_version": "1.0.0",
+        "parity_components": [
+            "data_separation",
+            "percentage_based_statistics",
+            "pre_release_averaging",
+            "vectorized_marker_processing",
+            "data_source_tagging"
+        ],
+        "differences": [
+            "CIR uses absolute difference instead of relative percentage",
+            "CIR threshold is 5% absolute instead of complex 3-sigma",
+            "No impact score calculation for CIR"
+        ]
+    }
+}

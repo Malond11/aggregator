@@ -1,0 +1,1135 @@
+[
+    {
+      "created_date": "2025-11-16 00:00:00",
+      "timestamp": 1763251200000,
+      "rdk_type": "rdkb",
+      "xconf_group": "general_population_POD",
+      "tenant_id": "comcast",
+      "feature": "all_issues_error_compare",
+      "metrics_date": "2025-11-16 00:00:00",
+      "run_id": "rdkb2025-11-16CGM601TCOMComcast8.2p5s18.3p2s2DateWise_POD",
+      "comparison_type": "Date Wise Comparison",
+      "attributes": {
+        "base_image_name": "CGM601TCOM_8.2p5s1_PROD_sey",
+        "compare_image_name": "CGM601TCOM_8.3p2s2_PROD_sey",
+        "model": "CGM601TCOM",
+        "base_version": "8.2p5s1",
+        "compare_version": "8.3p2s2",
+        "cmts_type": "unknown",
+        "partner": "Comcast",
+        "region": "unknown",
+        "division": "unknown",
+        "tenure": "unknown",
+        "base_total_count": 813,
+        "compare_total_count": 25
+      },
+      "parameters": {
+        "WIFI_INFO_5G_DISABLED": {
+          "metrics": {
+            "base_device_count": 0,
+            "compare_device_count": 1,
+            "metrics_percentage": -9999.0,
+            "base_percentage": 0.0,
+            "compare_percentage": 4.0,
+            "base_moving_average": 0.1386,
+            "base_standard_deviation": 0.0099,
+            "moving_average": 0.1386,
+            "std_dev": 0.0099,
+            "difference": -9999.0,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 45.62
+          }
+        },
+        "RF_ERROR_erouter_ip_loss": {
+          "metrics": {
+            "base_device_count": 45,
+            "compare_device_count": 3,
+            "metrics_percentage": 116.7983,
+            "base_percentage": 5.5351,
+            "compare_percentage": 12.0,
+            "base_moving_average": 4.8879,
+            "base_standard_deviation": 2.4638,
+            "moving_average": 4.8879,
+            "std_dev": 2.4638,
+            "difference": 116.7983,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": 54.6
+          }
+        },
+        "SYS_ERROR_HOTSPOT_WCNACK": {
+          "metrics": {
+            "base_device_count": 34,
+            "compare_device_count": 22,
+            "metrics_percentage": 2004.2563,
+            "base_percentage": 4.182,
+            "compare_percentage": 88.0,
+            "base_moving_average": 8.3351,
+            "base_standard_deviation": 2.4674,
+            "moving_average": 8.3351,
+            "std_dev": 2.4674,
+            "difference": 2004.2563,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 86.32
+          }
+        },
+        "SYS_ERROR_PC_Zigbee": {
+          "metrics": {
+            "base_device_count": 2,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.246,
+            "compare_percentage": 0.0,
+            "base_moving_average": 0.2443,
+            "base_standard_deviation": 0.0972,
+            "moving_average": 0.2443,
+            "std_dev": 0.0972,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "WIFI_INFO_XHTS_offline": {
+          "metrics": {
+            "base_device_count": 4,
+            "compare_device_count": 2,
+            "metrics_percentage": 1526.0163,
+            "base_percentage": 0.492,
+            "compare_percentage": 8.0,
+            "base_moving_average": 0.4745,
+            "base_standard_deviation": 0.1929,
+            "moving_average": 0.4745,
+            "std_dev": 0.1929,
+            "difference": 1526.0163,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 56.66
+          }
+        },
+        "RF_INFO_CMSTATUS1": {
+          "metrics": {
+            "base_device_count": 100,
+            "compare_device_count": 14,
+            "metrics_percentage": 355.2809,
+            "base_percentage": 12.3001,
+            "compare_percentage": 56.0,
+            "base_moving_average": 11.9538,
+            "base_standard_deviation": 0.942,
+            "moving_average": 11.9538,
+            "std_dev": 0.942,
+            "difference": 355.2809,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 81.47
+          }
+        },
+        "SYS_ERROR_MemAbove600": {
+          "metrics": {
+            "base_device_count": 1,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.123,
+            "compare_percentage": 0.0,
+            "base_moving_average": 0.2059,
+            "base_standard_deviation": 0.0992,
+            "moving_average": 0.2059,
+            "std_dev": 0.0992,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": null
+          }
+        },
+        "WIFI_INFO_clientdisconnect": {
+          "metrics": {
+            "base_device_count": 796,
+            "compare_device_count": 94,
+            "metrics_percentage": 284.0301,
+            "base_percentage": 97.909,
+            "compare_percentage": 376.0,
+            "base_moving_average": 98.8295,
+            "base_standard_deviation": 0.3874,
+            "moving_average": 98.8295,
+            "std_dev": 0.3874,
+            "difference": 284.0301,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 0.0
+          }
+        },
+        "RF_INFO_IPV6PingFailed": {
+          "metrics": {
+            "base_device_count": 415,
+            "compare_device_count": 34,
+            "metrics_percentage": 166.429,
+            "base_percentage": 51.0455,
+            "compare_percentage": 136.0,
+            "base_moving_average": 51.9014,
+            "base_standard_deviation": 0.6655,
+            "moving_average": 51.9014,
+            "std_dev": 0.6655,
+            "difference": 166.429,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 0.0
+          }
+        },
+        "SYS_SH_MeshConfigDrift": {
+          "metrics": {
+            "base_device_count": 3,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.369,
+            "compare_percentage": 0.0,
+            "base_moving_average": 0.4942,
+            "base_standard_deviation": 0.2165,
+            "moving_average": 0.4942,
+            "std_dev": 0.2165,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "RF_INFO_CMSTATUS21": {
+          "metrics": {
+            "base_device_count": 61,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 7.5031,
+            "compare_percentage": 0.0,
+            "base_moving_average": 6.7136,
+            "base_standard_deviation": 0.904,
+            "moving_average": 6.7136,
+            "std_dev": 0.904,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "SYS_ERROR_Parodus_curl_timeout": {
+          "metrics": {
+            "base_device_count": 26,
+            "compare_device_count": 1,
+            "metrics_percentage": 25.0782,
+            "base_percentage": 3.198,
+            "compare_percentage": 4.0,
+            "base_moving_average": 3.1149,
+            "base_standard_deviation": 1.2199,
+            "moving_average": 3.1149,
+            "std_dev": 1.2199,
+            "difference": 25.0782,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": 26.08
+          }
+        },
+        "WIFI_ERROR_2gFatalReinit": {
+          "metrics": {
+            "base_device_count": 1,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.123,
+            "compare_percentage": 0.0,
+            "base_moving_average": 0.1699,
+            "base_standard_deviation": 0.0917,
+            "moving_average": 0.1699,
+            "std_dev": 0.0917,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "RF_INFO_CMSTATUS20": {
+          "metrics": {
+            "base_device_count": 176,
+            "compare_device_count": 19,
+            "metrics_percentage": 251.0684,
+            "base_percentage": 21.6482,
+            "compare_percentage": 76.0,
+            "base_moving_average": 21.1442,
+            "base_standard_deviation": 0.8674,
+            "moving_average": 21.1442,
+            "std_dev": 0.8674,
+            "difference": 251.0684,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 81.74
+          }
+        },
+        "SYS_INFO_gwlan_refresh": {
+          "metrics": {
+            "base_device_count": 15,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 1.845,
+            "compare_percentage": 0.0,
+            "base_moving_average": 2.1387,
+            "base_standard_deviation": 0.9049,
+            "moving_average": 2.1387,
+            "std_dev": 0.9049,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "WIFI_INFO_4W_Hndske_Tmout": {
+          "metrics": {
+            "base_device_count": 644,
+            "compare_device_count": 63,
+            "metrics_percentage": 218.1304,
+            "base_percentage": 79.2128,
+            "compare_percentage": 252.0,
+            "base_moving_average": 80.6079,
+            "base_standard_deviation": 1.3011,
+            "moving_average": 80.6079,
+            "std_dev": 1.3011,
+            "difference": 218.1304,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 0.0
+          }
+        },
+        "WIFI_INFO_6G_DISABLED": {
+          "metrics": {
+            "base_device_count": 0,
+            "compare_device_count": 1,
+            "metrics_percentage": -9999.0,
+            "base_percentage": 0.0,
+            "compare_percentage": 4.0,
+            "base_moving_average": 0.1399,
+            "base_standard_deviation": 0.0088,
+            "moving_average": 0.1399,
+            "std_dev": 0.0088,
+            "difference": -9999.0,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 45.6
+          }
+        },
+        "SYS_ERROR_nf_conntrack_table_full": {
+          "metrics": {
+            "base_device_count": 2,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.246,
+            "compare_percentage": 0.0,
+            "base_moving_average": 0.2074,
+            "base_standard_deviation": 0.056,
+            "moving_average": 0.2074,
+            "std_dev": 0.056,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "RF_INFO_CMSTATUS2": {
+          "metrics": {
+            "base_device_count": 6,
+            "compare_device_count": 3,
+            "metrics_percentage": 1526.0163,
+            "base_percentage": 0.738,
+            "compare_percentage": 12.0,
+            "base_moving_average": 0.8952,
+            "base_standard_deviation": 0.2229,
+            "moving_average": 0.8952,
+            "std_dev": 0.2229,
+            "difference": 1526.0163,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 63.57
+          }
+        },
+        "RF_INFO_Transition_RedLED": {
+          "metrics": {
+            "base_device_count": 3,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.369,
+            "compare_percentage": 0.0,
+            "base_moving_average": 0.355,
+            "base_standard_deviation": 0.157,
+            "moving_average": 0.355,
+            "std_dev": 0.157,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "WIFI_WARN_FramecmdFail": {
+          "metrics": {
+            "base_device_count": 532,
+            "compare_device_count": 51,
+            "metrics_percentage": 211.7517,
+            "base_percentage": 65.4367,
+            "compare_percentage": 204.0,
+            "base_moving_average": 64.8002,
+            "base_standard_deviation": 1.914,
+            "moving_average": 64.8002,
+            "std_dev": 1.914,
+            "difference": 211.7517,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 0.0
+          }
+        },
+        "SYS_INFO_BridgeMode": {
+          "metrics": {
+            "base_device_count": 0,
+            "compare_device_count": 1,
+            "metrics_percentage": -9999.0,
+            "base_percentage": 0.0,
+            "compare_percentage": 4.0,
+            "base_moving_average": 0.1522,
+            "base_standard_deviation": 0.0,
+            "moving_average": 0.1522,
+            "std_dev": 0.0,
+            "difference": -9999.0,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 45.45
+          }
+        },
+        "SYS_ERROR_Webpareconnect_PingMiss": {
+          "metrics": {
+            "base_device_count": 3,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.369,
+            "compare_percentage": 0.0,
+            "base_moving_average": 0.3524,
+            "base_standard_deviation": 0.1443,
+            "moving_average": 0.3524,
+            "std_dev": 0.1443,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "RF_INFO_Cable_Disconnect": {
+          "metrics": {
+            "base_device_count": 6,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.738,
+            "compare_percentage": 0.0,
+            "base_moving_average": 0.7296,
+            "base_standard_deviation": 0.4564,
+            "moving_average": 0.7296,
+            "std_dev": 0.4564,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "WIFI_INFO_ClientTransitionToXfininityWifi": {
+          "metrics": {
+            "base_device_count": 13,
+            "compare_device_count": 1,
+            "metrics_percentage": 150.1563,
+            "base_percentage": 1.599,
+            "compare_percentage": 4.0,
+            "base_moving_average": 1.9834,
+            "base_standard_deviation": 0.3691,
+            "moving_average": 1.9834,
+            "std_dev": 0.3691,
+            "difference": 150.1563,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 31.08
+          }
+        },
+        "SYS_ERROR_MemAbove550": {
+          "metrics": {
+            "base_device_count": 143,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 17.5892,
+            "compare_percentage": 0.0,
+            "base_moving_average": 7.6454,
+            "base_standard_deviation": 4.9081,
+            "moving_average": 7.6454,
+            "std_dev": 4.9081,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "WIFI_ERROR_EapolSendFail": {
+          "metrics": {
+            "base_device_count": 0,
+            "compare_device_count": 1,
+            "metrics_percentage": -9999.0,
+            "base_percentage": 0.0,
+            "compare_percentage": 4.0,
+            "base_moving_average": 0.0,
+            "base_standard_deviation": 0.0,
+            "moving_average": 0.0,
+            "std_dev": 0.0,
+            "difference": -9999.0,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 60.03
+          }
+        },
+        "SYS_SH_Dibbler_restart": {
+          "metrics": {
+            "base_device_count": 2,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.246,
+            "compare_percentage": 0.0,
+            "base_moving_average": 0.8235,
+            "base_standard_deviation": 0.6177,
+            "moving_average": 0.8235,
+            "std_dev": 0.6177,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "SYS_INFO_bootup": {
+          "metrics": {
+            "base_device_count": 42,
+            "compare_device_count": 3,
+            "metrics_percentage": 132.2835,
+            "base_percentage": 5.1661,
+            "compare_percentage": 12.0,
+            "base_moving_average": 5.6077,
+            "base_standard_deviation": 1.0316,
+            "moving_average": 5.6077,
+            "std_dev": 1.0316,
+            "difference": 132.2835,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 47.63
+          }
+        },
+        "SYS_INFO_WCrequest": {
+          "metrics": {
+            "base_device_count": 813,
+            "compare_device_count": 94,
+            "metrics_percentage": 276.0,
+            "base_percentage": 100.0,
+            "compare_percentage": 376.0,
+            "base_moving_average": 99.1553,
+            "base_standard_deviation": 1.4286,
+            "moving_average": 99.1553,
+            "std_dev": 1.4286,
+            "difference": 276.0,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 0.0
+          }
+        },
+        "RF_INFO_RDKB_FIREWALL_RESTART": {
+          "metrics": {
+            "base_device_count": 3,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.369,
+            "compare_percentage": 0.0,
+            "base_moving_average": 1.2497,
+            "base_standard_deviation": 0.887,
+            "moving_average": 1.2497,
+            "std_dev": 0.887,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "WIFI_WARN_IntfDown": {
+          "metrics": {
+            "base_device_count": 34,
+            "compare_device_count": 1,
+            "metrics_percentage": -4.352,
+            "base_percentage": 4.182,
+            "compare_percentage": 4.0,
+            "base_moving_average": 13.2715,
+            "base_standard_deviation": 13.4765,
+            "moving_average": 13.2715,
+            "std_dev": 13.4765,
+            "difference": -4.352,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "WIFI_INFO_Zero_6G_Clients": {
+          "metrics": {
+            "base_device_count": 679,
+            "compare_device_count": 66,
+            "metrics_percentage": 216.1003,
+            "base_percentage": 83.5178,
+            "compare_percentage": 264.0,
+            "base_moving_average": 83.56,
+            "base_standard_deviation": 1.3219,
+            "moving_average": 83.56,
+            "std_dev": 1.3219,
+            "difference": 216.1003,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 0.0
+          }
+        },
+        "SYS_INFO_ETHClientDisConn": {
+          "metrics": {
+            "base_device_count": 265,
+            "compare_device_count": 43,
+            "metrics_percentage": 427.6834,
+            "base_percentage": 32.5953,
+            "compare_percentage": 172.0,
+            "base_moving_average": 33.0196,
+            "base_standard_deviation": 0.8559,
+            "moving_average": 33.0196,
+            "std_dev": 0.8559,
+            "difference": 427.6834,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 0.0
+          }
+        },
+        "SYS_ERROR_Eth0Down": {
+          "metrics": {
+            "base_device_count": 109,
+            "compare_device_count": 12,
+            "metrics_percentage": 258.0193,
+            "base_percentage": 13.4071,
+            "compare_percentage": 48.0,
+            "base_moving_average": 12.622,
+            "base_standard_deviation": 0.4414,
+            "moving_average": 12.622,
+            "std_dev": 0.4414,
+            "difference": 258.0193,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 77.35
+          }
+        },
+        "SYS_ERROR_WEBPASetFailure": {
+          "metrics": {
+            "base_device_count": 10,
+            "compare_device_count": 3,
+            "metrics_percentage": 875.6098,
+            "base_percentage": 1.23,
+            "compare_percentage": 12.0,
+            "base_moving_average": 1.1418,
+            "base_standard_deviation": 0.3048,
+            "moving_average": 1.1418,
+            "std_dev": 0.3048,
+            "difference": 875.6098,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 66.85
+          }
+        },
+        "WIFI_SH_hotspot_restart": {
+          "metrics": {
+            "base_device_count": 2,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.246,
+            "compare_percentage": 0.0,
+            "base_moving_average": 0.5524,
+            "base_standard_deviation": 0.4632,
+            "moving_average": 0.5524,
+            "std_dev": 0.4632,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "WIFI_ERROR_XLE_HB_Lost": {
+          "metrics": {
+            "base_device_count": 3,
+            "compare_device_count": 3,
+            "metrics_percentage": 3152.0325,
+            "base_percentage": 0.369,
+            "compare_percentage": 12.0,
+            "base_moving_average": 0.5615,
+            "base_standard_deviation": 0.1759,
+            "moving_average": 0.5615,
+            "std_dev": 0.1759,
+            "difference": 3152.0325,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 69.5
+          }
+        },
+        "WIFI_INFO_Zero_5G_Clients": {
+          "metrics": {
+            "base_device_count": 68,
+            "compare_device_count": 1,
+            "metrics_percentage": -52.1766,
+            "base_percentage": 8.3641,
+            "compare_percentage": 4.0,
+            "base_moving_average": 10.3397,
+            "base_standard_deviation": 1.2811,
+            "moving_average": 10.3397,
+            "std_dev": 1.2811,
+            "difference": -52.1766,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "SYS_INFO_ParodusInit_error": {
+          "metrics": {
+            "base_device_count": 1,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.123,
+            "compare_percentage": 0.0,
+            "base_moving_average": 0.5089,
+            "base_standard_deviation": 0.6642,
+            "moving_average": 0.5089,
+            "std_dev": 0.6642,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "WIFI_INFO_XLE_HB_detect": {
+          "metrics": {
+            "base_device_count": 3,
+            "compare_device_count": 3,
+            "metrics_percentage": 3152.0325,
+            "base_percentage": 0.369,
+            "compare_percentage": 12.0,
+            "base_moving_average": 0.6486,
+            "base_standard_deviation": 0.1887,
+            "moving_average": 0.6486,
+            "std_dev": 0.1887,
+            "difference": 3152.0325,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 64.65
+          }
+        },
+        "WIFI_ERROR_5gFatalReinit": {
+          "metrics": {
+            "base_device_count": 6,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.738,
+            "compare_percentage": 0.0,
+            "base_moving_average": 0.2728,
+            "base_standard_deviation": 0.1635,
+            "moving_average": 0.2728,
+            "std_dev": 0.1635,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "SYS_ERROR_LoadAbove3": {
+          "metrics": {
+            "base_device_count": 2,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.246,
+            "compare_percentage": 0.0,
+            "base_moving_average": 0.1872,
+            "base_standard_deviation": 0.0609,
+            "moving_average": 0.1872,
+            "std_dev": 0.0609,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "SYS_SH_IDM_restart": {
+          "metrics": {
+            "base_device_count": 1,
+            "compare_device_count": 1,
+            "metrics_percentage": 3152.0325,
+            "base_percentage": 0.123,
+            "compare_percentage": 4.0,
+            "base_moving_average": 0.2804,
+            "base_standard_deviation": 0.1469,
+            "moving_average": 0.2804,
+            "std_dev": 0.1469,
+            "difference": 3152.0325,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 44.08
+          }
+        },
+        "SYS_ERROR_ConntrackMax": {
+          "metrics": {
+            "base_device_count": 2,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.246,
+            "compare_percentage": 0.0,
+            "base_moving_average": 0.2074,
+            "base_standard_deviation": 0.056,
+            "moving_average": 0.2074,
+            "std_dev": 0.056,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "SYS_INFO_LOGS_UPLOADED": {
+          "metrics": {
+            "base_device_count": 813,
+            "compare_device_count": 95,
+            "metrics_percentage": 280.0,
+            "base_percentage": 100.0,
+            "compare_percentage": 380.0,
+            "base_moving_average": 99.979,
+            "base_standard_deviation": 0.0894,
+            "moving_average": 99.979,
+            "std_dev": 0.0894,
+            "difference": 280.0,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 0.0
+          }
+        },
+        "WIFI_INFO_MQTT_ConnFail": {
+          "metrics": {
+            "base_device_count": 8,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.984,
+            "compare_percentage": 0.0,
+            "base_moving_average": 1.0184,
+            "base_standard_deviation": 0.4828,
+            "moving_average": 1.0184,
+            "std_dev": 0.4828,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "WIFI_INFO_Zero_2G_Clients": {
+          "metrics": {
+            "base_device_count": 224,
+            "compare_device_count": 11,
+            "metrics_percentage": 59.6963,
+            "base_percentage": 27.5523,
+            "compare_percentage": 44.0,
+            "base_moving_average": 28.1292,
+            "base_standard_deviation": 0.7732,
+            "moving_average": 28.1292,
+            "std_dev": 0.7732,
+            "difference": 59.6963,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 59.61
+          }
+        },
+        "WIFI_INFO_2G_DISABLED": {
+          "metrics": {
+            "base_device_count": 0,
+            "compare_device_count": 1,
+            "metrics_percentage": -9999.0,
+            "base_percentage": 0.0,
+            "compare_percentage": 4.0,
+            "base_moving_average": 0.1522,
+            "base_standard_deviation": 0.0,
+            "moving_average": 0.1522,
+            "std_dev": 0.0,
+            "difference": -9999.0,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 45.45
+          }
+        },
+        "SYS_ERROR_LoadAbove2": {
+          "metrics": {
+            "base_device_count": 3,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.369,
+            "compare_percentage": 0.0,
+            "base_moving_average": 0.4824,
+            "base_standard_deviation": 0.1265,
+            "moving_average": 0.4824,
+            "std_dev": 0.1265,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "SYS_SH_PAMProcess_restart": {
+          "metrics": {
+            "base_device_count": 2,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.246,
+            "compare_percentage": 0.0,
+            "base_moving_average": 0.7234,
+            "base_standard_deviation": 0.5555,
+            "moving_average": 0.7234,
+            "std_dev": 0.5555,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "SYS_INFO_S3CoreUploaded": {
+          "metrics": {
+            "base_device_count": 0,
+            "compare_device_count": 3,
+            "metrics_percentage": -9999.0,
+            "base_percentage": 0.0,
+            "compare_percentage": 12.0,
+            "base_moving_average": 0.3671,
+            "base_standard_deviation": 0.3301,
+            "moving_average": 0.3671,
+            "std_dev": 0.3301,
+            "difference": -9999.0,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 66.15
+          }
+        },
+        "WIFI_INFO_RedirectorConnFail": {
+          "metrics": {
+            "base_device_count": 6,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.738,
+            "compare_percentage": 0.0,
+            "base_moving_average": 0.9576,
+            "base_standard_deviation": 0.5235,
+            "moving_average": 0.9576,
+            "std_dev": 0.5235,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "SYS_INFO_Safebrowsing_disabled": {
+          "metrics": {
+            "base_device_count": 16,
+            "compare_device_count": 1,
+            "metrics_percentage": 103.252,
+            "base_percentage": 1.968,
+            "compare_percentage": 4.0,
+            "base_moving_average": 1.8631,
+            "base_standard_deviation": 1.0272,
+            "moving_average": 1.8631,
+            "std_dev": 1.0272,
+            "difference": 103.252,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": 32.03
+          }
+        },
+        "SYS_WARN_ParodusReconnSSL": {
+          "metrics": {
+            "base_device_count": 1,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.123,
+            "compare_percentage": 0.0,
+            "base_moving_average": 11.3966,
+            "base_standard_deviation": 24.3981,
+            "moving_average": 11.3966,
+            "std_dev": 24.3981,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "RF_INFO_T4_TIMEOUTS": {
+          "metrics": {
+            "base_device_count": 20,
+            "compare_device_count": 1,
+            "metrics_percentage": 62.6016,
+            "base_percentage": 2.46,
+            "compare_percentage": 4.0,
+            "base_moving_average": 2.3764,
+            "base_standard_deviation": 0.4824,
+            "moving_average": 2.3764,
+            "std_dev": 0.4824,
+            "difference": 62.6016,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 27.77
+          }
+        },
+        "RF_INFO_T3_Retries_limit_exceeded": {
+          "metrics": {
+            "base_device_count": 36,
+            "compare_device_count": 5,
+            "metrics_percentage": 351.6712,
+            "base_percentage": 4.428,
+            "compare_percentage": 20.0,
+            "base_moving_average": 4.2529,
+            "base_standard_deviation": 0.5282,
+            "moving_average": 4.2529,
+            "std_dev": 0.5282,
+            "difference": 351.6712,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 66.99
+          }
+        },
+        "WIFI_INFO_SendActFail": {
+          "metrics": {
+            "base_device_count": 6,
+            "compare_device_count": 1,
+            "metrics_percentage": 442.0054,
+            "base_percentage": 0.738,
+            "compare_percentage": 4.0,
+            "base_moving_average": 0.5302,
+            "base_standard_deviation": 0.233,
+            "moving_average": 0.5302,
+            "std_dev": 0.233,
+            "difference": 442.0054,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 41.94
+          }
+        },
+        "RF_INFO_CMSTATUS16": {
+          "metrics": {
+            "base_device_count": 308,
+            "compare_device_count": 30,
+            "metrics_percentage": 216.7531,
+            "base_percentage": 37.8844,
+            "compare_percentage": 120.0,
+            "base_moving_average": 37.2538,
+            "base_standard_deviation": 1.4005,
+            "moving_average": 37.2538,
+            "std_dev": 1.4005,
+            "difference": 216.7531,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 0.0
+          }
+        },
+        "WIFI_INFO_XHCAM_offline": {
+          "metrics": {
+            "base_device_count": 3,
+            "compare_device_count": 3,
+            "metrics_percentage": 3152.0325,
+            "base_percentage": 0.369,
+            "compare_percentage": 12.0,
+            "base_moving_average": 0.3223,
+            "base_standard_deviation": 0.1126,
+            "moving_average": 0.3223,
+            "std_dev": 0.1126,
+            "difference": 3152.0325,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 66.43
+          }
+        },
+        "WIFI_INFO_PODLinkChanged": {
+          "metrics": {
+            "base_device_count": 177,
+            "compare_device_count": 8,
+            "metrics_percentage": 46.9832,
+            "base_percentage": 21.7712,
+            "compare_percentage": 32.0,
+            "base_moving_average": 29.3797,
+            "base_standard_deviation": 5.6666,
+            "moving_average": 29.3797,
+            "std_dev": 5.6666,
+            "difference": 46.9832,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": 26.04
+          }
+        },
+        "SYS_INFO_HeartBeat": {
+          "metrics": {
+            "base_device_count": 813,
+            "compare_device_count": 95,
+            "metrics_percentage": 280.0,
+            "base_percentage": 100.0,
+            "compare_percentage": 380.0,
+            "base_moving_average": 100.0093,
+            "base_standard_deviation": 0.0336,
+            "moving_average": 100.0093,
+            "std_dev": 0.0336,
+            "difference": 280.0,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 0.0
+          }
+        },
+        "SYS_INFO_differentSSID": {
+          "metrics": {
+            "base_device_count": 0,
+            "compare_device_count": 6,
+            "metrics_percentage": -9999.0,
+            "base_percentage": 0.0,
+            "compare_percentage": 24.0,
+            "base_moving_average": 0.1471,
+            "base_standard_deviation": 0.0039,
+            "moving_average": 0.1471,
+            "std_dev": 0.0039,
+            "difference": -9999.0,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 81.98
+          }
+        },
+        "WIFI_INFO_CloudAssocFail": {
+          "metrics": {
+            "base_device_count": 1,
+            "compare_device_count": 0,
+            "metrics_percentage": -100.0,
+            "base_percentage": 0.123,
+            "compare_percentage": 0.0,
+            "base_moving_average": 7.1369,
+            "base_standard_deviation": 9.372,
+            "moving_average": 7.1369,
+            "std_dev": 9.372,
+            "difference": -100.0,
+            "decision": "Go",
+            "tickets": "n/a",
+            "impact_score": NaN
+          }
+        },
+        "SYS_INFO_eth1device_down": {
+          "metrics": {
+            "base_device_count": 102,
+            "compare_device_count": 15,
+            "metrics_percentage": 378.2363,
+            "base_percentage": 12.5461,
+            "compare_percentage": 60.0,
+            "base_moving_average": 12.1933,
+            "base_standard_deviation": 2.2023,
+            "moving_average": 12.1933,
+            "std_dev": 2.2023,
+            "difference": 378.2363,
+            "decision": "No Go",
+            "tickets": "n/a",
+            "impact_score": 82.39
+          }
+        }
+      },
+      "_id": "691b8231ed37002b6063f4e4"
+    }
+]

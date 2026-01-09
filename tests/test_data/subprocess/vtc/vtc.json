@@ -1,0 +1,22 @@
+{
+      "_id": "68ef157efc11f3d6ef7640bf",
+      "run_id": "rdkv2025-10-14SCXI11BEIComcast038.018.00.8.2p18s1038.022.00.8.2p22s1DateWise",
+      "base_penetration": "LKG",
+      "base_total_device_count": 574362,
+      "base_version": "SCXI11BEI_038.018.00.8.2p18s1_PROD_sdy_XOE",
+      "base_version_date": "2025-10-14",
+      "compare_date": "2025-10-14",
+      "compare_total_device_count": 330,
+      "compare_version": "SCXI11BEI_038.022.00.8.2p22s1_PROD_sdy_XOE",
+      "compare_version_date": "2025-10-14",
+      "comparison_type": "Date Wise Comparison",
+      "current_penetration": "I1_I2_PP1",
+      "device_name": "Sercomm Xione BCOM",
+      "device_type": "SCXI11BEI",
+      "group_name": "I1_I2_PP1",
+      "info_text": "",
+      "parameter": "vtc",
+      "partner": "Comcast",
+      "platform": "rdkv",
+      "release_type": "post"
+    }

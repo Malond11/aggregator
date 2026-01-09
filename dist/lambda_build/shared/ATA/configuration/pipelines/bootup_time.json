@@ -1,0 +1,87 @@
+{
+    "description": "Bootup Time Analysis pipeline with dynamic mode selection for device initialization performance.",
+    "decision_modes": {
+        "pre": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 60,
+            "statistical_analysis_window": 15
+        },
+        "post": {
+            "algorithm": "3sigma",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        },
+        "default": {
+            "algorithm": "simplified",
+            "affected_device_count_window": 1,
+            "statistical_analysis_window": 15
+        }
+    },
+    "decision_mode_field": "release_type",
+    "parameters": {
+        "ultra_low_threshold": 0.00021,
+        "date_wise_min_threshold": 0.05,
+        "percentage_diff_threshold": 100,
+        "absolute_diff_threshold": 2,
+        "sigma_multiplier": 3,
+        "mean_filter_threshold": 1000,
+        "bootup_markers": [
+            "btime_cpenter",
+            "btime_cpexit",
+            "btime_eth",
+            "btime_laninit",
+            "btime_mesh",
+            "btime_moca",
+            "btime_oprtnl",
+            "btime_wanup",
+            "btime_wcpenter",
+            "btime_wcpexit",
+            "btime_webpa",
+            "btime_wifibcast",
+            "btime_xhome"
+        ]
+    },
+    "pipeline": [
+        {
+            "step_name": "calculate_metrics",
+            "description": "Calculates bootup time metrics and percentiles for base and compare versions.",
+            "module": "shared.ATA.business_logic.bootup_time.metrics_calculator",
+            "class": "BootupTimeMetricsCalculator",
+            "method": "calculate_metrics",
+            "dependencies": [
+                "logger"
+            ],
+            "inputs": [
+                "raw_data",
+                "base_version",
+                "compare_version",
+                "compare_date",
+                "base_version_date",
+                "compare_version_date",
+                "partner",
+                "vtc_entry",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "metrics_result"
+            ]
+        },
+        {
+            "step_name": "apply_decision_rules",
+            "description": "Applies bootup time decision logic with Date Wise and Non-Date Wise comparison modes.",
+            "module": "shared.ATA.business_logic.bootup_time.decision_engine",
+            "class": "BootupTimeDecisionEngine",
+            "method": "calculate_decision_for_all_markers",
+            "dependencies": [
+                "logger"
+            ],
+            "inputs": [
+                "metrics_result",
+                "pipeline_parameters"
+            ],
+            "outputs": [
+                "final_analysis_results"
+            ]
+        }
+    ]
+}

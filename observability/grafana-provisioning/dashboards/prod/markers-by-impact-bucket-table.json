@@ -1,0 +1,241 @@
+{
+  "id": 38,
+  "type": "table",
+  "title": "Markers by Impact Score Bucket",
+  "description": "Shows individual markers categorized by their impact score bucket (Low < 0.5, Medium 0.5-0.7, High >= 0.7)",
+  "gridPos": {
+    "x": 0,
+    "y": 12,
+    "h": 12,
+    "w": 24
+  },
+  "fieldConfig": {
+    "defaults": {
+      "custom": {
+        "align": "left",
+        "cellOptions": {
+          "type": "auto"
+        },
+        "inspect": false,
+        "filterable": true
+      },
+      "mappings": [],
+      "thresholds": {
+        "mode": "absolute",
+        "steps": [
+          {
+            "color": "seagreen",
+            "value": null
+          },
+          {
+            "color": "yellow",
+            "value": 50
+          },
+          {
+            "color": "red",
+            "value": 70
+          }
+        ]
+      },
+      "color": {
+        "mode": "thresholds"
+      }
+    },
+    "overrides": [
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "Impact Score"
+        },
+        "properties": [
+          {
+            "id": "custom.cellOptions",
+            "value": {
+              "type": "color-background"
+            }
+          },
+          {
+            "id": "custom.width",
+            "value": 120
+          }
+        ]
+      },
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "Bucket"
+        },
+        "properties": [
+          {
+            "id": "custom.cellOptions",
+            "value": {
+              "type": "color-text"
+            }
+          },
+          {
+            "id": "custom.width",
+            "value": 150
+          }
+        ]
+      },
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "Marker Name"
+        },
+        "properties": [
+          {
+            "id": "custom.width",
+            "value": 250
+          }
+        ]
+      },
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "Decision"
+        },
+        "properties": [
+          {
+            "id": "mappings",
+            "value": [
+              {
+                "type": "value",
+                "options": {
+                  "No Go": {
+                    "color": "red",
+                    "index": 0,
+                    "text": "🚫 No Go"
+                  },
+                  "Go": {
+                    "color": "green",
+                    "index": 1,
+                    "text": "✅ Go"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "custom.cellOptions",
+            "value": {
+              "type": "color-text"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "targets": [
+    {
+      "refId": "A",
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "logz-oaas-release-hound-app"
+      },
+      "query": "Body:\"ATA marker result\" AND Attributes.impact_score:* AND Attributes.feature:$feature AND Attributes.partner:$partner",
+      "timeField": "@timestamp",
+      "metrics": [
+        {
+          "id": "1",
+          "type": "raw_data",
+          "settings": {
+            "limit": "500"
+          }
+        }
+      ],
+      "bucketAggs": []
+    }
+  ],
+  "datasource": {
+    "type": "elasticsearch",
+    "uid": "logz-oaas-release-hound-app"
+  },
+  "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "sortBy": [
+      {
+        "desc": true,
+        "displayName": "Impact Score"
+      }
+    ],
+    "footer": {
+      "show": true,
+      "reducer": ["count"],
+      "countRows": true,
+      "fields": ""
+    }
+  },
+  "transformations": [
+    {
+      "id": "organize",
+      "options": {
+        "excludeByName": {
+          "_id": true,
+          "_index": true,
+          "_source": true,
+          "_type": true,
+          "Body": true,
+          "Resource": true,
+          "Scope": true,
+          "SeverityNumber": true,
+          "SeverityText": true,
+          "SpanId": true,
+          "TraceFlags": true,
+          "TraceId": true
+        },
+        "indexByName": {
+          "Attributes.marker_name": 0,
+          "Attributes.impact_score": 1,
+          "Attributes.decision": 2,
+          "Attributes.feature": 3,
+          "Attributes.partner": 4,
+          "Attributes.platform": 5,
+          "Attributes.base_percentage": 6,
+          "Attributes.compare_percentage": 7,
+          "@timestamp": 8
+        },
+        "renameByName": {
+          "@timestamp": "Timestamp",
+          "Attributes.marker_name": "Marker Name",
+          "Attributes.impact_score": "Impact Score",
+          "Attributes.decision": "Decision",
+          "Attributes.feature": "Feature",
+          "Attributes.partner": "Partner",
+          "Attributes.platform": "Platform",
+          "Attributes.base_percentage": "Base %",
+          "Attributes.compare_percentage": "Compare %",
+          "Attributes.penetration": "Penetration"
+        }
+      }
+    },
+    {
+      "id": "calculateField",
+      "options": {
+        "mode": "binary",
+        "reduce": {
+          "reducer": "sum"
+        },
+        "binary": {
+          "left": "Impact Score",
+          "operator": "*",
+          "right": "1"
+        },
+        "replaceFields": false
+      }
+    },
+    {
+      "id": "sortBy",
+      "options": {
+        "fields": {},
+        "sort": [
+          {
+            "desc": true,
+            "field": "Impact Score"
+          }
+        ]
+      }
+    }
+  ]
+}
